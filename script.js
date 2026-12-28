@@ -1,6 +1,6 @@
 /* =========================================================
-   林深 LIN SHEN — 作品集交互
-   纯原生 JS：主题切换 / 移动导航 / 滚动显隐 / 作品筛选 / 案例弹窗
+   产品与 UI 设计作品集 · 交互
+   原生 JS：导航 / 滚动显隐 / 项目筛选 / 项目介绍弹窗 / 复制邮箱
    ========================================================= */
 (function () {
   'use strict';
@@ -9,58 +9,7 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------------------------------------------------------
-     1. 主题切换（浅色 / 深色）
-     --------------------------------------------------------- */
-  var THEME_KEY = 'portfolio-theme';
-  var themeToggle = document.querySelector('[data-theme-toggle]');
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-
-  function applyTheme(theme) {
-    root.dataset.theme = theme;
-    if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'dark' ? '#12110f' : '#f3eee4');
-    }
-    if (themeToggle) {
-      var isDark = theme === 'dark';
-      themeToggle.setAttribute('aria-pressed', String(isDark));
-      themeToggle.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
-    }
-  }
-
-  function getStoredTheme() {
-    try {
-      return localStorage.getItem(THEME_KEY);
-    } catch (e) {
-      return null;
-    }
-  }
-
-  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      try {
-        localStorage.setItem(THEME_KEY, next);
-      } catch (e) { /* 忽略隐私模式下的存储错误 */ }
-    });
-  }
-
-  var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-  var onSystemThemeChange = function (event) {
-    if (!getStoredTheme()) {
-      applyTheme(event.matches ? 'dark' : 'light');
-    }
-  };
-  if (typeof systemTheme.addEventListener === 'function') {
-    systemTheme.addEventListener('change', onSystemThemeChange);
-  } else if (typeof systemTheme.addListener === 'function') {
-    systemTheme.addListener(onSystemThemeChange);
-  }
-
-  /* ---------------------------------------------------------
-     2. 顶部导航：滚动状态 / 移动端菜单 / 当前区块高亮
+     1. 顶部导航：滚动状态 / 移动端菜单 / 当前区块高亮
      --------------------------------------------------------- */
   var header = document.getElementById('site-header');
   var primaryNav = document.getElementById('primary-nav');
@@ -105,7 +54,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 960 && primaryNav.classList.contains('is-open')) {
+      if (window.innerWidth > 900 && primaryNav.classList.contains('is-open')) {
         setMenu(false);
       }
     });
@@ -159,7 +108,7 @@
   onScroll();
 
   /* ---------------------------------------------------------
-     3. 滚动显隐动画
+     2. 滚动显隐
      --------------------------------------------------------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
 
@@ -185,12 +134,12 @@
   }
 
   /* ---------------------------------------------------------
-     4. 作品筛选
+     3. 项目筛选
      --------------------------------------------------------- */
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
   var workGrid = document.getElementById('work-grid');
   var projectCards = workGrid
-    ? Array.prototype.slice.call(workGrid.querySelectorAll('.project-card'))
+    ? Array.prototype.slice.call(workGrid.querySelectorAll('.project'))
     : [];
   var filterStatus = document.getElementById('filter-status');
 
@@ -217,7 +166,7 @@
           ) {
             card.animate(
               [
-                { opacity: 0, transform: 'translateY(20px)' },
+                { opacity: 0, transform: 'translateY(18px)' },
                 { opacity: 1, transform: 'none' }
               ],
               {
@@ -242,91 +191,95 @@
   });
 
   /* ---------------------------------------------------------
-     5. 案例详情弹窗
+     4. 项目介绍弹窗
      --------------------------------------------------------- */
   var PROJECTS = {
-    shanye: {
+    habitat: {
       index: '01',
-      ratio: 'wide',
-      meta: '品牌视觉 · 数据可视化 — 2026',
-      title: '山野气象',
-      en: 'Shanye Weather — 气候数据平台',
-      lead: '把 40 年的气象观测记录，变成每个人都能读懂的天气。为独立气象研究团队重塑品牌，并设计一套会讲故事的数据可视化语言。',
+      ratio: '16 / 9',
+      meta: '移动应用 · 智能家居 — 2026',
+      title: '栖居',
+      titleEn: 'Habitat',
+      en: 'A calmer way to live with your home.',
+      lead: '让全屋设备隐入日常的智能家居 App。我们把 12 类设备的控制，收进三个简单动作里，让家安静地回应用户的生活节奏。',
       facts: [
-        ['角色', '品牌设计 / 视觉开发'],
-        ['周期', '8 周 · 2026'],
-        ['领域', '气候研究 · 公共信息'],
-        ['交付', '品牌识别 / 数据可视化 / 官网']
+        ['角色', '产品设计 / UI 设计'],
+        ['周期', '10 周 · 2026'],
+        ['领域', '智能家居 · 消费科技'],
+        ['交付', '用户研究 / 信息架构 / UI 与动效']
       ],
-      challenge: '团队积累了 40 年、超过 120 万条观测数据，但公众看到的只是一张密密麻麻的表格。他们需要的不只是「好看一点」，而是一套能把专业信息翻译成日常语言的视觉系统，同时让研究人员自己也能高效维护。',
-      approach: '我们从「山野里的一天」出发，把日出、云层和地形抽象成太阳、等高线与层叠山脊，构成可延展的品牌图形。数据层则建立了一套模块化图表规范：同一套颜色与层级，可以覆盖实时观测、历史趋势和极端天气预警。',
+      challenge: '团队此前把设备控制做成一个功能平铺的「遥控器」：设备越多，首页越拥挤，新用户第一次使用时常常找不到想用的功能。我们的目标，是让控制感退到生活后面，让家看起来安静、有序。',
+      approach: '我们把首页从「设备列表」改为「生活场景」：回家、离家、观影、睡眠四个场景，配合一块可旋转的温控与灯光卡片。视觉上采用暖白、鼠尾草绿与低对比，减少屏幕在夜晚对眼睛的打扰；动效只用来表达状态变化，而不是装饰。',
       results: [
-        ['+68%', '网站平均停留时长'],
-        ['12 套', '可复用数据图表组件'],
-        ['3.2 万', '上线首月独立访问']
+        ['3.2×', '场景功能使用率'],
+        ['+41%', '新用户首周留存'],
+        ['4.8', 'App Store 用户评分']
       ]
     },
-    form: {
+    moment: {
       index: '02',
-      ratio: 'tall',
-      meta: '产品体验 · 移动应用 — 2026',
-      title: '浮光 FORM',
-      en: 'FORM — 为独立创作者而生的日程与灵感工具',
-      lead: '一款为独立创作者设计的日程与灵感捕捉工具。用克制的界面和有温度的动效，让专注重新变得轻盈。',
+      ratio: '4 / 3',
+      meta: '网页体验 · 影像管理 — 2025',
+      title: '拾光',
+      titleEn: 'Moment',
+      en: 'A gentle place for the memories you keep.',
+      lead: '一个帮家庭整理与重温照片的线上空间，让上万张散落的影像，重新变成可以讲述的记忆。',
       facts: [
-        ['角色', '产品设计 / 动效原型'],
-        ['周期', '12 周 · 2026'],
-        ['领域', '效率工具 · 创作者经济'],
-        ['交付', '用户研究 / 信息架构 / 动效']
+        ['角色', 'UI / UX 设计'],
+        ['周期', '8 周 · 2025'],
+        ['领域', '影像工具 · 家庭用户'],
+        ['交付', '用户访谈 / 信息架构 / 响应式设计']
       ],
-      challenge: '市面上的效率工具越做越重：任务、看板、打卡、番茄钟全部挤在一个屏幕里，反而制造了更多焦虑。团队希望做一款「有呼吸感」的工具，让创作者愿意每天打开，却不会被功能淹没。',
-      approach: '我们把核心体验收敛为三个动作：捕捉、专注、回顾。首页只保留当下最重要的一个专注目标和两条待办；灵感通过一个轻量入口随时收集，不打断当前节奏。动效全部服务于空间关系——卡片如何让位、状态如何过渡，而不是为了炫技。',
+      challenge: '用户并不缺存照片的地方，缺的是「重新看见」它们的理由。旧方案按日期平铺缩略图，信息过载，用户很少再次翻看。我们需要设计一种更温和的浏览与整理方式，让照片重新成为家庭对话的入口。',
+      approach: '我们以「时间线 + 主题相册 + 人物关系」三层结构重组内容，首页只展示一个「今日回忆」与一条可继续整理的时间线。浏览界面采用杂志式留白与大幅影像，弱化工具栏；上传与整理则做成轻量的分步流程，降低操作压力。',
       results: [
-        ['4.9', 'App Store 用户评分'],
-        ['12 万+', '上线半年下载量'],
-        ['+38%', '次日留存提升']
+        ['+52%', '相册回访率'],
+        ['2.1×', '单次浏览时长'],
+        ['4.7', '用户满意度评分']
       ]
     },
-    zili: {
+    qinghe: {
       index: '03',
-      ratio: 'tall',
-      meta: '编辑设计 · 网站开发 — 2025',
-      title: '字里行间',
-      en: 'Between the Lines — 城市独立书店的线上阅读空间',
-      lead: '为城市独立书店打造的线上阅读空间，用纸张般的层次与动态排版，让每一次翻页都像一次停留。',
+      ratio: '4 / 5',
+      meta: '品牌与网页 · 健康生活方式 — 2025',
+      title: '青禾',
+      titleEn: 'Qinghe',
+      en: 'A gentler rhythm for every day.',
+      lead: '为新生活方式品牌「青禾」打造的品牌视觉与官网，把「回归日常节奏」的理念，落到每一次浏览与呼吸之间。',
       facts: [
-        ['角色', '艺术指导 / 前端开发'],
+        ['角色', '视觉设计 / 网页设计'],
         ['周期', '6 周 · 2025'],
-        ['领域', '文化零售 · 独立书店'],
-        ['交付', '编辑系统 / 视觉识别 / 网站开发']
+        ['领域', '健康生活 · 新消费品牌'],
+        ['交付', '品牌识别 / 编辑系统 / 官网设计']
       ],
-      challenge: '这家开了七年的独立书店想做线上书店，但不想做成又一个商品列表。他们希望网站延续店里那种「可以慢慢逛」的气质，同时让读者能顺畅地发现新书、查看书摘并完成购买。',
-      approach: '视觉上以「纸、字、印章」为线索：暖纸色打底，巨大的汉字作为每一期的视觉主角，红色印章用来标记栏目与期数。排版系统支持丰富的编辑专题；技术上用手写的响应式布局与细腻的滚动节奏，让长页面读起来有呼吸。',
+      challenge: '品牌原有视觉偏向强调功效，与「温和、日常、可持续」的产品理念脱节。官网需要在没有大量产品图的情况下，依然让人感受到品牌的节奏与信任感。',
+      approach: '视觉以禾本科植物的生长线条与留白为灵感，选用低饱和的草木绿与米纸色；标题使用克制的衬线字体，正文保持疏朗行距。官网采用章节式滚动，把理念、成分与日常练习分成三段节奏，避免传统电商式的密集陈列。',
       results: [
-        ['2.4×', '线上购书转化率'],
-        ['18 家', '设计与文化媒体报道'],
-        ['0.8s', '移动端首屏加载']
+        ['+64%', '官网平均阅读时长'],
+        ['3.4×', '品牌搜索量'],
+        ['12 家', '生活方式媒体报道']
       ]
     },
-    n30: {
+    flow: {
       index: '04',
-      ratio: 'wide',
-      meta: '创意开发 · 交互叙事 — 2025',
-      title: '北纬 30°',
-      en: 'N30° Journey — 沿纬线展开的数字地理志',
-      lead: '沿北纬 30° 展开的数字地理志，以滚动叙事串联 12 座城市的声景、影像与口述记忆。',
+      ratio: '16 / 10',
+      meta: '设计系统 · 协作工具 — 2024',
+      title: 'FLOW',
+      titleEn: 'Design System',
+      en: 'One language for every page and every handoff.',
+      lead: '为团队协作产品 FLOW 建立的一套跨平台设计系统，让 40 多个页面拥有一致的语言与更快的交付节奏。',
       facts: [
-        ['角色', '创意开发 / 视觉设计'],
-        ['周期', '10 周 · 2025'],
-        ['领域', '数字人文 · 文化展览'],
-        ['交付', '概念策划 / 交互叙事 / 前端开发']
+        ['角色', '设计系统负责人'],
+        ['周期', '12 周 · 2024'],
+        ['领域', '企业服务 · 团队协作'],
+        ['交付', '设计语言 / 组件规范 / 协作流程']
       ],
-      challenge: '北纬 30° 横跨四大文明古国，也穿过高原、沙漠与盆地。策展团队收集了大量口述史与现场录音，需要一个线上载体，把这些碎片织成一条可探索的路径，而不是做成堆满内容的电子画册。',
-      approach: '我们以一张「会呼吸的地图」作为主界面：等高线随滚动缓慢漂移，橙色虚线将城市节点依次点亮。每到一个章节，环境声景、摄影与口述文字按节奏浮现；在移动端则改为纵向漫游，保证触屏上的叙事连贯。',
+      challenge: '产品快速扩张后，不同模块的按钮、表单与间距各自为政：同一个操作在不同页面长得不一样，新成员也很难判断该用哪个样式。设计系统需要统一体验，但不能牺牲各业务线的效率。',
+      approach: '从色彩、字体、间距、圆角与层级建立最小可用的基础规范，再梳理出 32 个核心组件与 6 种典型页面模板。与研发团队共同制定命名与交付规则，并通过真实业务页面反过来校验组件的覆盖度，而不是做一个孤立的组件库。',
       results: [
-        ['50 万+', '上线首月页面浏览'],
-        ['12 座', '城市章节与声景档案'],
-        ['9 国', '主要访问来源地区']
+        ['32 个', '核心组件与模板'],
+        ['−46%', '界面走查问题'],
+        ['1.8×', '设计交付速度']
       ]
     }
   };
@@ -356,7 +309,13 @@
 
     if (indexEl) indexEl.textContent = data.index;
     if (metaEl) metaEl.textContent = data.meta;
-    if (titleEl) titleEl.textContent = data.title;
+    if (titleEl) {
+      titleEl.textContent = data.title;
+      var titleEn = document.createElement('span');
+      titleEn.className = 'en';
+      titleEn.textContent = data.titleEn;
+      titleEl.appendChild(titleEn);
+    }
     if (enEl) enEl.textContent = data.en;
     if (leadEl) leadEl.textContent = data.lead;
     if (challengeEl) challengeEl.textContent = data.challenge;
@@ -364,9 +323,11 @@
 
     if (visualEl) {
       visualEl.replaceChildren();
-      visualEl.dataset.ratio = data.ratio || 'wide';
+      visualEl.style.aspectRatio = data.ratio || '16 / 9';
+      visualEl.classList.toggle('is-portrait', data.ratio === '4 / 5');
+
       var sourceSvg = trigger && trigger.closest
-        ? trigger.closest('.project-card').querySelector('.project-cover svg')
+        ? trigger.closest('.project').querySelector('.project-media svg')
         : null;
       if (sourceSvg) {
         var cloned = sourceSvg.cloneNode(true);
@@ -382,7 +343,7 @@
       factsEl.replaceChildren();
       data.facts.forEach(function (fact) {
         var wrap = document.createElement('div');
-        wrap.className = 'dialog-fact';
+        wrap.className = 'case-fact';
         var dt = document.createElement('dt');
         var dd = document.createElement('dd');
         dt.textContent = fact[0];
@@ -479,7 +440,7 @@
   }
 
   /* ---------------------------------------------------------
-     6. 复制邮箱
+     5. 复制邮箱
      --------------------------------------------------------- */
   var copyBtn = document.querySelector('[data-copy-email]');
   var copyTimer = null;
@@ -530,7 +491,7 @@
   }
 
   /* ---------------------------------------------------------
-     7. 页脚年份
+     6. 页脚年份
      --------------------------------------------------------- */
   var yearEl = document.querySelector('[data-year]');
   if (yearEl) {
