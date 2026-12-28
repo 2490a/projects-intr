@@ -10,7 +10,7 @@
   <meta property="og:description" content="全栈开发者个人介绍与项目介绍：知屿、easy-agent。">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="home-page">
@@ -78,10 +78,10 @@
               <span class="line">Build it well,</span>
               <span class="line line--indent"><em>end to end.</em></span>
             </h1>
-            <p class="hero-cn" data-reveal style="--reveal-delay: 120ms">从服务端到智能体，把复杂系统做稳、做完、做好。</p>
+            <p class="hero-cn" data-reveal style="--reveal-delay: 120ms">从服务端到智能体，把复杂系统做稳、做深、做完整。</p>
 
             <p class="hero-desc intro-desc" data-reveal style="--reveal-delay: 180ms">
-              你好，我是一名<strong>全栈开发者</strong>，专注于后端服务、Web 应用与 AI Agent 的工程化落地。我习惯从需求与架构出发，独立完成数据建模、接口与系统实现、前端开发以及部署运维。
+              你好，我是一名<strong>全栈开发者</strong>，专注于后端服务、Web 应用与 AI Agent 的工程化落地。从架构设计到部署运维，我习惯把一个系统完整地想清楚、做出来。
             </p>
 
             <div class="intro-actions" data-reveal style="--reveal-delay: 220ms">
@@ -120,7 +120,7 @@
               <span class="hero-project-arrow" aria-hidden="true">↗</span>
             </a>
 
-            <p class="hero-index-note">每个项目都有独立页面，详细记录系统架构、核心模块实现与工程取舍。</p>
+            <p class="hero-index-note">每个项目都有独立页面：架构、实现细节与工程取舍。</p>
           </aside>
         </div>
       </div>
@@ -136,15 +136,15 @@
               个人介绍
               <span class="en">Who I am &amp; what I build with</span>
             </h2>
-            <p class="section-note">后端服务、Web 应用与 AI Agent —— 我关注如何把复杂系统拆成清晰、可测试、可部署的部分。</p>
+            <p class="section-note">我的工作围绕一件事展开：把复杂系统拆成清晰、可测试、可部署的部分。</p>
           </div>
         </header>
 
         <div class="profile-grid">
           <div class="profile-copy" data-reveal>
-            <p>我是一名全栈开发者，关注后端服务、Web 应用与 AI Agent 的工程实现。日常工作主要围绕 <strong>Java / Spring</strong> 与 <strong>TypeScript / Node.js</strong> 两套技术栈展开。</p>
-            <p>过去一段时间，我独立完成了两个从 0 到 1 的项目：<strong>知屿</strong>是一套微服务架构的个人知识管理与 AI 创作平台；<strong>easy-agent</strong>是一个可以从终端 TUI 运行、也可以作为服务池部署的 AI 编程 Agent。</p>
-            <p>在开发中，我注重三件事：清晰的模块边界、可验证的工程质量，以及真实场景下的可运维性。我喜欢把复杂系统拆成可理解、可测试、可部署的组成部分，再把它们稳稳地连接起来。</p>
+            <p>我主要使用 <strong>Java / Spring</strong> 与 <strong>TypeScript / Node.js</strong> 构建后端服务、Web 应用与 AI Agent。相比堆叠功能，我更关注系统边界、接口契约和长期可维护性。</p>
+            <p>下面两个项目都是我独立完成的作品：<strong>知屿</strong>是一套微服务架构的个人知识管理与 AI 创作平台；<strong>easy-agent</strong>是一个可以在终端运行、也可以作为服务池部署的 AI 编程 Agent。</p>
+            <p>在开发中，我坚持三点：保持清晰的模块边界与数据归属；用测试、日志和指标验证质量；让系统在真实环境中可部署、可观测、可演进。</p>
 
             <dl class="about-facts profile-facts">
               <div class="fact"><dt>所在地</dt><dd>上海 · 可远程</dd></div>
@@ -204,7 +204,7 @@
             <div class="entry-main">
               <p class="entry-cat">知识管理 · RAG · 智能体平台 — 2026</p>
               <h3>知屿 <span>Zhiyu</span></h3>
-              <p>基于 Java 21 / Spring Boot 3.5 微服务与 Vue 3 的个人知识管理与 AI 创作平台。包含用户、知识库内容与智能体服务三个业务域，覆盖统一知识库、RAG 知识问答、写作工作台、后台管理与 Docker Compose 部署。</p>
+              <p>面向个人知识管理与 AI 创作的全栈平台：以 Spring Boot 微服务拆分用户、内容与智能体三个业务域，支持统一知识库、RAG 知识问答、写作工作台与后台调用链路。</p>
               <ul class="entry-tags" aria-label="技术栈">
                 <li>Java 21</li><li>Spring Boot 3.5</li><li>Spring Cloud Gateway</li><li>Vue 3</li><li>MySQL · Redis · MinIO · Qdrant</li><li>Docker Compose</li>
               </ul>
@@ -220,7 +220,7 @@
             <div class="entry-main">
               <p class="entry-cat">AI 编程 Agent · Agent Runtime — 2026</p>
               <h3>easy-agent</h3>
-              <p>TypeScript 编写的终端 AI 编程 Agent：在 TUI 中通过内置工具读写代码、执行命令与测试，经过权限评估与审批控制敏感操作；同一执行内核可作为 HTTP / SSE Runtime 服务池部署，并配有 Web 管理台。</p>
+              <p>面向真实软件工程任务的终端 AI 编程 Agent：通过内置工具读写代码、执行命令与测试，以权限审批控制敏感操作；同一内核可作为 HTTP / SSE Runtime 服务池部署，并配有 Web 管理台。</p>
               <ul class="entry-tags" aria-label="技术栈">
                 <li>TypeScript</li><li>Node.js ≥ 20</li><li>React 19 / Ink 6</li><li>OpenAI-compatible</li><li>MCP</li><li>Docker Compose</li>
               </ul>
@@ -275,6 +275,6 @@
     </section>
   </main>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=2" defer></script>
 </body>
 </html>

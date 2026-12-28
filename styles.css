@@ -229,15 +229,15 @@ img, svg {
 }
 
 .brand-role {
-  padding: 4px 8px;
+  padding: 5px 9px;
   border: 1px solid #dbeafe;
   border-radius: 6px;
   background: var(--blue-soft);
   color: var(--blue-dark);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -248,7 +248,7 @@ img, svg {
   margin: 0;
   padding: 4px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--bg-soft-2);
   list-style: none;
 }
@@ -256,10 +256,10 @@ img, svg {
 .nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 7px 14px;
-  border-radius: 7px;
+  padding: 8px 17px;
+  border-radius: 8px;
   color: #475569;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
   line-height: 1.4;
   text-decoration: none;
@@ -288,12 +288,12 @@ img, svg {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 38px;
-  padding: 0 15px;
-  border-radius: 9px;
+  height: 40px;
+  padding: 0 17px;
+  border-radius: 10px;
   background: var(--blue);
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
@@ -359,13 +359,13 @@ img, svg {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 46px;
-  padding: 0 20px;
+  height: 48px;
+  padding: 0 22px;
   border: 1px solid transparent;
   border-radius: 10px;
   background: linear-gradient(135deg, var(--blue), var(--indigo));
   color: #fff;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: .01em;
@@ -426,7 +426,7 @@ img, svg {
   gap: 8px;
   color: var(--blue-dark);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: .07em;
@@ -455,10 +455,10 @@ img, svg {
 
 .section-title {
   color: var(--ink);
-  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  font-size: clamp(1.85rem, 3.1vw, 2.5rem);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -.035em;
+  line-height: 1.18;
+  letter-spacing: -.03em;
 }
 
 .section-title .en {
@@ -477,7 +477,7 @@ img, svg {
   justify-self: end;
   max-width: 32em;
   color: var(--ink-3);
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.8;
   text-wrap: pretty;
 }
@@ -536,7 +536,7 @@ img, svg {
   border-bottom: 1px solid var(--line);
   color: var(--ink-3);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: .08em;
@@ -561,13 +561,13 @@ img, svg {
   align-items: center;
   gap: 9px;
   margin-bottom: 22px;
-  padding: 7px 13px;
+  padding: 7px 14px;
   border: 1px solid #dbeafe;
   border-radius: 999px;
   background: var(--blue-soft);
   color: var(--blue-dark);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: .06em;
@@ -586,10 +586,10 @@ img, svg {
 
 .intro-title {
   color: var(--ink);
-  font-size: clamp(2.25rem, 7vw, 6rem);
+  font-size: clamp(2.2rem, 6.3vw, 5.3rem);
   font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -.045em;
+  line-height: 1.06;
+  letter-spacing: -.04em;
 }
 
 .intro-title .line {
@@ -610,11 +610,11 @@ img, svg {
 }
 
 .hero-cn {
-  margin-top: 22px;
+  margin-top: 20px;
   color: var(--ink-2);
-  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.6;
   letter-spacing: -.01em;
 }
 
@@ -721,7 +721,7 @@ img, svg {
 .hero-project-main strong {
   display: block;
   color: #f8fafc;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -.01em;
@@ -740,7 +740,7 @@ img, svg {
   display: block;
   margin-top: 3px;
   color: #cbd5e1;
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.6;
 }
 
@@ -749,7 +749,7 @@ img, svg {
   margin-top: 5px;
   color: #7dd3fc;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   line-height: 1.7;
 }
 
@@ -775,7 +775,7 @@ img, svg {
   padding-top: 13px;
   border-top: 1px solid rgba(148, 163, 184, .16);
   color: var(--dark-muted);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -794,7 +794,7 @@ img, svg {
 
 .profile-copy > p {
   color: var(--ink-2);
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.9;
   text-wrap: pretty;
 }
@@ -818,7 +818,7 @@ img, svg {
 
 .profile-facts .fact {
   display: block;
-  padding: 14px 16px;
+  padding: 15px 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
@@ -827,17 +827,17 @@ img, svg {
 .profile-facts .fact dt {
   color: var(--ink-3);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: .08em;
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
 
 .profile-facts .fact dd {
   margin-top: 5px;
   color: var(--ink);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.55;
 }
@@ -849,7 +849,7 @@ img, svg {
 }
 
 .tech-group {
-  padding: 20px 22px 22px;
+  padding: 22px 22px 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
@@ -869,7 +869,7 @@ img, svg {
   justify-content: space-between;
   gap: 10px;
   color: var(--ink);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: -.01em;
@@ -878,7 +878,7 @@ img, svg {
 .tech-group h3 span {
   color: var(--blue);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-style: normal;
   font-weight: 600;
   letter-spacing: .04em;
@@ -896,13 +896,13 @@ img, svg {
 }
 
 .tech-group li {
-  padding: 4px 9px;
+  padding: 4px 10px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--bg-soft);
   color: var(--ink-2);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.6;
 }
 
@@ -952,7 +952,7 @@ img, svg {
   margin-bottom: 14px;
   color: var(--blue);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -960,7 +960,7 @@ img, svg {
 .entry-cat {
   color: var(--ink-3);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.6;
   letter-spacing: .06em;
@@ -989,7 +989,7 @@ img, svg {
 .entry-main > p:not(.entry-cat) {
   margin-top: 12px;
   color: var(--ink-2);
-  font-size: 14.5px;
+  font-size: 15.5px;
   line-height: 1.82;
   text-wrap: pretty;
 }
@@ -1004,13 +1004,13 @@ img, svg {
 }
 
 .entry-tags li {
-  padding: 4px 8px;
+  padding: 4px 9px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--bg-soft);
   color: var(--ink-2);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -1024,7 +1024,7 @@ img, svg {
   padding-top: 18px;
   border-top: 1px solid var(--bg-soft-2);
   color: var(--blue);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0;
 }
@@ -1122,10 +1122,10 @@ img, svg {
 .contact-title {
   margin-top: 16px;
   color: #f8fafc;
-  font-size: clamp(2.4rem, 5vw, 4.3rem);
+  font-size: clamp(2.3rem, 4.6vw, 3.8rem);
   font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -.04em;
+  line-height: 1.08;
+  letter-spacing: -.038em;
 }
 
 .contact-title em {
@@ -1139,7 +1139,7 @@ img, svg {
 .contact-cn {
   margin-top: 18px;
   color: var(--dark-muted);
-  font-size: 16.5px;
+  font-size: 16px;
   line-height: 1.7;
   letter-spacing: .01em;
 }
@@ -1162,7 +1162,7 @@ img, svg {
   margin-bottom: 10px;
   color: #7dd3fc;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: .12em;
@@ -1182,7 +1182,7 @@ img, svg {
   border-bottom: 1px solid rgba(96, 165, 250, .5);
   color: #f8fafc;
   font-family: var(--font-mono);
-  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -.02em;
@@ -1262,17 +1262,17 @@ img, svg {
   flex: none;
   color: var(--dark-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.5;
-  letter-spacing: .06em;
+  letter-spacing: .05em;
   text-transform: uppercase;
 }
 
 .contact-meta dd {
   margin: 0;
   color: #e2e8f0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
   text-align: right;
@@ -1291,7 +1291,7 @@ img, svg {
 
 .footer-copy {
   color: var(--dark-muted);
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.6;
 }
 
@@ -1308,11 +1308,11 @@ img, svg {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 11px;
+  padding: 6px 12px;
   border: 1px solid rgba(148, 163, 184, .22);
   border-radius: var(--radius-sm);
   color: #cbd5e1;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
   line-height: 1.5;
   text-decoration: none;
@@ -1334,11 +1334,11 @@ img, svg {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 11px;
+  padding: 6px 12px;
   border: 1px solid rgba(148, 163, 184, .22);
   border-radius: var(--radius-sm);
   color: #cbd5e1;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.5;
   text-decoration: none;
   transition: color .25s, border-color .25s;
@@ -1403,7 +1403,7 @@ img, svg {
   border-bottom: 1px solid var(--dark-line);
   color: var(--dark-muted);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: .07em;
@@ -1416,7 +1416,7 @@ img, svg {
   gap: 6px;
   color: var(--blue);
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0;
@@ -1449,17 +1449,17 @@ img, svg {
 .project-heading {
   margin-top: 12px;
   color: #f8fafc;
-  font-size: clamp(2.6rem, 5.4vw, 4.9rem);
+  font-size: clamp(2.4rem, 4.9vw, 4.3rem);
   font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -.045em;
+  line-height: 1.06;
+  letter-spacing: -.04em;
 }
 
 .project-heading span {
   margin-left: 12px;
   color: #93c5fd;
   font-family: var(--font-mono);
-  font-size: .32em;
+  font-size: .34em;
   font-style: normal;
   font-weight: 500;
   letter-spacing: -.01em;
@@ -1471,7 +1471,7 @@ img, svg {
   margin-top: 14px;
   color: #94a3b8;
   font-family: var(--font-sans);
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-size: clamp(1.02rem, 1.35vw, 1.2rem);
   font-style: normal;
   font-weight: 400;
   line-height: 1.6;
@@ -1482,8 +1482,8 @@ img, svg {
   max-width: 48em;
   margin-top: 20px;
   color: #cbd5e1;
-  font-size: 15.5px;
-  line-height: 1.88;
+  font-size: 16px;
+  line-height: 1.9;
   text-wrap: pretty;
 }
 
@@ -1519,7 +1519,7 @@ img, svg {
 }
 
 .project-hero .case-fact {
-  padding: 14px 16px;
+  padding: 15px 17px;
   border: 1px solid rgba(148, 163, 184, .18);
   border-radius: 12px;
   background: rgba(148, 163, 184, .07);
@@ -1528,17 +1528,17 @@ img, svg {
 .project-hero .case-fact dt {
   color: #7dd3fc;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: .07em;
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
 
 .project-hero .case-fact dd {
   margin-top: 5px;
   color: #f1f5f9;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
   text-wrap: pretty;
@@ -1550,6 +1550,50 @@ img, svg {
   flex-wrap: wrap;
   gap: 14px 22px;
   margin-top: 26px;
+}
+
+.project-toc {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 8px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(148, 163, 184, .16);
+}
+
+.project-toc-label {
+  margin-right: 4px;
+  color: #7dd3fc;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.project-toc a {
+  padding: 6px 11px;
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: 7px;
+  color: #cbd5e1;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color .2s, background-color .2s, border-color .2s;
+}
+
+.project-toc a:hover {
+  color: #fff;
+  border-color: rgba(96, 165, 250, .6);
+  background: rgba(59, 130, 246, .14);
+}
+
+.project-toc a.is-active {
+  color: #bfdbfe;
+  border-color: rgba(96, 165, 250, .55);
+  background: rgba(59, 130, 246, .22);
 }
 
 .project-links .btn {
@@ -1608,7 +1652,7 @@ img, svg {
   background: var(--blue-soft);
   color: var(--blue);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   font-style: normal;
   font-weight: 700;
   line-height: 1;
@@ -1617,7 +1661,7 @@ img, svg {
 
 .chapter-aside h2 {
   color: var(--ink);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -.015em;
@@ -1627,7 +1671,7 @@ img, svg {
   margin-top: 4px;
   color: var(--ink-3);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-style: normal;
   font-weight: 500;
   line-height: 1.5;
@@ -1640,12 +1684,12 @@ img, svg {
 }
 
 .statement {
-  max-width: 30em;
+  max-width: 32em;
   color: var(--ink);
-  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
   font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -.025em;
+  line-height: 1.45;
+  letter-spacing: -.02em;
   text-wrap: pretty;
 }
 
@@ -1661,7 +1705,7 @@ img, svg {
 
 .prose p {
   color: var(--ink-2);
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.9;
   text-wrap: pretty;
 }
@@ -1679,7 +1723,7 @@ img, svg {
 }
 
 .spec {
-  padding: 18px 18px 16px;
+  padding: 20px 20px 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-soft);
@@ -1689,7 +1733,7 @@ img, svg {
   display: block;
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  font-size: clamp(1.6rem, 2.3vw, 2rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -.03em;
@@ -1699,8 +1743,8 @@ img, svg {
   display: block;
   margin-top: 6px;
   color: var(--ink-3);
-  font-size: 12.5px;
-  line-height: 1.5;
+  font-size: 13.5px;
+  line-height: 1.55;
 }
 
 /* 技术栈表格 */
@@ -1712,7 +1756,7 @@ img, svg {
 }
 
 .stack-grid > div {
-  padding: 16px 18px;
+  padding: 18px 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
@@ -1723,17 +1767,17 @@ img, svg {
   margin-bottom: 6px;
   color: var(--blue);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: .07em;
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
 
 .stack-grid dd {
   margin: 0;
   color: var(--ink-2);
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.75;
 }
 
@@ -1775,7 +1819,7 @@ img, svg {
   margin-top: 12px;
   padding: 0 4px 4px;
   color: #4b5563;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.65;
   text-wrap: pretty;
 }
@@ -1798,7 +1842,7 @@ img, svg {
 .flow-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   margin-top: 24px;
   list-style: none;
 }
@@ -1808,7 +1852,7 @@ img, svg {
   grid-template-columns: 34px minmax(0, 1fr);
   align-items: start;
   gap: 14px;
-  padding: 18px 20px;
+  padding: 20px 22px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-soft);
@@ -1839,31 +1883,31 @@ img, svg {
 .flow-item strong {
   display: block;
   color: var(--ink);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
 }
 
 .flow-item p {
   max-width: 60em;
-  margin-top: 5px;
+  margin-top: 6px;
   color: var(--ink-2);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 14.5px;
+  line-height: 1.85;
   text-wrap: pretty;
 }
 
 /* 提示条 */
 .note-box {
   margin-top: 22px;
-  padding: 16px 20px;
+  padding: 18px 22px;
   border: 1px solid var(--blue-line);
   border-left: 3px solid var(--blue);
   border-radius: 10px;
   background: var(--blue-soft);
   color: var(--ink-2);
-  font-size: 13.5px;
-  line-height: 1.8;
+  font-size: 14.5px;
+  line-height: 1.85;
   text-wrap: pretty;
 }
 
@@ -1885,7 +1929,7 @@ img, svg {
 
 .subhead h3 {
   color: var(--ink);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: -.01em;
@@ -1894,7 +1938,7 @@ img, svg {
 .subhead span {
   color: var(--blue);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-style: normal;
   font-weight: 600;
   letter-spacing: .08em;
@@ -1905,12 +1949,12 @@ img, svg {
 .agent-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 22px;
+  gap: 18px;
+  margin-top: 24px;
 }
 
 .agent-card {
-  padding: 22px 22px 24px;
+  padding: 24px 24px 26px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
@@ -1928,27 +1972,27 @@ img, svg {
   display: block;
   color: var(--blue);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: .07em;
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
 
 .agent-card h3 {
   margin-top: 8px;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.45;
   letter-spacing: -.01em;
 }
 
 .agent-card p {
-  margin-top: 8px;
+  margin-top: 9px;
   color: var(--ink-2);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 15px;
+  line-height: 1.82;
   text-wrap: pretty;
 }
 
@@ -1984,7 +2028,7 @@ img, svg {
 }
 
 .boundary-col {
-  padding: 22px 24px 24px;
+  padding: 24px 26px 26px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-soft);
@@ -1992,7 +2036,7 @@ img, svg {
 
 .boundary-col h3 {
   color: var(--ink);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: -.01em;
@@ -2001,7 +2045,7 @@ img, svg {
 .boundary-col ul {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
   margin-top: 14px;
   padding: 0;
   list-style: none;
@@ -2011,8 +2055,8 @@ img, svg {
   position: relative;
   padding-left: 18px;
   color: var(--ink-2);
-  font-size: 13.5px;
-  line-height: 1.78;
+  font-size: 14.5px;
+  line-height: 1.8;
   text-wrap: pretty;
 }
 
@@ -2036,15 +2080,15 @@ img, svg {
 /* 代码块 */
 .code-block {
   margin: 24px 0 0;
-  padding: 22px 24px;
+  padding: 24px 26px;
   overflow-x: auto;
   border: 1px solid #1e293b;
   border-radius: var(--radius);
   background: var(--dark);
   color: #e2e8f0;
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.85;
+  font-size: 13px;
+  line-height: 1.9;
   tab-size: 2;
   box-shadow: 0 22px 50px -32px rgba(15, 23, 42, .65);
   -webkit-overflow-scrolling: touch;
@@ -2095,7 +2139,7 @@ img, svg {
 .next-project > span {
   color: var(--ink-3);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: .06em;
@@ -2104,7 +2148,7 @@ img, svg {
 
 .next-project strong {
   color: var(--ink);
-  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -.02em;
@@ -2142,7 +2186,7 @@ img, svg {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 24px;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.6;
 }
 
@@ -2211,8 +2255,8 @@ img, svg {
 
   .primary-nav .nav-link {
     display: flex;
-    padding: 12px 14px;
-    font-size: 15px;
+    padding: 13px 16px;
+    font-size: 16px;
     border-radius: 9px;
   }
 
@@ -2378,11 +2422,26 @@ img, svg {
   }
 
   .intro-title {
-    font-size: clamp(2.35rem, 11.5vw, 3.4rem);
+    font-size: clamp(2.15rem, 10.5vw, 3.2rem);
   }
 
   .hero-cn {
-    font-size: 1.08rem;
+    font-size: 1.05rem;
+  }
+
+  .project-toc {
+    gap: 6px;
+    margin-top: 22px;
+  }
+
+  .project-toc-label {
+    flex-basis: 100%;
+    margin-bottom: 2px;
+  }
+
+  .project-toc a {
+    padding: 6px 10px;
+    font-size: 12px;
   }
 
   .hero-desc {
@@ -2407,7 +2466,7 @@ img, svg {
   }
 
   .project-heading {
-    font-size: clamp(2.2rem, 10.5vw, 3rem);
+    font-size: clamp(2.05rem, 9.6vw, 2.8rem);
   }
 
   .project-heading span {
@@ -2481,7 +2540,7 @@ img, svg {
 
 @media (max-width: 520px) {
   .intro-title {
-    font-size: clamp(2.25rem, 11.8vw, 3.1rem);
+    font-size: clamp(2.1rem, 10.8vw, 2.9rem);
   }
 
   .intro-actions {
@@ -2495,7 +2554,7 @@ img, svg {
   }
 
   .contact-title {
-    font-size: 2.25rem;
+    font-size: 2.1rem;
   }
 
   .contact-email {

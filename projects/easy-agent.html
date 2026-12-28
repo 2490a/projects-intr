@@ -7,7 +7,7 @@
   <meta name="description" content="easy-agent 项目开发介绍：TypeScript 编写的终端 AI 编程 Agent 与可部署的 Agent Runtime，包含架构、内置工具、权限审批、上下文工程、运行时服务化与部署方案。">
   <meta name="theme-color" content="#f5f2eb">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=2">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="project-page">
@@ -81,6 +81,17 @@
           </a>
           <a class="arrow-link" href="../index.html#contact">联系我</a>
         </div>
+
+        <nav class="project-toc" aria-label="本页目录">
+          <span class="project-toc-label">本页目录</span>
+          <a href="#overview">项目概览</a>
+          <a href="#stack">技术栈</a>
+          <a href="#architecture">系统架构</a>
+          <a href="#modules">核心模块</a>
+          <a href="#challenges">工程难点</a>
+          <a href="#deployment">部署与运行</a>
+          <a href="#boundaries">边界与后续</a>
+        </nav>
       </div>
     </header>
 
@@ -97,7 +108,7 @@
             <p class="statement">同一套执行内核，三种运行形态：<strong>TUI、脚本与 Runtime 服务池。</strong></p>
             <div class="prose">
               <p>通用对话模型能给出代码片段，却很难可靠地完成真实的软件工程任务：它需要理解项目上下文、按步骤调用工具、在改动文件前获得许可，并让长任务的过程可追踪、可恢复。easy-agent 因此把「执行过程」本身当作工程对象来设计。</p>
-              <p>项目采用分层架构：入口层包含 <code>ea</code> 全屏 TUI、<code>ea -p</code> 非交互模式与 Docker 部署的 <code>ea-runtime</code>；应用层由 <code>app/container.ts</code> 负责依赖装配，Runtime 按任务请求构造隔离执行环境；核心层由自研 <code>AgentController</code> 串联上下文构建、模型调用、工具执行、权限评估与事件输出；本地 TUI 与远端 Runtime 共享同一套回合循环。</p>
+              <p>项目采用分层架构：入口层包含 <code>ea</code> 全屏 TUI、<code>ea -p</code> 非交互模式与 Docker 部署的 <code>ea-runtime</code>；<code>app/container.ts</code> 负责依赖装配，Runtime 按任务请求构造隔离执行环境；核心层由自研 <code>AgentController</code> 串联上下文构建、模型调用、工具执行、权限评估与事件输出。本地 TUI 与远端 Runtime 共享同一套回合循环。</p>
             </div>
             <div class="spec-grid">
               <div class="spec"><strong>8 类</strong><span>内置工具</span></div>
@@ -191,7 +202,7 @@
             <p>Implementation</p>
           </aside>
           <div class="chapter-content">
-            <p class="statement">回合循环、权限模型、上下文工程、扩展机制、Runtime 服务化与可观测性，构成六个核心模块。</p>
+            <p class="statement">从一次工具调用，到可部署的服务池，六个核心模块支撑完整执行链路。</p>
 
             <div class="agent-list">
               <div class="agent-card">
@@ -349,7 +360,7 @@ EA_RUNTIME_CONCURRENCY=4             默认并发 worker 槽数量</code></pre>
             <p>Boundaries &amp; Next</p>
           </aside>
           <div class="chapter-content">
-            <p class="statement">把限制写清楚，比隐藏它们更重要；边界决定了一个工具可以被放心地用到哪里。</p>
+            <p class="statement">把边界写清楚，比隐藏限制更重要——它决定了一个工具能被放心地用到哪里。</p>
             <div class="boundary-grid">
               <div class="boundary-col">
                 <h3>当前边界</h3>
@@ -394,6 +405,6 @@ EA_RUNTIME_CONCURRENCY=4             默认并发 worker 槽数量</code></pre>
     </div>
   </footer>
 
-  <script src="../script.js" defer></script>
+  <script src="../script.js?v=2" defer></script>
 </body>
 </html>

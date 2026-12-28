@@ -61,6 +61,7 @@
     if (header) {
       header.classList.toggle('is-scrolled', window.scrollY > 24);
     }
+    updateTocActive();
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -89,6 +90,49 @@
       revealObserver.observe(el);
     });
   }
+
+  /* ---------- 2.1 项目页目录高亮 ---------- */
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.project-toc a'));
+  var tocSections = tocLinks
+    .map(function (link) {
+      var href = link.getAttribute('href') || '';
+      return href.charAt(0) === '#' ? document.querySelector(href) : null;
+    })
+    .filter(Boolean);
+
+  function setTocActive(id) {
+    tocLinks.forEach(function (link) {
+      var active = Boolean(id) && link.getAttribute('href') === '#' + id;
+      link.classList.toggle('is-active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function updateTocActive() {
+    if (!tocLinks || !tocLinks.length || !tocSections || !tocSections.length) return;
+
+    if (window.scrollY < 180) {
+      setTocActive('');
+      return;
+    }
+
+    var marker = window.innerHeight * 0.34;
+    var activeId = '';
+
+    tocSections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= marker) {
+        activeId = section.id;
+      }
+    });
+
+    setTocActive(activeId);
+  }
+
+  updateTocActive();
 
   /* ---------- 3. 复制邮箱 ---------- */
   var copyBtn = document.querySelector('[data-copy-email]');
