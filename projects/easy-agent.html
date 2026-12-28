@@ -90,7 +90,7 @@
         <section class="chapter-section" id="overview">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">01</span>
-            <h3>项目概览</h3>
+            <h2>项目概览</h2>
             <p>Overview</p>
           </aside>
           <div class="chapter-content">
@@ -112,7 +112,7 @@
         <section class="chapter-section" id="stack">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">02</span>
-            <h3>技术栈</h3>
+            <h2>技术栈</h2>
             <p>Tech Stack</p>
           </aside>
           <div class="chapter-content">
@@ -132,7 +132,7 @@
         <section class="chapter-section" id="architecture">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">03</span>
-            <h3>系统架构</h3>
+            <h2>系统架构</h2>
             <p>Architecture</p>
           </aside>
           <div class="chapter-content">
@@ -187,7 +187,7 @@
         <section class="chapter-section" id="modules">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">04</span>
-            <h3>核心模块与实现</h3>
+            <h2>核心模块与实现</h2>
             <p>Implementation</p>
           </aside>
           <div class="chapter-content">
@@ -196,32 +196,32 @@
             <div class="agent-list">
               <div class="agent-card">
                 <span class="agent-role">01 / Agent Controller</span>
-                <h4>回合循环与内置工具系统</h4>
+                <h3>回合循环与内置工具系统</h3>
                 <p>自研 <code>AgentController</code> 负责「模型调用 → 工具执行 → 结果回填」的单回合循环。内置 8 类工具：<code>read</code> / <code>write</code> / <code>edit</code> / <code>glob</code> / <code>grep</code> / <code>shell</code> / <code>subagent</code> / <code>ask_user</code>。终端侧支持流式 Markdown、工具卡片、推理折叠与回合时间线；<code>-p</code> 模式支持 stdin、JSON / stream-json 输出，并用退出码 0 / 1 / 2 / 130 区分结果。</p>
               </div>
               <div class="agent-card">
                 <span class="agent-role">02 / Permission</span>
-                <h4>权限评估、审批与硬约束</h4>
+                <h3>权限评估、审批与硬约束</h3>
                 <p>默认策略为「读取允许，写入 / 执行 / 联网需确认」。支持 <code>permissions.insideWorkspace / outsideWorkspace / rules</code> 配置与 TUI 内的 <code>/permission</code> 面板；审批支持允许一次、本会话允许与拒绝。默认拦截危险命令，<code>.env*</code>、私钥、<code>.git/config</code> 等敏感目标强制询问；即使在 yolo 模式下，硬约束与显式 deny 仍然生效。</p>
               </div>
               <div class="agent-card">
                 <span class="agent-role">03 / Context Engineering</span>
-                <h4>长任务与上下文工程</h4>
+                <h3>长任务与上下文工程</h3>
                 <p>每次模型调用前检查上下文预算：旧工具输出超过预算时先裁剪，达到阈值时自动压缩较早对话并保留最近消息。有效窗口为 <code>contextWindow</code> 的 50%，默认在 20% 时触发压缩。单层 <code>subagent</code> 默认最多 3 路并行，所有子代理共享 <code>maxSteps</code> 预算；会话写入本地 JSONL，支持 <code>--continue</code>、<code>/sessions</code>、<code>/compact</code> 与 <code>/memory clear</code>。</p>
               </div>
               <div class="agent-card">
                 <span class="agent-role">04 / Extension</span>
-                <h4>SKILL、MCP 与本地插件</h4>
+                <h3>SKILL、MCP 与本地插件</h3>
                 <p>SKILL 从全局与项目 <code>.easy-agent/skills</code> 目录扫描 Markdown 定义；MCP 支持 stdio 与 Streamable HTTP，工具自动以 <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> 暴露；本地插件由 <code>plugin.json</code> 与 ESM / CJS 入口组成，支持注册工具与 <code>beforeToolExecute</code> 等生命周期 hooks，工具自动命名空间化并复用统一的权限、审批、审计与 Trace。</p>
               </div>
               <div class="agent-card">
                 <span class="agent-role">05 / Runtime</span>
-                <h4>无状态 Agent Runtime 服务池</h4>
+                <h3>无状态 Agent Runtime 服务池</h3>
                 <p>Runtime 以无状态执行池提供 HTTP / SSE 接口，按任务请求构造隔离执行环境，默认 4 个并发 worker 槽，同一 <code>sessionId</code> 串行执行。支持内存租约或共享租约目录（TTL 默认 30s）以适配多副本；会话级队列与 <code>contextMode=continue</code> 缓存位于单进程，多副本需要按会话粘滞路由或改用 <code>provided</code> 上下文。提供任务提交、事件流、外部审批、取消、统计、健康检查与 Prometheus 指标。</p>
               </div>
               <div class="agent-card">
                 <span class="agent-role">06 / Admin &amp; Observability</span>
-                <h4>内部管理台与可观测性</h4>
+                <h3>内部管理台与可观测性</h3>
                 <p>管理台（React 19 + Vite + Ant Design + Node BFF）侧边栏按 Agent Runtime、CLI、系统三组划分，包含运行概览、任务管理、CLI 会话、审批与提问中心、运行时实例、基础设置六类功能；CLI 会话直接读取本机 <code>~/.easy-agent/sessions</code>。可观测性由本地 JSONL 会话 / Trace / 审计、pino 结构化日志与 Prometheus 指标组成。</p>
               </div>
             </div>
@@ -247,7 +247,7 @@
         <section class="chapter-section" id="challenges">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">05</span>
-            <h3>工程难点与解决方案</h3>
+            <h2>工程难点与解决方案</h2>
             <p>Engineering Notes</p>
           </aside>
           <div class="chapter-content">
@@ -297,7 +297,7 @@
         <section class="chapter-section" id="deployment">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">06</span>
-            <h3>部署与运行</h3>
+            <h2>部署与运行</h2>
             <p>Deployment</p>
           </aside>
           <div class="chapter-content">
@@ -320,7 +320,7 @@ EA_RUNTIME_CONCURRENCY=4             默认并发 worker 槽数量</code></pre>
 
             <div class="boundary-grid">
               <div class="boundary-col">
-                <h4>容器与存储</h4>
+                <h3>容器与存储</h3>
                 <ul>
                   <li>多阶段构建镜像，容器内以非 root 用户（UID 10001）运行</li>
                   <li>命名卷：<code>ea-runtime-workspaces</code>、<code>ea-runtime-leases</code>、<code>ea-admin-data</code></li>
@@ -329,7 +329,7 @@ EA_RUNTIME_CONCURRENCY=4             默认并发 worker 槽数量</code></pre>
                 </ul>
               </div>
               <div class="boundary-col">
-                <h4>本地 CLI 与测试</h4>
+                <h3>本地 CLI 与测试</h3>
                 <ul>
                   <li><code>npm run typecheck</code> · <code>npm test</code>（Vitest）· <code>npm run build</code> · <code>npm run contracts</code></li>
                   <li>本地数据默认位于 <code>~/.easy-agent/</code>，可用 <code>EA_HOME</code> 覆盖</li>
@@ -345,14 +345,14 @@ EA_RUNTIME_CONCURRENCY=4             默认并发 worker 槽数量</code></pre>
         <section class="chapter-section" id="boundaries">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">07</span>
-            <h3>边界与后续</h3>
+            <h2>边界与后续</h2>
             <p>Boundaries &amp; Next</p>
           </aside>
           <div class="chapter-content">
             <p class="statement">把限制写清楚，比隐藏它们更重要；边界决定了一个工具可以被放心地用到哪里。</p>
             <div class="boundary-grid">
               <div class="boundary-col">
-                <h4>当前边界</h4>
+                <h3>当前边界</h3>
                 <ul>
                   <li>子代理仅支持单层委派，同一模型步内可并行调用，不允许再次派生子代理</li>
                   <li>OS 级沙箱尚未实现；Shell 实际运行在宿主机或容器内，不可信任务需依赖容器与低权限账号</li>
@@ -362,7 +362,7 @@ EA_RUNTIME_CONCURRENCY=4             默认并发 worker 槽数量</code></pre>
                 </ul>
               </div>
               <div class="boundary-col">
-                <h4>可以继续演进的方向</h4>
+                <h3>可以继续演进的方向</h3>
                 <ul>
                   <li>引入 OS / 容器级沙箱与更细粒度的资源配额</li>
                   <li>将任务队列、事件缓冲与租约迁移到可共享的持久化存储</li>

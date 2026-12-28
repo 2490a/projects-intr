@@ -90,7 +90,7 @@
         <section class="chapter-section" id="overview">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">01</span>
-            <h3>项目概览</h3>
+            <h2>项目概览</h2>
             <p>Overview</p>
           </aside>
           <div class="chapter-content">
@@ -112,7 +112,7 @@
         <section class="chapter-section" id="stack">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">02</span>
-            <h3>技术栈</h3>
+            <h2>技术栈</h2>
             <p>Tech Stack</p>
           </aside>
           <div class="chapter-content">
@@ -132,7 +132,7 @@
         <section class="chapter-section" id="architecture">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">03</span>
-            <h3>系统架构</h3>
+            <h2>系统架构</h2>
             <p>Architecture</p>
           </aside>
           <div class="chapter-content">
@@ -187,7 +187,7 @@
         <section class="chapter-section" id="modules">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">04</span>
-            <h3>核心模块与实现</h3>
+            <h2>核心模块与实现</h2>
             <p>Implementation</p>
           </aside>
           <div class="chapter-content">
@@ -196,32 +196,32 @@
             <div class="agent-list">
               <div class="agent-card">
                 <span class="agent-role">01 / Knowledge Base</span>
-                <h4>统一知识库与内容模型</h4>
+                <h3>统一知识库与内容模型</h3>
                 <p>文章与章节共用 <code>wl_write_article</code>（<code>content_type</code> 区分），合集与书籍共用 <code>wl_write_collection</code>（<code>collection_type</code> 区分），目录与分卷使用 <code>wl_write_article_dir</code>，内容与合集 / 目录之间的多对多位置关系存放在 <code>wl_write_article_placement</code>。统一内容视图 API 支撑目录树懒加载、目录搜索、拖拽排序、批量移动与回收站；文件侧抽象 <code>FileStorage</code> 接口（Local / MinIO），支持上传、预览、内容解析与解析记录。</p>
               </div>
               <div class="agent-card">
                 <span class="agent-role">02 / Writing Workspace</span>
-                <h4>写作工作台与版本管理</h4>
+                <h3>写作工作台与版本管理</h3>
                 <p>基于 Vue 3 与 TipTap 3 实现文章、书籍工作台。支持卷章与多级大纲、拖拽排序、历史版本、手动备份、段落化编辑与自动排版；<code>Ctrl/Cmd + S</code> 只保存内容而不创建新版本，内容无变化时跳过保存与备份。版本策略上，手动版本最多保留 50 个、自动版本最多保留 100 个，超出后按规则覆盖或提示。</p>
               </div>
               <div class="agent-card">
                 <span class="agent-role">03 / RAG Pipeline</span>
-                <h4>RAG 知识问答链路</h4>
+                <h3>RAG 知识问答链路</h3>
                 <p>通过 <code>wl_ai_rag_chunk</code> 建立切片索引投影，按 Markdown 标题和章节结构切片，向量索引与关键词检索共用同一套切片。检索按当前 <code>userId</code> 严格隔离，关闭 AI 读取权限的内容不参与问答；发起问答前先检索知识库并把带编号的资料交给模型，回答按 <code>[1] [2]</code> 标注引用，资料不足时明确说明，不编造来源。</p>
               </div>
               <div class="agent-card">
                 <span class="agent-role">04 / Agent Runtime</span>
-                <h4>智能体运行时与工具审批</h4>
+                <h3>智能体运行时与工具审批</h3>
                 <p><code>wl-ai-service</code> 对接 <code>ea-runtime</code> 作为执行内核，新增运行执行内核字段、运行事件、工具审批与会话压缩快照表。前端支持多智能体选择、会话级知识库开关、深度思考与思考强度；写入类操作先生成「待确认产物」，支持预览、应用或丢弃，不静默修改知识库；每次运行记录调用链路、工具参数与结果、Token 用量。</p>
               </div>
               <div class="agent-card">
                 <span class="agent-role">05 / Admin &amp; Observability</span>
-                <h4>后台管理与调用链路</h4>
+                <h3>后台管理与调用链路</h3>
                 <p>后台包含模型配置、调用链路与系统管理：模型管理兼容 OpenAI 接口，支持对话 / 向量模型、默认模型、密钥脱敏与连通性测试；调用链路按对话轮次展示系统提示词、用户输入、知识检索、工具调用、模型思考、最终回答与 Token 用量；系统管理覆盖用户、权限、菜单、配置、日志、操作记录与业务参数。</p>
               </div>
               <div class="agent-card">
                 <span class="agent-role">06 / Editing &amp; Files</span>
-                <h4>文件、摘抄与专项能力</h4>
+                <h3>文件、摘抄与专项能力</h3>
                 <p>支持文件上传、在线预览与解析索引；摘抄编辑与预览合并为一个页面，共用现摘抄编辑器并保留目录归档与快捷键保存；思维导图支持多页签、布局、主题、版本与导出；知识库支持导入拖拽、内容备份与 AI 读写权限控制。</p>
               </div>
             </div>
@@ -251,7 +251,7 @@
         <section class="chapter-section" id="challenges">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">05</span>
-            <h3>工程难点与解决方案</h3>
+            <h2>工程难点与解决方案</h2>
             <p>Engineering Notes</p>
           </aside>
           <div class="chapter-content">
@@ -306,7 +306,7 @@
         <section class="chapter-section" id="deployment">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">06</span>
-            <h3>部署与运维</h3>
+            <h2>部署与运维</h2>
             <p>Deployment</p>
           </aside>
           <div class="chapter-content">
@@ -329,7 +329,7 @@ MySQL 8  ·  Redis 7  ·  MinIO  ·  Qdrant  ·  Nginx</code></pre>
 
             <div class="boundary-grid">
               <div class="boundary-col">
-                <h4>部署与配置</h4>
+                <h3>部署与配置</h3>
                 <ul>
                   <li>Docker Compose 编排业务服务、MySQL、Redis、MinIO、Qdrant 与 Nginx</li>
                   <li>环境变量管理 JWT 密钥、数据库连接、文件存储（local / minio / ftp）与各服务地址</li>
@@ -338,7 +338,7 @@ MySQL 8  ·  Redis 7  ·  MinIO  ·  Qdrant  ·  Nginx</code></pre>
                 </ul>
               </div>
               <div class="boundary-col">
-                <h4>运维与可观测</h4>
+                <h3>运维与可观测</h3>
                 <ul>
                   <li>增量迁移脚本按编号管理，合并脚本在本地验证可重复执行</li>
                   <li>提供部署指南、生产更新流程、备份 / 回滚步骤与上线归档</li>
