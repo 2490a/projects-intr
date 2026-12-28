@@ -3144,6 +3144,712 @@ svg {
   }
 }
 
+/* =========================================================
+   多页面结构：个人介绍页 + 独立项目页
+   ========================================================= */
+
+/* ---------- 首页 · 个人介绍首屏 ---------- */
+.intro-hero {
+  position: relative;
+  padding-top: calc(var(--header-h) + 22px);
+  padding-bottom: clamp(48px, 6vw, 88px);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, .78fr);
+  align-items: end;
+  gap: clamp(28px, 5vw, 80px);
+  padding-top: clamp(36px, 4.6vw, 64px);
+}
+
+.intro-title {
+  margin-top: 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 8.2vw, 8.1rem);
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: -.04em;
+}
+
+.intro-title .line {
+  display: block;
+  white-space: nowrap;
+}
+
+.intro-title .line--indent {
+  padding-left: clamp(0px, 4vw, 62px);
+}
+
+.intro-title em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.intro-desc {
+  max-width: 36em;
+}
+
+.intro-desc strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.intro-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  margin-top: 30px;
+}
+
+.hero-index {
+  width: 100%;
+  padding: 22px 24px 18px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+}
+
+.hero-index-title {
+  margin: 0 0 6px;
+  color: var(--ink-3);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.hero-project {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hero-project-num {
+  padding-top: 1px;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.hero-project-main strong {
+  display: block;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  transition: color .25s;
+}
+
+.hero-project-main strong small {
+  margin-left: 4px;
+  color: var(--ink-3);
+  font-family: var(--font-serif);
+  font-size: .78em;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero-project-role {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.hero-project-tech {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+
+.hero-project-arrow {
+  color: var(--ink-3);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.4;
+  transition: color .25s, transform .3s var(--ease);
+}
+
+.hero-project:hover .hero-project-main strong {
+  color: var(--accent);
+}
+
+.hero-project:hover .hero-project-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.hero-index-note {
+  margin-top: 2px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+/* ---------- 通用区块标题 ---------- */
+.section-heading {
+  margin-bottom: clamp(32px, 4.2vw, 56px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.section-heading-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  align-items: end;
+  gap: 18px clamp(28px, 5vw, 72px);
+  margin-top: 16px;
+}
+
+.section-heading-row .section-title {
+  margin-top: 0;
+}
+
+.section-note {
+  max-width: 34em;
+  justify-self: end;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+
+/* ---------- 个人介绍：关于 + 技术栈 ---------- */
+.profile-section {
+  border-block: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.profile-copy > p {
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+
+.profile-copy > p + p {
+  margin-top: 14px;
+}
+
+.profile-copy > p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.profile-facts {
+  margin-top: 26px;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.tech-group {
+  padding: 16px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tech-group h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.tech-group h3 span {
+  color: var(--ink-3);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.tech-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech-group li {
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ---------- 首页 · 项目列表入口 ---------- */
+.project-list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.project-entry {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 150px;
+  align-items: start;
+  gap: 12px clamp(16px, 2.4vw, 32px);
+  padding: clamp(24px, 3vw, 36px) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.entry-num {
+  padding-top: 4px;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.entry-cat {
+  color: var(--ink-3);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.entry-main h3 {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  transition: color .25s;
+}
+
+.entry-main h3 span {
+  margin-left: 8px;
+  color: var(--ink-3);
+  font-family: var(--font-serif);
+  font-size: .62em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.entry-main > p:not(.entry-cat) {
+  margin-top: 12px;
+  max-width: 58em;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+
+.entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry-tags li {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink-3);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.entry-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  height: 100%;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .05em;
+}
+
+.entry-side > span:first-child {
+  white-space: nowrap;
+}
+
+.entry-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: 15px;
+  transition: background-color .3s, border-color .3s, color .3s, transform .4s var(--ease);
+}
+
+.entry-arrow .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.project-entry:hover .entry-main h3 {
+  color: var(--accent);
+}
+
+.project-entry:hover .entry-arrow {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+  transform: translate(2px, -2px);
+}
+
+/* ---------- 独立项目页 ---------- */
+.project-hero {
+  padding-top: calc(var(--header-h) + 24px);
+  padding-bottom: clamp(30px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink-3);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.project-hero .eyebrow {
+  margin-top: 26px;
+}
+
+.project-heading {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: clamp(2.8rem, 6.2vw, 5.7rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.04em;
+}
+
+.project-heading span {
+  margin-left: 10px;
+  color: var(--ink-3);
+  font-family: var(--font-serif);
+  font-size: .46em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.project-sub {
+  margin-top: 14px;
+  color: var(--ink-3);
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.project-summary {
+  max-width: 48em;
+  margin-top: 22px;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+
+.project-summary code,
+.project-page .prose code,
+.project-page .flow-item code,
+.project-page .agent-card code,
+.project-page .boundary-col code,
+.project-page .note-box code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(30, 29, 26, .04);
+  color: var(--ink);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: .88em;
+}
+
+.project-hero .case-facts {
+  margin-top: 28px;
+  border-top-color: var(--line-strong);
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 26px;
+}
+
+.project-page .chapter-body {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.project-page .chapter-section:first-child {
+  padding-top: clamp(36px, 4.6vw, 56px);
+}
+
+.project-page .chapter-section:last-child {
+  border-bottom: 0;
+}
+
+.project-page .media-grid {
+  margin-top: 0;
+}
+
+.project-page .chapter-content > .statement + .agent-list,
+.project-page .chapter-content > .statement + .flow-list,
+.project-page .chapter-content > .statement + .boundary-grid {
+  margin-top: 26px;
+}
+
+.code-block {
+  margin: 24px 0 0;
+  padding: 20px 22px;
+  overflow-x: auto;
+  border: 1px solid #34352f;
+  border-radius: 6px;
+  background: #232420;
+  color: #e9e4d8;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.9;
+  tab-size: 2;
+  -webkit-overflow-scrolling: touch;
+}
+
+.code-block code,
+.chapter-content .code-block code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  white-space: pre;
+}
+
+.project-page .code-block + .boundary-grid {
+  margin-top: 26px;
+}
+
+.project-footer {
+  padding: 24px 0;
+  background: #222320;
+  color: #969083;
+}
+
+.project-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.project-footer-inner p {
+  margin: 0;
+}
+
+.project-footer a {
+  color: #d8d2c6;
+  text-decoration: none;
+  transition: color .25s;
+}
+
+.project-footer a:hover {
+  color: #e2a888;
+}
+
+/* 项目页与首页新结构响应式 */
+@media (max-width: 1080px) {
+  .project-heading {
+    font-size: clamp(2.7rem, 5.4vw, 4.8rem);
+  }
+}
+
+@media (max-width: 960px) {
+  .intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 40px;
+  }
+
+  .hero-index {
+    max-width: 560px;
+  }
+
+  .section-heading-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+  }
+
+  .section-note {
+    justify-self: start;
+    max-width: 46em;
+  }
+
+  .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .project-heading span {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 760px) {
+  .tech-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-entry {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px 12px;
+  }
+
+  .entry-side {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro-hero {
+    padding-top: calc(var(--header-h) + 16px);
+    padding-bottom: 56px;
+  }
+
+  .intro-title {
+    letter-spacing: -.03em;
+  }
+
+  .intro-title .line--indent {
+    padding-left: 0;
+  }
+
+  .hero-index {
+    padding: 18px 18px 14px;
+  }
+
+  .project-hero {
+    padding-top: calc(var(--header-h) + 18px);
+    padding-bottom: 30px;
+  }
+
+  .project-heading {
+    font-size: clamp(2.4rem, 11.5vw, 3.4rem);
+  }
+
+  .project-heading span {
+    margin-left: 4px;
+  }
+
+  .project-summary {
+    font-size: 15.5px;
+  }
+
+  .code-block {
+    padding: 16px;
+    font-size: 11.5px;
+  }
+
+  .project-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .intro-title {
+    font-size: clamp(2.7rem, 13vw, 3.6rem);
+  }
+
+  .hero-project-tech {
+    font-size: 10px;
+  }
+
+  .entry-main h3 {
+    font-size: 1.6rem;
+  }
+
+  .entry-main > p:not(.entry-cat) {
+    font-size: 14px;
+  }
+}
+
 /* ---------- 减少动态效果 ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

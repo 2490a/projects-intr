@@ -1,6 +1,6 @@
 /* =========================================================
-   产品与 UI 设计作品集 · 交互
-   原生 JS：导航 / 滚动显隐 / 复制邮箱 / 页脚年份
+   个人作品集 · 公共交互
+   吸顶导航 / 移动端菜单 / 滚动显隐 / 复制邮箱 / 页脚年份
    ========================================================= */
 (function () {
   'use strict';
@@ -8,18 +8,15 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---------------------------------------------------------
-     1. 顶部导航：滚动状态 / 移动端菜单 / 当前区块高亮
-     --------------------------------------------------------- */
+  /* ---------- 1. 顶部导航与移动端菜单 ---------- */
   var header = document.getElementById('site-header');
   var primaryNav = document.getElementById('primary-nav');
   var menuToggle = document.querySelector('.menu-toggle');
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
 
   function setMenu(open) {
     if (!primaryNav || !menuToggle) return;
     primaryNav.classList.toggle('is-open', open);
-    header.classList.toggle('menu-open', open);
+    if (header) header.classList.toggle('menu-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
     document.body.classList.toggle('nav-open', open);
@@ -60,63 +57,16 @@
     });
   }
 
-  function setActiveNav(id) {
-    navLinks.forEach(function (link) {
-      var active = Boolean(id) && link.getAttribute('href') === '#' + id;
-      link.classList.toggle('is-active', active);
-      if (active) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-  }
-
-  var navSections = navLinks
-    .map(function (link) {
-      var selector = link.getAttribute('href');
-      return selector && selector.charAt(0) === '#' ? document.querySelector(selector) : null;
-    })
-    .filter(Boolean);
-
-  var observedSections = navSections.slice();
-  Array.prototype.slice.call(document.querySelectorAll('[data-nav]')).forEach(function (el) {
-    if (observedSections.indexOf(el) === -1) {
-      observedSections.push(el);
-    }
-  });
-
-  if ('IntersectionObserver' in window && observedSections.length) {
-    var navObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            setActiveNav(entry.target.dataset.nav || entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-42% 0px -52% 0px', threshold: 0 }
-    );
-    observedSections.forEach(function (section) {
-      navObserver.observe(section);
-    });
-  }
-
   function onScroll() {
     if (header) {
       header.classList.toggle('is-scrolled', window.scrollY > 24);
-    }
-    if (window.scrollY < window.innerHeight * 0.45) {
-      setActiveNav('');
     }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------------------------------------------------------
-     2. 滚动显隐
-     --------------------------------------------------------- */
+  /* ---------- 2. 滚动显隐 ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
 
   if (!('IntersectionObserver' in window) || reduceMotion.matches) {
@@ -140,9 +90,7 @@
     });
   }
 
-  /* ---------------------------------------------------------
-     3. 复制邮箱
-     --------------------------------------------------------- */
+  /* ---------- 3. 复制邮箱 ---------- */
   var copyBtn = document.querySelector('[data-copy-email]');
   var copyTimer = null;
 
@@ -191,11 +139,8 @@
     });
   }
 
-  /* ---------------------------------------------------------
-     4. 页脚年份
-     --------------------------------------------------------- */
-  var yearEl = document.querySelector('[data-year]');
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  /* ---------- 4. 页脚年份 ---------- */
+  document.querySelectorAll('[data-year]').forEach(function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
 })();
