@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="easy-agent 项目封面：任务对话、权限审批与 Agent Runtime 服务池示意">
+  <defs>
+    <style>
+      text { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+      .serif { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif; }
+    </style>
+    <filter id="ea-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#22211e" flood-opacity=".16"/>
+    </filter>
+    <filter id="ea-shadow-sm" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#22211e" flood-opacity=".15"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="900" fill="#d7ded1"/>
+
+  <!-- 背景装饰 -->
+  <circle cx="726" cy="124" r="44" fill="#b65c38"/>
+  <circle cx="1298" cy="152" r="112" fill="none" stroke="#3f4a3a" stroke-opacity=".16"/>
+  <circle cx="1298" cy="152" r="70" fill="none" stroke="#3f4a3a" stroke-opacity=".12"/>
+
+  <!-- 左侧排版 -->
+  <text x="64" y="88" font-size="12" font-weight="600" letter-spacing="2.6" fill="#3f4a3a">AI CODING AGENT — 2026</text>
+  <text x="56" y="210" class="serif" font-size="112" letter-spacing="-3.5" fill="#1e1d1a">easy-agent</text>
+  <text x="62" y="270" font-size="34" font-weight="600" letter-spacing="1.5" fill="#293228">终端里的 AI 编程 Agent</text>
+  <text x="64" y="316" font-size="16" fill="#4f564b">在全屏 TUI 中读写代码、执行命令、运行测试，</text>
+  <text x="64" y="344" font-size="16" fill="#4f564b">并在敏感操作前请求确认。</text>
+
+  <g>
+    <text x="64" y="416" class="serif" font-style="italic" font-size="18" fill="#9f4a2d">01</text>
+    <text x="96" y="416" font-size="15.5" font-weight="600" fill="#22211e">可控执行</text>
+    <text x="64" y="440" font-size="12.5" fill="#5d6358">build · plan · yolo 三种模式，细粒度权限与审批。</text>
+
+    <text x="64" y="486" class="serif" font-style="italic" font-size="18" fill="#9f4a2d">02</text>
+    <text x="96" y="486" font-size="15.5" font-weight="600" fill="#22211e">长任务能力</text>
+    <text x="64" y="510" font-size="12.5" fill="#5d6358">子代理并行、上下文自动压缩与旧工具输出裁剪。</text>
+
+    <text x="64" y="556" class="serif" font-style="italic" font-size="18" fill="#9f4a2d">03</text>
+    <text x="96" y="556" font-size="15.5" font-weight="600" fill="#22211e">服务化 Runtime</text>
+    <text x="64" y="580" font-size="12.5" fill="#5d6358">同一执行内核，支持 HTTP / SSE 与 Docker 部署，配有管理台。</text>
+  </g>
+
+  <text x="64" y="838" font-size="10.5" font-weight="600" letter-spacing="2" fill="#3f4a3a">TUI · AGENT RUNTIME · ADMIN CONSOLE</text>
+  <text x="1376" y="838" text-anchor="end" font-size="10.5" font-weight="600" letter-spacing="2" fill="#3f4a3a">02 / EASY-AGENT — 2026</text>
+
+  <!-- 主任务会话卡片 -->
+  <g filter="url(#ea-shadow)">
+    <rect x="760" y="84" width="616" height="482" rx="26" fill="#fbfaf6"/>
+  </g>
+  <text x="790" y="122" font-size="15" font-weight="700" fill="#22211e">easy-agent</text>
+  <rect x="902" y="103" width="62" height="24" rx="12" fill="#e2e8dc"/>
+  <text x="933" y="119" text-anchor="middle" font-size="11" fill="#3f4a3a">build</text>
+  <circle cx="1236" cy="115" r="4" fill="#b65c38"/>
+  <text x="1348" y="120" text-anchor="end" font-size="11" fill="#7c766b">任务会话 · 进行中</text>
+  <path d="M786 142H1350" stroke="#22211e" stroke-opacity=".09"/>
+
+  <!-- 用户消息 -->
+  <rect x="1014" y="162" width="338" height="48" rx="16" fill="#3f4a3a"/>
+  <text x="1032" y="192" font-size="13.5" fill="#fbfaf6">修复登录接口的空指针，并补充单元测试</text>
+
+  <!-- 助手回复 -->
+  <circle cx="800" cy="248" r="14" fill="#b65c38"/>
+  <text x="800" y="252" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fbfaf6">ea</text>
+  <text x="824" y="253" font-size="14" fill="#55524b">先读取相关实现与测试，再定位问题并验证修复。</text>
+
+  <!-- 工具步骤 -->
+  <rect x="786" y="276" width="564" height="42" rx="12" fill="#f4f1ea"/>
+  <circle cx="808" cy="297" r="5" fill="#3f4a3a"/>
+  <text x="826" y="302" font-size="13" fill="#3e463b">读取   src/auth/login.ts</text>
+  <text x="1332" y="302" text-anchor="end" font-size="11.5" fill="#3f4a3a">完成 ✓</text>
+
+  <rect x="786" y="326" width="564" height="42" rx="12" fill="#f4f1ea"/>
+  <circle cx="808" cy="347" r="5" fill="#3f4a3a"/>
+  <text x="826" y="352" font-size="13" fill="#3e463b">检索   登录相关测试</text>
+  <text x="1332" y="352" text-anchor="end" font-size="11.5" fill="#3f4a3a">4 处匹配 ✓</text>
+
+  <!-- 审批面板 -->
+  <rect x="786" y="380" width="564" height="124" rx="14" fill="#f8efe8" stroke="#d9b29f"/>
+  <text x="808" y="408" font-size="13.5" font-weight="600" fill="#9f4a2d">需要写入文件 · 等待你的确认</text>
+  <text x="808" y="432" font-size="13" fill="#3e463b">修改   src/auth/login.ts      +3 / -1</text>
+  <rect x="808" y="450" width="102" height="36" rx="18" fill="#3f4a3a"/>
+  <text x="859" y="473" text-anchor="middle" font-size="12" fill="#fbfaf6">允许一次</text>
+  <rect x="920" y="450" width="126" height="36" rx="18" fill="none" stroke="#3f4a3a"/>
+  <text x="983" y="473" text-anchor="middle" font-size="12" fill="#3f4a3a">本会话允许</text>
+  <rect x="1056" y="450" width="76" height="36" rx="18" fill="none" stroke="#c9a694"/>
+  <text x="1094" y="473" text-anchor="middle" font-size="12" fill="#9f4a2d">拒绝</text>
+
+  <!-- 输入栏 -->
+  <rect x="786" y="518" width="564" height="34" rx="17" fill="#f4f1ea"/>
+  <text x="806" y="540" font-size="11.5" fill="#8a8377">继续追问，或补充新的任务…</text>
+  <circle cx="1332" cy="535" r="11" fill="#3f4a3a"/>
+  <path d="M1332 540v-10m0 0-4 4m4-4 4 4" fill="none" stroke="#fbfaf6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Runtime 服务池卡片 -->
+  <g transform="rotate(-3 882 683)" filter="url(#ea-shadow-sm)">
+    <rect x="704" y="592" width="356" height="182" rx="22" fill="#2f3a2f"/>
+    <text x="730" y="626" font-size="9.5" font-weight="600" letter-spacing="2" fill="#cfd6c6">AGENT RUNTIME</text>
+    <text x="730" y="654" font-size="16" font-weight="600" fill="#fbfaf6">服务池 · 3 个 worker</text>
+    <circle cx="736" cy="676" r="3.5" fill="#c7d6b7"/>
+    <text x="750" y="680" font-size="12" fill="#e8ebe2">worker-1 · 运行中</text>
+    <circle cx="736" cy="700" r="3.5" fill="#e3b56f"/>
+    <text x="750" y="704" font-size="12" fill="#e8ebe2">worker-2 · 等待审批</text>
+    <circle cx="736" cy="724" r="3.5" fill="#95a08f"/>
+    <text x="750" y="728" font-size="12" fill="#c2c9bb">worker-3 · 空闲</text>
+    <text x="730" y="754" font-size="10.5" fill="#aeb8a8">HTTP / SSE · 外部审批 · Docker 部署</text>
+  </g>
+
+  <!-- 管理台卡片 -->
+  <g transform="rotate(3 1206 668)" filter="url(#ea-shadow-sm)">
+    <rect x="1036" y="572" width="340" height="192" rx="22" fill="#fbfaf6"/>
+    <text x="1060" y="602" font-size="9.5" font-weight="600" letter-spacing="1.8" fill="#8a8377">WEB CONSOLE — 2026</text>
+    <text x="1060" y="630" font-size="17" font-weight="600" fill="#22211e">管理台 · 任务与审批</text>
+
+    <text x="1060" y="676" class="serif" font-size="30" fill="#9f4a2d">2</text>
+    <text x="1060" y="696" font-size="11" fill="#6b655b">运行中</text>
+
+    <text x="1162" y="676" class="serif" font-size="30" fill="#9f4a2d">3</text>
+    <text x="1162" y="696" font-size="11" fill="#6b655b">排队中</text>
+
+    <text x="1264" y="676" class="serif" font-size="30" fill="#9f4a2d">1</text>
+    <text x="1264" y="696" font-size="11" fill="#6b655b">待审批</text>
+
+    <path d="M1060 712H1352" stroke="#22211e" stroke-opacity=".1"/>
+    <text x="1060" y="738" font-size="11" fill="#6b655b">任务列表 → 审批中心 → 事件流</text>
+  </g>
+</svg>

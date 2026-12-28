@@ -1,6 +1,6 @@
 /* =========================================================
    产品与 UI 设计作品集 · 交互
-   原生 JS：导航 / 滚动显隐 / 项目筛选 / 项目介绍弹窗 / 复制邮箱
+   原生 JS：导航 / 滚动显隐 / 项目介绍弹窗 / 复制邮箱
    ========================================================= */
 (function () {
   'use strict';
@@ -134,153 +134,89 @@
   }
 
   /* ---------------------------------------------------------
-     3. 项目筛选
-     --------------------------------------------------------- */
-  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-  var workGrid = document.getElementById('work-grid');
-  var projectCards = workGrid
-    ? Array.prototype.slice.call(workGrid.querySelectorAll('.project'))
-    : [];
-  var filterStatus = document.getElementById('filter-status');
-
-  filterButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      var filter = button.dataset.filter || 'all';
-      var visibleCount = 0;
-
-      filterButtons.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', String(btn === button));
-      });
-
-      projectCards.forEach(function (card) {
-        var categories = (card.dataset.categories || '').split(/\s+/);
-        var show = filter === 'all' || categories.indexOf(filter) !== -1;
-        card.hidden = !show;
-
-        if (show) {
-          visibleCount += 1;
-          if (
-            card.classList.contains('is-visible') &&
-            !reduceMotion.matches &&
-            typeof card.animate === 'function'
-          ) {
-            card.animate(
-              [
-                { opacity: 0, transform: 'translateY(18px)' },
-                { opacity: 1, transform: 'none' }
-              ],
-              {
-                duration: 560,
-                delay: Math.min(visibleCount - 1, 3) * 70,
-                easing: 'cubic-bezier(.22, 1, .36, 1)',
-                fill: 'backwards'
-              }
-            );
-          }
-        }
-      });
-
-      if (workGrid) {
-        workGrid.classList.toggle('is-filtered', filter !== 'all');
-        workGrid.classList.toggle('is-single', visibleCount === 1);
-      }
-      if (filterStatus) {
-        filterStatus.textContent = '已显示 ' + visibleCount + ' 个项目';
-      }
-    });
-  });
-
-  /* ---------------------------------------------------------
-     4. 项目介绍弹窗
+     3. 项目介绍弹窗
      --------------------------------------------------------- */
   var PROJECTS = {
-    habitat: {
+    zhiyu: {
       index: '01',
-      ratio: '16 / 9',
-      meta: '移动应用 · 智能家居 — 2026',
-      title: '栖居',
-      titleEn: 'Habitat',
-      en: 'A calmer way to live with your home.',
-      lead: '让全屋设备隐入日常的智能家居 App。我们把 12 类设备的控制，收进三个简单动作里，让家安静地回应用户的生活节奏。',
+      meta: '知识管理 · AI 应用 — 2026',
+      title: '知屿',
+      titleEn: 'Zhiyu',
+      en: 'A personal knowledge workspace, with an AI companion.',
+      lead: '一套面向个人知识管理与内容创作的全栈平台。文章、书籍、思维导图、文件与 AI 智能问答共享同一套知识体系，从资料沉淀、目录整理、内容检索到专注写作与智能辅助，形成连贯的工作流。',
       facts: [
-        ['角色', '产品设计 / UI 设计'],
-        ['周期', '10 周 · 2026'],
-        ['领域', '智能家居 · 消费科技'],
-        ['交付', '用户研究 / 信息架构 / UI 与动效']
+        ['角色', '产品设计 / 界面设计'],
+        ['时间', '2026 · 持续迭代'],
+        ['领域', '个人知识管理 · AI 应用'],
+        ['组成', '前台工作台 / 管理后台 / 智能体服务']
       ],
-      challenge: '团队此前把设备控制做成一个功能平铺的「遥控器」：设备越多，首页越拥挤，新用户第一次使用时常常找不到想用的功能。我们的目标，是让控制感退到生活后面，让家看起来安静、有序。',
-      approach: '我们把首页从「设备列表」改为「生活场景」：回家、离家、观影、睡眠四个场景，配合一块可旋转的温控与灯光卡片。视觉上采用暖白、鼠尾草绿与低对比，减少屏幕在夜晚对眼睛的打扰；动效只用来表达状态变化，而不是装饰。',
+      cover: {
+        src: 'assets/projects/zhiyu/home.png',
+        alt: '知屿首页工作台界面：快捷入口、内容统计、最近更新与本周活跃'
+      },
+      gallery: [
+        {
+          src: 'assets/projects/zhiyu/directories.png',
+          alt: '知屿知识库界面：左侧目录树与右侧内容卡片',
+          caption: '知识库 — 按层级展开目录树，统一管理文章、书籍、思维导图与文件。'
+        },
+        {
+          src: 'assets/projects/zhiyu/article-editor.png',
+          alt: '知屿文章工作台界面：正文编辑、大纲与版本记录',
+          caption: '文章工作台 — 正文编辑、大纲定位与版本记录，提供专注的写作环境。'
+        },
+        {
+          src: 'assets/projects/zhiyu/ai.png',
+          alt: '知屿知识问答界面：回答附带引用来源与检索信息',
+          caption: '知识问答 — 基于个人知识库的 RAG 回答，附带可追溯的引用来源。'
+        }
+      ],
+      challenge: '知识常常散落在文章、书籍、文件和导图里，工具之间彼此割裂：记录了很多，却很难在需要时被重新找到、理解和继续使用。知屿想解决的，是让资料从「存下来」真正走向「用起来」，同时保持 AI 写操作的可控与可追溯。',
+      approach: '以统一知识库为底座，把文章、书籍、思维导图、文件与知识问答放进同一个工作流。首页提供快捷入口与内容总览，知识库用目录树和统一卡片组织内容，写作工作台支持专注编辑、版本与大纲；AI 侧通过 RAG 检索并展示引用来源，把修改类操作做成「待确认产物」，由用户决定应用或丢弃，避免静默修改知识库。',
       results: [
-        ['3.2×', '场景功能使用率'],
-        ['+41%', '新用户首周留存'],
-        ['4.8', 'App Store 用户评分']
-      ]
+        ['4 类', '知识内容统一管理'],
+        ['5 类', '专用智能体与助手'],
+        ['3 端', '前台 / 后台 / 智能体服务']
+      ],
+      repo: 'https://gitee.com/xinshan/zhiyu.git'
     },
-    moment: {
+    'easy-agent': {
       index: '02',
-      ratio: '4 / 3',
-      meta: '网页体验 · 影像管理 — 2025',
-      title: '拾光',
-      titleEn: 'Moment',
-      en: 'A gentle place for the memories you keep.',
-      lead: '一个帮家庭整理与重温照片的线上空间，让上万张散落的影像，重新变成可以讲述的记忆。',
+      meta: 'AI 编程工具 · Agent Runtime — 2026',
+      title: 'easy-agent',
+      titleEn: 'AI Coding Agent',
+      en: 'A terminal-first coding agent, built for real engineering tasks.',
+      lead: '终端里的 AI 编程 Agent：在全屏 TUI 中读写代码、执行命令、运行测试，并在敏感操作前请求确认；同时提供服务化的 Agent Runtime 服务池与内部管理台。',
       facts: [
-        ['角色', 'UI / UX 设计'],
-        ['周期', '8 周 · 2025'],
-        ['领域', '影像工具 · 家庭用户'],
-        ['交付', '用户访谈 / 信息架构 / 响应式设计']
+        ['角色', '产品设计 / 界面设计'],
+        ['时间', '2026 · 持续迭代'],
+        ['领域', 'AI 编程工具 · Agent Runtime'],
+        ['形态', '终端 TUI / Runtime 服务池 / Web 管理台']
       ],
-      challenge: '用户并不缺存照片的地方，缺的是「重新看见」它们的理由。旧方案按日期平铺缩略图，信息过载，用户很少再次翻看。我们需要设计一种更温和的浏览与整理方式，让照片重新成为家庭对话的入口。',
-      approach: '我们以「时间线 + 主题相册 + 人物关系」三层结构重组内容，首页只展示一个「今日回忆」与一条可继续整理的时间线。浏览界面采用杂志式留白与大幅影像，弱化工具栏；上传与整理则做成轻量的分步流程，降低操作压力。',
-      results: [
-        ['+52%', '相册回访率'],
-        ['2.1×', '单次浏览时长'],
-        ['4.7', '用户满意度评分']
-      ]
-    },
-    qinghe: {
-      index: '03',
-      ratio: '4 / 5',
-      meta: '品牌与网页 · 健康生活方式 — 2025',
-      title: '青禾',
-      titleEn: 'Qinghe',
-      en: 'A gentler rhythm for every day.',
-      lead: '为新生活方式品牌「青禾」打造的品牌视觉与官网，把「回归日常节奏」的理念，落到每一次浏览与呼吸之间。',
-      facts: [
-        ['角色', '视觉设计 / 网页设计'],
-        ['周期', '6 周 · 2025'],
-        ['领域', '健康生活 · 新消费品牌'],
-        ['交付', '品牌识别 / 编辑系统 / 官网设计']
+      cover: {
+        src: 'assets/projects/easy-agent/cover.svg',
+        alt: 'easy-agent 项目封面：任务对话、权限审批、Agent Runtime 服务池与管理台示意'
+      },
+      gallery: [
+        {
+          src: 'assets/projects/easy-agent/tui-preview.svg',
+          alt: 'easy-agent 全屏 TUI 界面示意：对话、工具卡片、审批与提问面板',
+          caption: '全屏 TUI — 流式对话、工具卡片、推理折叠，以及审批与提问面板。'
+        },
+        {
+          src: 'assets/projects/easy-agent/admin-console.svg',
+          alt: 'easy-agent 内部管理台示意：任务列表、审批与事件流',
+          caption: '内部管理台 — 任务提交与追踪、审批处理、运行时状态与事件流。'
+        }
       ],
-      challenge: '品牌原有视觉偏向强调功效，与「温和、日常、可持续」的产品理念脱节。官网需要在没有大量产品图的情况下，依然让人感受到品牌的节奏与信任感。',
-      approach: '视觉以禾本科植物的生长线条与留白为灵感，选用低饱和的草木绿与米纸色；标题使用克制的衬线字体，正文保持疏朗行距。官网采用章节式滚动，把理念、成分与日常练习分成三段节奏，避免传统电商式的密集陈列。',
+      challenge: '通用对话模型能给出代码，却很难可靠地完成真实的软件工程任务：它需要理解项目上下文、按步骤使用工具、在改动文件前获得许可，并让长任务的过程可追踪、可恢复。',
+      approach: '把执行过程拆成清晰可控的回合：模型规划、工具调用、权限评估与用户确认。提供 build / plan / yolo 三种模式，敏感操作先请求确认；通过子代理并行、上下文自动压缩与旧工具输出裁剪支撑长任务。同一执行内核既运行在本地全屏 TUI，也以无状态 Runtime 服务池对外提供 HTTP/SSE 接口，并配有 Web 管理台查看任务、审批与运行状态。',
       results: [
-        ['+64%', '官网平均阅读时长'],
-        ['3.4×', '品牌搜索量'],
-        ['12 家', '生活方式媒体报道']
-      ]
-    },
-    flow: {
-      index: '04',
-      ratio: '16 / 10',
-      meta: '设计系统 · 协作工具 — 2024',
-      title: 'FLOW',
-      titleEn: 'Design System',
-      en: 'One language for every page and every handoff.',
-      lead: '为团队协作产品 FLOW 建立的一套跨平台设计系统，让 40 多个页面拥有一致的语言与更快的交付节奏。',
-      facts: [
-        ['角色', '设计系统负责人'],
-        ['周期', '12 周 · 2024'],
-        ['领域', '企业服务 · 团队协作'],
-        ['交付', '设计语言 / 组件规范 / 协作流程']
+        ['3 种', '执行模式：build / plan / yolo'],
+        ['1 套', '执行内核，TUI 与 Runtime 共享'],
+        ['全链路', '会话、审批与 Trace 可观测']
       ],
-      challenge: '产品快速扩张后，不同模块的按钮、表单与间距各自为政：同一个操作在不同页面长得不一样，新成员也很难判断该用哪个样式。设计系统需要统一体验，但不能牺牲各业务线的效率。',
-      approach: '从色彩、字体、间距、圆角与层级建立最小可用的基础规范，再梳理出 32 个核心组件与 6 种典型页面模板。与研发团队共同制定命名与交付规则，并通过真实业务页面反过来校验组件的覆盖度，而不是做一个孤立的组件库。',
-      results: [
-        ['32 个', '核心组件与模板'],
-        ['−46%', '界面走查问题'],
-        ['1.8×', '设计交付速度']
-      ]
+      repo: 'https://gitee.com/xinshan/easy-agent.git'
     }
   };
 
@@ -305,7 +241,9 @@
     var challengeEl = dialog.querySelector('#dialog-challenge');
     var approachEl = dialog.querySelector('#dialog-approach');
     var resultsEl = dialog.querySelector('#dialog-results');
-    var visualEl = dialog.querySelector('[data-dialog-visual]');
+    var visualEl = dialog.querySelector('#dialog-visual');
+    var galleryEl = dialog.querySelector('#dialog-gallery');
+    var repoEl = dialog.querySelector('#dialog-repo');
 
     if (indexEl) indexEl.textContent = data.index;
     if (metaEl) metaEl.textContent = data.meta;
@@ -323,20 +261,28 @@
 
     if (visualEl) {
       visualEl.replaceChildren();
-      visualEl.style.aspectRatio = data.ratio || '16 / 9';
-      visualEl.classList.toggle('is-portrait', data.ratio === '4 / 5');
+      var coverImg = document.createElement('img');
+      coverImg.src = data.cover.src;
+      coverImg.alt = data.cover.alt;
+      coverImg.loading = 'lazy';
+      visualEl.appendChild(coverImg);
+    }
 
-      var sourceSvg = trigger && trigger.closest
-        ? trigger.closest('.project').querySelector('.project-media svg')
-        : null;
-      if (sourceSvg) {
-        var cloned = sourceSvg.cloneNode(true);
-        cloned.removeAttribute('role');
-        cloned.removeAttribute('aria-label');
-        cloned.setAttribute('aria-hidden', 'true');
-        cloned.setAttribute('focusable', 'false');
-        visualEl.appendChild(cloned);
-      }
+    if (galleryEl) {
+      galleryEl.replaceChildren();
+      data.gallery.forEach(function (item) {
+        var figure = document.createElement('figure');
+        figure.className = 'gallery-item';
+        var img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.alt;
+        img.loading = 'lazy';
+        var caption = document.createElement('figcaption');
+        caption.textContent = item.caption;
+        figure.appendChild(img);
+        figure.appendChild(caption);
+        galleryEl.appendChild(figure);
+      });
     }
 
     if (factsEl) {
@@ -366,6 +312,11 @@
         li.appendChild(span);
         resultsEl.appendChild(li);
       });
+    }
+
+    if (repoEl) {
+      repoEl.href = data.repo || '#';
+      repoEl.hidden = !data.repo;
     }
 
     var scroller = dialog.querySelector('.dialog-scroll');
@@ -440,7 +391,7 @@
   }
 
   /* ---------------------------------------------------------
-     5. 复制邮箱
+     4. 复制邮箱
      --------------------------------------------------------- */
   var copyBtn = document.querySelector('[data-copy-email]');
   var copyTimer = null;
@@ -491,7 +442,7 @@
   }
 
   /* ---------------------------------------------------------
-     6. 页脚年份
+     5. 页脚年份
      --------------------------------------------------------- */
   var yearEl = document.querySelector('[data-year]');
   if (yearEl) {

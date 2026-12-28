@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="easy-agent TUI 界面示意">
+  <defs>
+    <linearGradient id="termbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101827"/>
+      <stop offset="1" stop-color="#0b111e"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: 'Cascadia Code','Consolas','Noto Sans SC',monospace; }
+      .sans { font-family: 'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
+      .dim { fill: #7f8fa9; }
+      .text { fill: #dbe5f7; }
+      .accent { fill: #7c9cff; }
+      .green { fill: #5ee0c8; }
+      .yellow { fill: #f3c96b; }
+      .muted { fill: #9fb0ca; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" rx="20" fill="#e9eef7"/>
+  <rect x="22" y="22" width="1156" height="676" rx="14" fill="url(#termbg)" stroke="#23324d"/>
+  <rect x="22" y="22" width="1156" height="38" rx="14" fill="#162136"/>
+  <circle cx="48" cy="41" r="6" fill="#ff6b6b"/>
+  <circle cx="68" cy="41" r="6" fill="#ffd166"/>
+  <circle cx="88" cy="41" r="6" fill="#5ee0c8"/>
+  <text x="112" y="46" class="mono" font-size="12" fill="#8294b3">easy-agent v0.1.0 — build — session 01MAR…  ·  ~/project</text>
+
+  <!-- Header line -->
+  <text x="44" y="86" class="mono" font-size="12" fill="#7c9cff">easy-agent</text>
+  <text x="140" y="86" class="mono" font-size="12" fill="#6d7f9e">v0.1.0</text>
+  <rect x="194" y="72" width="58" height="20" rx="10" fill="#1c3156"/>
+  <text x="211" y="86" class="mono" font-size="11" fill="#9fe6d7">build</text>
+  <text x="264" y="86" class="mono" font-size="12" fill="#6d7f9e">model: opencode/deepseek-v4.1-flash</text>
+  <text x="980" y="86" class="mono" font-size="12" fill="#6d7f9e">cwd: ~/project</text>
+  <line x1="36" y1="102" x2="1164" y2="102" stroke="#24344f"/>
+
+  <!-- Transcript -->
+  <text x="44" y="134" class="mono" font-size="12" fill="#8ea5ff">You</text>
+  <text x="88" y="134" class="mono" font-size="12" fill="#e9effb">修复登录接口的空指针，并补充单元测试</text>
+
+  <text x="44" y="166" class="mono" font-size="12" fill="#5ee0c8">ea</text>
+  <text x="88" y="166" class="mono" font-size="12" fill="#9fb0ca">先查看登录实现与相关测试，再定位问题并验证修复。</text>
+
+  <rect x="88" y="184" width="520" height="30" rx="7" fill="#14213a" stroke="#273a5c"/>
+  <text x="104" y="204" class="mono" font-size="11" fill="#7c9cff">●</text>
+  <text x="120" y="204" class="mono" font-size="11" fill="#c8d6ef">read</text>
+  <text x="166" y="204" class="mono" font-size="11" fill="#8fa3c4">src/auth/login.ts</text>
+  <text x="580" y="204" class="mono" font-size="10" fill="#5ee0c8">✓ 82 lines</text>
+
+  <rect x="88" y="220" width="520" height="30" rx="7" fill="#14213a" stroke="#273a5c"/>
+  <text x="104" y="240" class="mono" font-size="11" fill="#7c9cff">●</text>
+  <text x="120" y="240" class="mono" font-size="11" fill="#c8d6ef">grep</text>
+  <text x="166" y="240" class="mono" font-size="11" fill="#8fa3c4">"login("  src/auth  tests</text>
+  <text x="580" y="240" class="mono" font-size="10" fill="#5ee0c8">✓ 4 matches</text>
+
+  <rect x="88" y="258" width="520" height="96" rx="8" fill="#13203a" stroke="#2e4a75"/>
+  <text x="104" y="280" class="mono" font-size="11" fill="#f3c96b">需要写入文件（审批）</text>
+  <text x="104" y="300" class="mono" font-size="11" fill="#8fa3c4">edit  src/auth/login.ts</text>
+  <text x="104" y="320" class="mono" font-size="11" fill="#5ee0c8">+ 3</text>
+  <text x="134" y="320" class="mono" font-size="11" fill="#ff8f8f">- 1</text>
+  <text x="168" y="320" class="mono" font-size="11" fill="#8fa3c4">if (!session) throw new AuthError("unauthorized");</text>
+  <text x="104" y="340" class="mono" font-size="11" fill="#6d7f9e">[y] 允许一次   [a] 本会话允许   [n] 拒绝</text>
+
+  <text x="44" y="390" class="mono" font-size="12" fill="#8ea5ff">You</text>
+  <text x="88" y="390" class="mono" font-size="12" fill="#e9effb">顺便把这个模块的公共函数都补上类型注释</text>
+
+  <text x="44" y="422" class="mono" font-size="12" fill="#5ee0c8">ea</text>
+  <text x="88" y="422" class="mono" font-size="12" fill="#9fb0ca">明白，我先确认范围再改。</text>
+
+  <!-- Question panel -->
+  <line x1="36" y1="450" x2="1164" y2="450" stroke="#24344f"/>
+  <rect x="44" y="464" width="700" height="152" rx="10" fill="#101a2e" stroke="#2d456f"/>
+  <rect x="44" y="464" width="4" height="152" rx="2" fill="#7c9cff"/>
+  <rect x="64" y="478" width="152" height="22" rx="11" fill="#1e3157"/>
+  <text x="78" y="493" class="mono" font-size="11" fill="#9fe6d7">Question · 等待回答</text>
+  <text x="224" y="493" class="mono" font-size="11" fill="#9fb0ca">问题 1/2</text>
+  <text x="292" y="493" class="mono" font-size="11" fill="#6d7f9e">请选择要处理的范围</text>
+  <text x="64" y="522" class="mono" font-size="12" fill="#e4ecfb">需要为哪些功能补充类型注释？</text>
+  <text x="64" y="548" class="mono" font-size="12" fill="#5ee0c8">[x] 1. 登录与鉴权函数</text>
+  <text x="64" y="570" class="mono" font-size="12" fill="#dbe5f7">[x] 2. 会话刷新逻辑</text>
+  <text x="64" y="592" class="mono" font-size="12" fill="#9fb0ca">[ ] 3. 自定义回答…</text>
+  <rect x="64" y="602" width="82" height="24" rx="6" fill="#1e3157" stroke="#3d5a95"/>
+  <text x="78" y="618" class="mono" font-size="11" fill="#9fe6d7">[ 确定 ]</text>
+  <text x="164" y="618" class="mono" font-size="11" fill="#ff9b9b">[ 取消 ]</text>
+
+  <!-- Composer / status -->
+  <line x1="36" y1="640" x2="1164" y2="640" stroke="#24344f"/>
+  <text x="44" y="668" class="mono" font-size="12" fill="#5ee0c8">●</text>
+  <text x="62" y="668" class="mono" font-size="12" fill="#9fb0ca">等待用户回答…  2.8s  ·  Esc 跳过问题 · Ctrl+C 停止回合</text>
+  <text x="44" y="690" class="mono" font-size="12" fill="#7c9cff">›</text>
+  <text x="62" y="690" class="mono" font-size="12" fill="#6d7f9e">输入消息…</text>
+
+  <!-- Sidebar -->
+  <line x1="790" y1="102" x2="790" y2="698" stroke="#24344f"/>
+  <rect x="804" y="116" width="344" height="544" rx="12" fill="#0d1526" stroke="#22324c"/>
+  <rect x="820" y="132" width="120" height="24" rx="12" fill="#1b2d52"/>
+  <text x="836" y="148" class="mono" font-size="11" fill="#a8c4f5">对话信息</text>
+  <line x1="820" y1="168" x2="1132" y2="168" stroke="#22324c"/>
+
+  <text x="824" y="198" class="mono" font-size="11" fill="#6d7f9f">会话</text>
+  <text x="880" y="198" class="mono" font-size="12" fill="#e3ecfb">修复登录空指针</text>
+  <text x="824" y="230" class="mono" font-size="11" fill="#6d7f9f">模型</text>
+  <text x="880" y="230" class="mono" font-size="11" fill="#a8c4f5">opencode/deepseek-v4.1</text>
+  <text x="824" y="260" class="mono" font-size="11" fill="#6d7f9f">模式</text>
+  <text x="880" y="260" class="mono" font-size="12" fill="#7c9cff">build</text>
+  <line x1="820" y1="278" x2="1132" y2="278" stroke="#22324c"/>
+
+  <text x="824" y="306" class="mono" font-size="11" fill="#6d7f9f">上下文</text>
+  <text x="1100" y="306" class="mono" font-size="11" fill="#5ee0c8">18.4%</text>
+  <text x="824" y="334" class="mono" font-size="16" fill="#5ee0c8">█</text>
+  <text x="840" y="334" class="mono" font-size="16" fill="#5ee0c8">█</text>
+  <text x="856" y="334" class="mono" font-size="16" fill="#5ee0c8">█</text>
+  <text x="872" y="334" class="mono" font-size="16" fill="#5ee0c8">█</text>
+  <text x="888" y="334" class="mono" font-size="16" fill="#5ee0c8">█</text>
+  <text x="904" y="334" class="mono" font-size="16" fill="#273854">░░░░░░░░░░░░</text>
+  <text x="824" y="358" class="mono" font-size="11" fill="#8fa3c4">9.2万 / 50万 tok</text>
+  <line x1="820" y1="376" x2="1132" y2="376" stroke="#22324c"/>
+
+  <text x="824" y="404" class="mono" font-size="11" fill="#6d7f9f">累计 Tokens</text>
+  <text x="824" y="428" class="mono" font-size="12" fill="#5ee0c8">输入</text>
+  <text x="864" y="428" class="mono" font-size="12" fill="#dbe5f7">12.4万</text>
+  <text x="920" y="428" class="mono" font-size="11" fill="#6d7f9f">→</text>
+  <text x="942" y="428" class="mono" font-size="12" fill="#5ee0c8">输出</text>
+  <text x="982" y="428" class="mono" font-size="12" fill="#dbe5f7">2.1万</text>
+  <line x1="820" y1="446" x2="1132" y2="446" stroke="#22324c"/>
+
+  <text x="824" y="474" class="mono" font-size="12" fill="#9fb0ca">对话 3 轮</text>
+  <text x="824" y="500" class="mono" font-size="12" fill="#9fb0ca">步数 12/128</text>
+  <text x="824" y="526" class="mono" font-size="12" fill="#f3c96b">状态 等待回答…</text>
+  <text x="824" y="562" class="mono" font-size="11" fill="#5b6e8e">── 提示 ──</text>
+  <text x="824" y="586" class="mono" font-size="11" fill="#7f93b2">/ 命令   ? 帮助</text>
+  <text x="824" y="606" class="mono" font-size="11" fill="#7f93b2">Tab 切换模式</text>
+  <text x="824" y="626" class="mono" font-size="11" fill="#7f93b2">Ctrl+O 展开工具</text>
+</svg>
