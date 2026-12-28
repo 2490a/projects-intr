@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <style>
+      .f { font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+      .title { fill: #101828; font-size: 32px; font-weight: 600; }
+      .subtitle { fill: #667085; font-size: 14px; }
+      .step-title { fill: #1d2939; font-size: 15px; font-weight: 600; }
+      .step-desc { fill: #667085; font-size: 11px; }
+      .panel-title { fill: #1d2939; font-size: 16px; font-weight: 600; }
+      .bullet { fill: #4b5563; font-size: 12px; }
+    </style>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#101828" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#8eabdb"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f4f6fa"/>
+
+  <rect x="60" y="42" width="6" height="24" rx="3" fill="#2f6fed"/>
+  <text x="80" y="64" class="f title">智能体执行流程</text>
+  <text x="80" y="96" class="f subtitle">从一句目标，到可追溯的执行链路：理解目标、规划思考、工具与检索、产物与回答、确认与沉淀。</text>
+
+  <!-- 步骤 01 -->
+  <rect x="60" y="132" width="192" height="228" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <rect x="82" y="154" width="30" height="24" rx="8" fill="#eef4ff"/>
+  <text x="90" y="171" class="f" font-size="11" font-weight="600" fill="#2f6fed">01</text>
+  <circle cx="100" cy="212" r="23" fill="#eef4ff"/>
+  <circle cx="100" cy="212" r="9" fill="none" stroke="#2f6fed" stroke-width="2"/>
+  <path d="M100 203v18M91 212h18" stroke="#2f6fed" stroke-width="2" stroke-linecap="round"/>
+  <text x="82" y="266" class="f step-title">理解目标</text>
+  <text x="82" y="290" class="f step-desc">解析用户需求、上下文、</text>
+  <text x="82" y="308" class="f step-desc">项目空间与约束条件</text>
+
+  <line x1="252" y1="246" x2="278" y2="246" stroke="#8eabdb" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 步骤 02 -->
+  <rect x="282" y="132" width="192" height="228" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <rect x="304" y="154" width="30" height="24" rx="8" fill="#e9faf6"/>
+  <text x="312" y="171" class="f" font-size="11" font-weight="600" fill="#0f9b8c">02</text>
+  <circle cx="322" cy="212" r="23" fill="#e9faf6"/>
+  <path d="M322 198l4 8 9 1-6.5 6.3 1.5 9-8-4.3-8 4.3 1.5-9-6.5-6.3 9-1z" fill="none" stroke="#0f9b8c" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="304" y="266" class="f step-title">规划思考</text>
+  <text x="304" y="290" class="f step-desc">选择运行模式、拆分任务步骤、</text>
+  <text x="304" y="308" class="f step-desc">决定是否调用工具</text>
+
+  <line x1="474" y1="246" x2="500" y2="246" stroke="#8eabdb" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 步骤 03 -->
+  <rect x="504" y="132" width="192" height="228" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <rect x="526" y="154" width="30" height="24" rx="8" fill="#fff6e8"/>
+  <text x="534" y="171" class="f" font-size="11" font-weight="600" fill="#b45309">03</text>
+  <circle cx="544" cy="212" r="23" fill="#fff6e8"/>
+  <circle cx="538" cy="208" r="6" fill="none" stroke="#b45309" stroke-width="1.8"/>
+  <path d="M543 213l8 8" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="526" y="266" class="f step-title">工具与检索</text>
+  <text x="526" y="290" class="f step-desc">读取上下文、RAG 检索知识、</text>
+  <text x="526" y="308" class="f step-desc">查询创作结构与记忆</text>
+
+  <line x1="696" y1="246" x2="722" y2="246" stroke="#8eabdb" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 步骤 04 -->
+  <rect x="726" y="132" width="192" height="228" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <rect x="748" y="154" width="30" height="24" rx="8" fill="#f4efff"/>
+  <text x="756" y="171" class="f" font-size="11" font-weight="600" fill="#7c3aed">04</text>
+  <circle cx="766" cy="212" r="23" fill="#f4efff"/>
+  <rect x="753" y="200" width="26" height="24" rx="5" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+  <path d="M759 208h14M759 214h10" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="748" y="266" class="f step-title">产物与回答</text>
+  <text x="748" y="290" class="f step-desc">生成结构化产物或</text>
+  <text x="748" y="308" class="f step-desc">带引用来源的最终回答</text>
+
+  <line x1="918" y1="246" x2="944" y2="246" stroke="#8eabdb" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 步骤 05 -->
+  <rect x="948" y="132" width="192" height="228" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <rect x="970" y="154" width="30" height="24" rx="8" fill="#eef4ff"/>
+  <text x="978" y="171" class="f" font-size="11" font-weight="600" fill="#2f6fed">05</text>
+  <circle cx="988" cy="212" r="23" fill="#eef4ff"/>
+  <path d="M979 212l6 6 12-12" fill="none" stroke="#2f6fed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="970" y="266" class="f step-title">确认与沉淀</text>
+  <text x="970" y="290" class="f step-desc">用户确认应用，记录调用链路、</text>
+  <text x="970" y="308" class="f step-desc">Token 用量与记忆</text>
+
+  <!-- 左侧：运行模式 -->
+  <rect x="60" y="396" width="530" height="300" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <text x="84" y="430" class="f panel-title">运行模式</text>
+  <text x="84" y="452" class="f step-desc">按任务类型选择执行方式，所有写操作默认等待用户确认。</text>
+
+  <rect x="84" y="474" width="232" height="90" rx="8" fill="#f7faff" stroke="#e4edfb"/>
+  <rect x="100" y="490" width="50" height="24" rx="8" fill="#2f6fed"/>
+  <text x="113" y="506" class="f" font-size="11" font-weight="600" fill="#ffffff">问答</text>
+  <text x="100" y="532" class="f" font-size="11" fill="#667085">直接检索与回答，</text>
+  <text x="100" y="550" class="f" font-size="11" fill="#667085">只读不修改知识库</text>
+
+  <rect x="334" y="474" width="232" height="90" rx="8" fill="#f6fdfb" stroke="#dff3ef"/>
+  <rect x="350" y="490" width="50" height="24" rx="8" fill="#0f9b8c"/>
+  <text x="363" y="506" class="f" font-size="11" font-weight="600" fill="#ffffff">计划</text>
+  <text x="350" y="532" class="f" font-size="11" fill="#667085">拆分任务与步骤，</text>
+  <text x="350" y="550" class="f" font-size="11" fill="#667085">等待确认后再继续</text>
+
+  <rect x="84" y="580" width="232" height="90" rx="8" fill="#fffbf4" stroke="#f5e9d3"/>
+  <rect x="100" y="596" width="50" height="24" rx="8" fill="#d97706"/>
+  <text x="113" y="612" class="f" font-size="11" font-weight="600" fill="#ffffff">执行</text>
+  <text x="100" y="638" class="f" font-size="11" fill="#667085">生成待确认产物，</text>
+  <text x="100" y="656" class="f" font-size="11" fill="#667085">支持预览与应用</text>
+
+  <rect x="334" y="580" width="232" height="90" rx="8" fill="#fbf8ff" stroke="#ebe2fc"/>
+  <rect x="350" y="596" width="50" height="24" rx="8" fill="#7c3aed"/>
+  <text x="363" y="612" class="f" font-size="11" font-weight="600" fill="#ffffff">审稿</text>
+  <text x="350" y="638" class="f" font-size="11" fill="#667085">检查与审阅内容，</text>
+  <text x="350" y="656" class="f" font-size="11" fill="#667085">输出修改建议</text>
+
+  <!-- 右侧：关键能力 -->
+  <rect x="610" y="396" width="530" height="300" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <text x="634" y="430" class="f panel-title">关键能力</text>
+  <text x="634" y="452" class="f step-desc">让智能体从聊天框升级为受控执行助手。</text>
+
+  <circle cx="642" cy="488" r="4" fill="#2f6fed"/>
+  <text x="656" y="492" class="f bullet">RAG 检索与引用来源可追溯，知识库检索按单个会话开启或关闭</text>
+  <circle cx="642" cy="522" r="4" fill="#0f9b8c"/>
+  <text x="656" y="526" class="f bullet">工具调用与人工确认，可暂停询问用户、批准计划后继续执行</text>
+  <circle cx="642" cy="556" r="4" fill="#d97706"/>
+  <text x="656" y="560" class="f bullet">结构化产物支持预览、比较差异、确认应用或丢弃</text>
+  <circle cx="642" cy="590" r="4" fill="#7c3aed"/>
+  <text x="656" y="594" class="f bullet">分层记忆与跨会话记忆开关，自动召回并注入上下文</text>
+  <circle cx="642" cy="624" r="4" fill="#2f6fed"/>
+  <text x="656" y="628" class="f bullet">调用链路记录提示词、工具参数与结果、思考过程与 Token 用量</text>
+  <circle cx="642" cy="658" r="4" fill="#0f9b8c"/>
+  <text x="656" y="662" class="f bullet">SSE 流式输出、长度截断自动续写、失败轮次保留与运行取消</text>
+</svg>

@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080">
+  <defs>
+    <style>
+      .f { font-family: "Inter Variable", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+      .ink { fill: #101828; }
+      .text2 { fill: #344054; }
+      .text3 { fill: #667085; }
+      .node-title { fill: #344054; font-size: 13px; font-weight: 600; }
+      .node-sub { fill: #667085; font-size: 10px; }
+      .node-preview { fill: #667085; font-size: 10px; }
+    </style>
+    <filter id="softShadow" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="1080" fill="#f4f6fa"/>
+
+  <!-- 顶部栏 -->
+  <rect width="1440" height="62" fill="#ffffff"/>
+  <line x1="0" y1="62" x2="1440" y2="62" stroke="#e2e8f0"/>
+
+  <rect x="22" y="14" width="34" height="34" rx="10" fill="#eaf2ff"/>
+  <g transform="translate(31,23)" fill="none" stroke="#2f6fed" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="3" cy="8" r="2.4"/>
+    <circle cx="13" cy="3.6" r="2.4"/>
+    <circle cx="13" cy="12.4" r="2.4"/>
+    <path d="M5.2 7.2l5.6-2.8M5.2 8.8l5.6 2.8"/>
+  </g>
+
+  <text x="66" y="27" class="f" font-size="10" fill="#667085">知屿后台</text>
+  <text x="66" y="45" class="f" font-size="16" font-weight="600" fill="#101828">调用链路</text>
+
+  <line x1="136" y1="16" x2="136" y2="46" stroke="#e5eaf2"/>
+  <text x="150" y="31" class="f" font-size="13" font-weight="500" fill="#344054">知识库问答示例</text>
+  <text x="150" y="47" class="f" font-size="10" fill="#667085">knowledge_qa · 问答</text>
+
+  <!-- 顶部统计与按钮 -->
+  <rect x="1022" y="17" width="57" height="28" rx="7" fill="#f7f9fc" stroke="#e6edf7"/>
+  <text x="1031" y="35" class="f" font-size="10" fill="#667085">调用</text>
+  <text x="1059" y="35" class="f" font-size="13" font-weight="600" fill="#344054">1</text>
+
+  <rect x="1086" y="17" width="57" height="28" rx="7" fill="#f7f9fc" stroke="#e6edf7"/>
+  <text x="1095" y="35" class="f" font-size="10" fill="#667085">步骤</text>
+  <text x="1123" y="35" class="f" font-size="13" font-weight="600" fill="#344054">6</text>
+
+  <rect x="1150" y="17" width="81" height="28" rx="7" fill="#f7f9fc" stroke="#e6edf7"/>
+  <text x="1159" y="35" class="f" font-size="10" fill="#667085">词元</text>
+  <text x="1185" y="35" class="f" font-size="13" font-weight="600" fill="#344054">3,860</text>
+
+  <line x1="1239" y1="21" x2="1239" y2="41" stroke="#e2e8f0"/>
+
+  <rect x="1248" y="16" width="64" height="30" rx="7" fill="#ffffff" stroke="#dce4ef"/>
+  <path d="M1261 30a5.5 5.5 0 1 1 1.6 3.9M1261 30v3.2h3.2" fill="none" stroke="#344054" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1272" y="35" class="f" font-size="13" font-weight="500" fill="#344054">刷新</text>
+
+  <rect x="1320" y="16" width="100" height="30" rx="7" fill="#2f6fed"/>
+  <text x="1370" y="35" class="f" font-size="13" font-weight="500" fill="#ffffff" text-anchor="middle">返回会话记录</text>
+
+  <!-- 概览卡片 -->
+  <rect x="16" y="78" width="1408" height="153" rx="10" fill="#ffffff" stroke="#e4e9f2" filter="url(#softShadow)"/>
+  <text x="32" y="100" class="f" font-size="10" font-weight="500" fill="#2f6fed">会话链路</text>
+  <text x="32" y="120" class="f" font-size="16" font-weight="600" fill="#101828">知识库问答示例</text>
+  <rect x="1310" y="96" width="34" height="22" rx="6" fill="#f4f4f5" stroke="#e0e2e6"/>
+  <text x="1327" y="111" class="f" font-size="11" fill="#667085" text-anchor="middle">问答</text>
+  <rect x="1350" y="96" width="58" height="22" rx="6" fill="#f4f4f5" stroke="#e0e2e6"/>
+  <text x="1379" y="111" class="f" font-size="11" fill="#667085" text-anchor="middle">2 条消息</text>
+
+  <!-- 指标 -->
+  <rect x="32" y="133" width="339" height="40" rx="7" fill="#f8fafc" stroke="#edf1f6"/>
+  <text x="40" y="148" class="f" font-size="10" fill="#667085">会话编号</text>
+  <text x="40" y="165" class="f" font-size="13" font-weight="500" fill="#344054">conv_demo_001</text>
+
+  <rect x="377" y="133" width="167" height="40" rx="7" fill="#f8fafc" stroke="#edf1f6"/>
+  <text x="385" y="148" class="f" font-size="10" fill="#667085">用户编号</text>
+  <text x="385" y="165" class="f" font-size="13" font-weight="500" fill="#344054">user_demo</text>
+
+  <rect x="550" y="133" width="167" height="40" rx="7" fill="#f8fafc" stroke="#edf1f6"/>
+  <text x="558" y="148" class="f" font-size="10" fill="#667085">智能体</text>
+  <text x="558" y="165" class="f" font-size="13" font-weight="500" fill="#344054">knowledge_qa</text>
+
+  <rect x="723" y="133" width="167" height="40" rx="7" fill="#f8fafc" stroke="#edf1f6"/>
+  <text x="731" y="148" class="f" font-size="10" fill="#667085">模型</text>
+  <text x="731" y="165" class="f" font-size="13" font-weight="500" fill="#344054">通用对话模型</text>
+
+  <rect x="896" y="133" width="167" height="40" rx="7" fill="#f8fafc" stroke="#edf1f6"/>
+  <text x="904" y="148" class="f" font-size="10" fill="#667085">调用次数</text>
+  <text x="904" y="165" class="f" font-size="13" font-weight="500" fill="#344054">1 次</text>
+
+  <rect x="1069" y="133" width="167" height="40" rx="7" fill="#f8fafc" stroke="#edf1f6"/>
+  <text x="1077" y="148" class="f" font-size="10" fill="#667085">累计词元</text>
+  <text x="1077" y="165" class="f" font-size="13" font-weight="500" fill="#344054">3,860</text>
+
+  <rect x="1242" y="133" width="166" height="40" rx="7" fill="#f8fafc" stroke="#edf1f6"/>
+  <text x="1250" y="148" class="f" font-size="10" fill="#667085">创建时间</text>
+  <text x="1250" y="165" class="f" font-size="13" font-weight="500" fill="#344054">2026-12-28 10:20</text>
+
+  <rect x="32" y="179" width="167" height="40" rx="7" fill="#f8fafc" stroke="#edf1f6"/>
+  <text x="40" y="194" class="f" font-size="10" fill="#667085">最后消息</text>
+  <text x="40" y="211" class="f" font-size="13" font-weight="500" fill="#344054">2026-12-28 10:21</text>
+
+  <!-- 对话分页 -->
+  <rect x="16" y="249" width="230" height="88" rx="10" fill="#f7f9fc" stroke="#e4eaf3"/>
+  <rect x="22" y="255" width="218" height="34" rx="7" fill="#ffffff" stroke="#b9ccff"/>
+  <text x="33" y="277" class="f" font-size="13" font-weight="500" fill="#2f6fed">对话 1</text>
+  <text x="33" y="314" class="f" font-size="13" fill="#344054">对话 2</text>
+
+  <!-- 对话栏 -->
+  <rect x="260" y="249" width="1164" height="38" rx="9" fill="#ffffff" stroke="#e4ebf5"/>
+  <rect x="272" y="257" width="48" height="22" rx="5" fill="#eef4ff"/>
+  <text x="296" y="272" class="f" font-size="10" font-weight="500" fill="#2f6fed" text-anchor="middle">对话 1</text>
+  <text x="330" y="273" class="f" font-size="13" font-weight="600" fill="#101828">知识库中关于 RAG 会话开关的说明是什么？</text>
+  <text x="1308" y="273" class="f" font-size="10" fill="#667085">1 次调用</text>
+  <text x="1408" y="273" class="f" font-size="10" fill="#667085" text-anchor="end">最终回答 · 2026-12-28 10:21</text>
+
+  <!-- 运行记录卡片 -->
+  <rect x="260" y="299" width="810" height="488" rx="10" fill="#ffffff" stroke="#e4e9f2" filter="url(#softShadow)"/>
+  <text x="274" y="329" class="f" font-size="16" font-weight="600" fill="#1d2129">已完成</text>
+  <text x="342" y="328" class="f" font-size="10" fill="#667085">2026-12-28 10:20</text>
+  <text x="466" y="328" class="f" font-size="10" font-weight="500" fill="#2f6fed">2.36 秒</text>
+  <rect x="1016" y="313" width="38" height="20" rx="6" fill="#f4f4f5" stroke="#e0e2e6"/>
+  <text x="1035" y="327" class="f" font-size="10" fill="#667085" text-anchor="middle">问答</text>
+
+  <!-- 标签行 -->
+  <rect x="274" y="345" width="134" height="20" rx="5" fill="#f7f9fc" stroke="#e6edf7"/>
+  <text x="280" y="359" class="f" font-size="10" fill="#667085">运行编号 <tspan fill="#344054" font-weight="500">run_demo_001</tspan></text>
+  <rect x="412" y="345" width="104" height="20" rx="5" fill="#f7f9fc" stroke="#e6edf7"/>
+  <text x="418" y="359" class="f" font-size="10" fill="#667085">智能体 <tspan fill="#344054" font-weight="500">knowledge_qa</tspan></text>
+  <rect x="520" y="345" width="82" height="20" rx="5" fill="#f7f9fc" stroke="#e6edf7"/>
+  <text x="526" y="359" class="f" font-size="10" fill="#667085">模型 <tspan fill="#344054" font-weight="500">对话模型</tspan></text>
+  <rect x="606" y="345" width="44" height="20" rx="5" fill="#f7f9fc" stroke="#e6edf7"/>
+  <text x="612" y="359" class="f" font-size="10" fill="#667085">步骤 <tspan fill="#344054" font-weight="500">6</tspan></text>
+  <rect x="654" y="345" width="64" height="20" rx="5" fill="#f7f9fc" stroke="#e6edf7"/>
+  <text x="660" y="359" class="f" font-size="10" fill="#667085">工具调用 <tspan fill="#344054" font-weight="500">1</tspan></text>
+  <rect x="722" y="345" width="58" height="20" rx="5" fill="#f7f9fc" stroke="#e6edf7"/>
+  <text x="728" y="359" class="f" font-size="10" fill="#667085">词元 <tspan fill="#344054" font-weight="500">3,860</tspan></text>
+
+  <!-- 横向轮次 -->
+  <line x1="274" y1="377" x2="1056" y2="377" stroke="#eef2f7"/>
+
+  <!-- 提问轮次 -->
+  <rect x="276" y="388" width="240" height="146" rx="10" fill="#f9fbff" stroke="#d7e5fb"/>
+  <circle cx="290" cy="406" r="3" fill="#2f6fed"/>
+  <text x="299" y="411" class="f" font-size="13" font-weight="600" fill="#344054">提问</text>
+  <text x="504" y="410" class="f" font-size="10" fill="#667085" text-anchor="end">1 个节点</text>
+
+  <rect x="288" y="424" width="216" height="92" rx="10" fill="#f7faff" stroke="#d7e5fb"/>
+  <rect x="298" y="433" width="24" height="24" rx="7" fill="#eef4ff"/>
+  <text x="310" y="449" class="f" font-size="10" font-weight="600" fill="#2f6fed" text-anchor="middle">问</text>
+  <text x="330" y="440" class="f node-sub">提问</text>
+  <text x="330" y="456" class="f node-title">用户输入</text>
+  <text x="298" y="479" class="f node-preview">32 字 · 点击查看提问内容</text>
+  <rect x="298" y="489" width="42" height="18" rx="5" fill="#f4f4f5" stroke="#e0e2e6"/>
+  <text x="319" y="502" class="f" font-size="10" fill="#667085" text-anchor="middle">已提交</text>
+  <text x="496" y="502" class="f" font-size="10" fill="#2f6fed" text-anchor="end">详情</text>
+
+  <!-- 连接箭头 -->
+  <line x1="516" y1="461" x2="537" y2="461" stroke="#9ab8f4" stroke-width="2"/>
+  <path d="M532 456l6 5-6 5" fill="none" stroke="#86a9ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 第 1 轮 -->
+  <rect x="542" y="388" width="240" height="362" rx="10" fill="#fbfdff" stroke="#e1e9f4"/>
+  <circle cx="556" cy="406" r="3" fill="#2f6fed"/>
+  <text x="565" y="411" class="f" font-size="13" font-weight="600" fill="#344054">第 1 轮</text>
+  <text x="770" y="410" class="f" font-size="10" fill="#667085" text-anchor="end">3 个节点</text>
+
+  <!-- 节点 1 组装提示词 -->
+  <rect x="554" y="424" width="216" height="92" rx="10" fill="#ffffff" stroke="#dfe7f2"/>
+  <rect x="564" y="433" width="24" height="24" rx="7" fill="#eef4ff"/>
+  <text x="576" y="449" class="f" font-size="10" font-weight="600" fill="#2f6fed" text-anchor="middle">入</text>
+  <text x="596" y="440" class="f node-sub">准备阶段</text>
+  <text x="596" y="456" class="f node-title">组装提示词</text>
+  <text x="564" y="479" class="f node-preview">4 条消息 · 2,860 字 · 12 个工具</text>
+  <rect x="564" y="489" width="42" height="18" rx="5" fill="#e8f7ef" stroke="#b7e4ce"/>
+  <text x="585" y="502" class="f" font-size="10" fill="#24745a" text-anchor="middle">成功</text>
+  <text x="762" y="502" class="f" font-size="10" fill="#2f6fed" text-anchor="end">收起</text>
+  <rect x="554" y="424" width="216" height="92" rx="10" fill="none" stroke="#7ea6f8"/>
+  <line x1="662" y1="516" x2="662" y2="532" stroke="#c9d9f3" stroke-width="2"/>
+  <path d="M657 528l5 6 5-6" fill="none" stroke="#86a9ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 节点 2 工具调用 -->
+  <rect x="554" y="538" width="216" height="92" rx="10" fill="#fbfdff" stroke="#d8e5f8"/>
+  <rect x="564" y="547" width="24" height="24" rx="7" fill="#e9f6ef"/>
+  <text x="576" y="563" class="f" font-size="10" font-weight="600" fill="#2f7d62" text-anchor="middle">具</text>
+  <text x="596" y="554" class="f node-sub">第 1 轮</text>
+  <text x="596" y="570" class="f node-title">工具调用</text>
+  <text x="564" y="593" class="f node-preview">rag_search · 查看调用参数与结果</text>
+  <rect x="564" y="603" width="42" height="18" rx="5" fill="#e8f7ef" stroke="#b7e4ce"/>
+  <text x="585" y="616" class="f" font-size="10" fill="#24745a" text-anchor="middle">成功</text>
+  <text x="740" y="616" class="f" font-size="10" fill="#667085">420 ms</text>
+  <text x="762" y="616" class="f" font-size="10" fill="#2f6fed" text-anchor="end">详情</text>
+  <line x1="662" y1="630" x2="662" y2="646" stroke="#c9d9f3" stroke-width="2"/>
+  <path d="M657 642l5 6 5-6" fill="none" stroke="#86a9ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 节点 3 模型思考 -->
+  <rect x="554" y="652" width="216" height="92" rx="10" fill="#fbf9ff" stroke="#dfd7fb"/>
+  <rect x="564" y="661" width="24" height="24" rx="7" fill="#f0ecff"/>
+  <text x="576" y="677" class="f" font-size="10" font-weight="600" fill="#6b4de6" text-anchor="middle">思</text>
+  <text x="596" y="668" class="f node-sub">第 1 轮</text>
+  <text x="596" y="684" class="f node-title">模型思考</text>
+  <text x="564" y="707" class="f node-preview">结合检索结果整理回答依据…</text>
+  <rect x="564" y="717" width="42" height="18" rx="5" fill="#e8f7ef" stroke="#b7e4ce"/>
+  <text x="585" y="730" class="f" font-size="10" fill="#24745a" text-anchor="middle">成功</text>
+  <text x="740" y="730" class="f" font-size="10" fill="#667085">1.6 秒</text>
+  <text x="762" y="730" class="f" font-size="10" fill="#2f6fed" text-anchor="end">详情</text>
+
+  <!-- 连接箭头 -->
+  <line x1="782" y1="461" x2="803" y2="461" stroke="#9ab8f4" stroke-width="2"/>
+  <path d="M798 456l6 5-6 5" fill="none" stroke="#86a9ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 完成轮次 -->
+  <rect x="808" y="388" width="240" height="146" rx="10" fill="#f7fcfa" stroke="#cfe8dc"/>
+  <circle cx="822" cy="406" r="3" fill="#2f7d62"/>
+  <text x="831" y="411" class="f" font-size="13" font-weight="600" fill="#344054">完成</text>
+  <text x="1036" y="410" class="f" font-size="10" fill="#667085" text-anchor="end">1 个节点</text>
+  <rect x="820" y="424" width="216" height="92" rx="10" fill="#f5fbf8" stroke="#cfe8dc"/>
+  <rect x="830" y="433" width="24" height="24" rx="7" fill="#e8f7ef"/>
+  <text x="842" y="449" class="f" font-size="10" font-weight="600" fill="#24745a" text-anchor="middle">答</text>
+  <text x="862" y="440" class="f node-sub">完成</text>
+  <text x="862" y="456" class="f node-title">最终输出</text>
+  <text x="830" y="479" class="f node-preview">486 字 · 点击查看最终回答</text>
+  <rect x="830" y="489" width="42" height="18" rx="5" fill="#e8f7ef" stroke="#b7e4ce"/>
+  <text x="851" y="502" class="f" font-size="10" fill="#24745a" text-anchor="middle">已完成</text>
+  <text x="1028" y="502" class="f" font-size="10" fill="#2f6fed" text-anchor="end">详情</text>
+
+  <!-- 右侧节点详情 -->
+  <rect x="1084" y="299" width="340" height="600" rx="10" fill="#ffffff" stroke="#e1e9f4" filter="url(#softShadow)"/>
+  <rect x="1100" y="315" width="28" height="28" rx="8" fill="#eef4ff"/>
+  <text x="1114" y="334" class="f" font-size="11" font-weight="600" fill="#2f6fed" text-anchor="middle">入</text>
+  <text x="1138" y="323" class="f" font-size="10" fill="#667085">准备阶段</text>
+  <text x="1138" y="340" class="f" font-size="13" font-weight="600" fill="#344054">组装提示词</text>
+  <rect x="1326" y="319" width="42" height="20" rx="6" fill="#e8f7ef" stroke="#b7e4ce"/>
+  <text x="1347" y="333" class="f" font-size="10" fill="#24745a" text-anchor="middle">成功</text>
+  <text x="1402" y="334" class="f" font-size="14" fill="#667085" text-anchor="middle">×</text>
+  <line x1="1096" y1="357" x2="1412" y2="357" stroke="#eef2f7"/>
+
+  <text x="1100" y="382" class="f" font-size="12" fill="#667085">4 条消息 · 2,860 字 · 12 个工具</text>
+  <rect x="1100" y="396" width="308" height="34" rx="8" fill="#f7faff" stroke="#dbe7fb"/>
+  <text x="1112" y="418" class="f" font-size="12" font-weight="500" fill="#2f6fed">工具定义 · 12 个</text>
+  <path d="M1388 411l4 4 4-4" fill="none" stroke="#2f6fed" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 系统提示词 -->
+  <rect x="1100" y="442" width="308" height="128" rx="8" fill="#f8fafc" stroke="#e4e9f2"/>
+  <text x="1112" y="464" class="f" font-size="12" font-weight="600" fill="#344054">系统提示词</text>
+  <text x="1396" y="464" class="f" font-size="10" fill="#667085" text-anchor="end">#1 · 1,286 字</text>
+  <rect x="1380" y="472" width="18" height="18" rx="5" fill="#ffffff" stroke="#dbe3ee"/>
+  <path d="M1386 481h6M1389 478v6" stroke="#667085" stroke-width="1.1" stroke-linecap="round"/>
+  <text x="1112" y="488" class="f mono" font-size="10" fill="#475467">你是知屿知识库问答助手，只依据检索到的知识回答。</text>
+  <text x="1112" y="506" class="f mono" font-size="10" fill="#475467">回答需标注引用来源编号；资料不足时明确说明未找到</text>
+  <text x="1112" y="524" class="f mono" font-size="10" fill="#475467">可靠依据，不得编造引用；当前会话启用知识库检索。</text>
+  <text x="1112" y="546" class="f mono" font-size="10" fill="#98a2b3">……</text>
+
+  <!-- 用户输入 -->
+  <rect x="1100" y="578" width="308" height="88" rx="8" fill="#f7faff" stroke="#e4edfb"/>
+  <text x="1112" y="600" class="f" font-size="12" font-weight="600" fill="#344054">用户输入</text>
+  <text x="1396" y="600" class="f" font-size="10" fill="#667085" text-anchor="end">#2 · 32 字</text>
+  <rect x="1380" y="608" width="18" height="18" rx="5" fill="#ffffff" stroke="#dbe3ee"/>
+  <path d="M1386 617h6M1389 614v6" stroke="#667085" stroke-width="1.1" stroke-linecap="round"/>
+  <text x="1112" y="628" class="f mono" font-size="10" fill="#475467">知识库中关于 RAG 会话开关的说明是什么？</text>
+  <text x="1112" y="648" class="f mono" font-size="10" fill="#98a2b3">……</text>
+
+  <!-- 助手消息 / 工具调用 -->
+  <rect x="1100" y="674" width="308" height="112" rx="8" fill="#fbfdff" stroke="#e1e9f4"/>
+  <text x="1112" y="696" class="f" font-size="12" font-weight="600" fill="#344054">助手消息</text>
+  <text x="1396" y="696" class="f" font-size="10" fill="#667085" text-anchor="end">#3 · 58 字</text>
+  <rect x="1380" y="704" width="18" height="18" rx="5" fill="#ffffff" stroke="#dbe3ee"/>
+  <path d="M1386 713h6M1389 710v6" stroke="#667085" stroke-width="1.1" stroke-linecap="round"/>
+  <text x="1112" y="724" class="f mono" font-size="10" fill="#475467">模型发起工具调用：rag_search</text>
+  <rect x="1112" y="738" width="284" height="34" rx="6" fill="#ffffff" stroke="#e4e9f2"/>
+  <text x="1124" y="759" class="f mono" font-size="10" fill="#667085">{ "query": "RAG 会话开关", "sources": [] }</text>
+
+  <text x="1100" y="884" class="f" font-size="11" fill="#667085">查看原始请求数据</text>
+  <text x="1352" y="884" class="f" font-size="11" fill="#2f6fed">展开</text>
+</svg>

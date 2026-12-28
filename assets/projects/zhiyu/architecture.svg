@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <style>
+      .f { font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+      .title { fill: #101828; font-size: 32px; font-weight: 600; }
+      .subtitle { fill: #667085; font-size: 14px; }
+      .box-title { fill: #101828; font-size: 17px; font-weight: 600; }
+      .box-desc { fill: #7b8798; font-size: 11px; }
+      .item-title { fill: #1d2939; font-size: 12px; font-weight: 600; }
+      .item-desc { fill: #7b8798; font-size: 10px; }
+      .step { fill: #ffffff; font-size: 11px; font-weight: 600; }
+    </style>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#101828" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#7ea2db"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f4f6fa"/>
+
+  <rect x="60" y="40" width="6" height="24" rx="3" fill="#2f6fed"/>
+  <text x="80" y="62" class="f title">系统请求链路</text>
+  <text x="80" y="94" class="f subtitle">浏览器统一访问 Nginx，经网关完成鉴权与路由，再进入业务服务与数据层。</text>
+
+  <!-- 前端应用 -->
+  <rect x="60" y="142" width="235" height="382" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <rect x="60" y="142" width="235" height="7" rx="3.5" fill="#2f6fed"/>
+  <circle cx="86" cy="178" r="14" fill="#eef4ff"/>
+  <text x="82" y="182" class="f step" fill="#2f6fed">01</text>
+  <text x="112" y="176" class="f box-title" font-size="15">前端应用</text>
+  <text x="112" y="194" class="f box-desc">Vite 构建静态资源</text>
+
+  <rect x="76" y="218" width="203" height="70" rx="10" fill="#f7faff" stroke="#e4edfb"/>
+  <text x="90" y="244" class="f item-title">web-public 前台</text>
+  <text x="90" y="266" class="f item-desc">知识库 · 写作工作台 · 知识问答</text>
+  <rect x="76" y="300" width="203" height="70" rx="10" fill="#f7faff" stroke="#e4edfb"/>
+  <text x="90" y="326" class="f item-title">web-admin 后台</text>
+  <text x="90" y="348" class="f item-desc">模型配置 · 调用链路 · 系统管理</text>
+  <rect x="76" y="382" width="203" height="70" rx="10" fill="#f7faff" stroke="#e4edfb"/>
+  <text x="90" y="408" class="f item-title">统一访问方式</text>
+  <text x="90" y="430" class="f item-desc">/api 代理至网关 · 不直连服务</text>
+  <text x="76" y="494" class="f item-desc">前台与后台共用同一套登录态与接口约定</text>
+
+  <!-- 箭头 1 -->
+  <line x1="303" y1="332" x2="334" y2="332" stroke="#7ea2db" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 入口与鉴权 -->
+  <rect x="345" y="142" width="235" height="382" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <rect x="345" y="142" width="235" height="7" rx="3.5" fill="#0f9b8c"/>
+  <circle cx="371" cy="178" r="14" fill="#e9faf6"/>
+  <text x="367" y="182" class="f step" fill="#0f9b8c">02</text>
+  <text x="397" y="176" class="f box-title" font-size="15">入口与鉴权</text>
+  <text x="397" y="194" class="f box-desc">统一入口 · 路由与鉴权</text>
+
+  <rect x="361" y="218" width="203" height="70" rx="10" fill="#f6fdfb" stroke="#dff3ef"/>
+  <text x="375" y="244" class="f item-title">Nginx</text>
+  <text x="375" y="266" class="f item-desc">静态资源与反向代理</text>
+  <rect x="361" y="300" width="203" height="70" rx="10" fill="#f6fdfb" stroke="#dff3ef"/>
+  <text x="375" y="326" class="f item-title">Spring Cloud Gateway</text>
+  <text x="375" y="348" class="f item-desc">统一路由与跨域处理</text>
+  <rect x="361" y="382" width="203" height="70" rx="10" fill="#f6fdfb" stroke="#dff3ef"/>
+  <text x="375" y="408" class="f item-title">JWT 身份校验</text>
+  <text x="375" y="430" class="f item-desc">传递用户上下文与权限</text>
+  <text x="361" y="494" class="f item-desc">网关统一处理鉴权、路由与请求转发</text>
+
+  <!-- 箭头 2 -->
+  <line x1="588" y1="332" x2="619" y2="332" stroke="#7ea2db" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 业务服务 -->
+  <rect x="630" y="142" width="235" height="382" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <rect x="630" y="142" width="235" height="7" rx="3.5" fill="#d97706"/>
+  <circle cx="656" cy="178" r="14" fill="#fff6e8"/>
+  <text x="652" y="182" class="f step" fill="#b45309">03</text>
+  <text x="682" y="176" class="f box-title" font-size="15">业务服务</text>
+  <text x="682" y="194" class="f box-desc">按业务域拆分微服务</text>
+
+  <rect x="646" y="218" width="203" height="70" rx="10" fill="#fffbf4" stroke="#f5e9d3"/>
+  <text x="660" y="242" class="f item-title">wl-common-service 8081</text>
+  <text x="660" y="264" class="f item-desc">用户 · 配置 · 日志 · 附件</text>
+  <rect x="646" y="300" width="203" height="70" rx="10" fill="#fffbf4" stroke="#f5e9d3"/>
+  <text x="660" y="324" class="f item-title">wl-website-service 8083</text>
+  <text x="660" y="346" class="f item-desc">知识库 · 写作 · 文档处理</text>
+  <rect x="646" y="382" width="203" height="70" rx="10" fill="#fffbf4" stroke="#f5e9d3"/>
+  <text x="660" y="406" class="f item-title">wl-ai-service 8084</text>
+  <text x="660" y="428" class="f item-desc">模型 · 智能体 · RAG · 记忆</text>
+  <text x="646" y="494" class="f item-desc">基础库 wl-core-service 提供统一响应与配置</text>
+
+  <!-- 箭头 3 -->
+  <line x1="873" y1="332" x2="904" y2="332" stroke="#7ea2db" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 数据与中间件 -->
+  <rect x="915" y="142" width="235" height="382" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <rect x="915" y="142" width="235" height="7" rx="3.5" fill="#7c3aed"/>
+  <circle cx="941" cy="178" r="14" fill="#f4efff"/>
+  <text x="937" y="182" class="f step" fill="#7c3aed">04</text>
+  <text x="967" y="176" class="f box-title" font-size="15">数据与中间件</text>
+  <text x="967" y="194" class="f box-desc">持久化与检索支撑</text>
+
+  <rect x="931" y="218" width="203" height="58" rx="10" fill="#fbf8ff" stroke="#ebe2fc"/>
+  <text x="945" y="242" class="f item-title">MySQL 8</text>
+  <text x="945" y="262" class="f item-desc">业务数据、配置与会话</text>
+  <rect x="931" y="288" width="203" height="58" rx="10" fill="#fbf8ff" stroke="#ebe2fc"/>
+  <text x="945" y="312" class="f item-title">Redis 7</text>
+  <text x="945" y="332" class="f item-desc">配置缓存与索引异步消息</text>
+  <rect x="931" y="358" width="203" height="58" rx="10" fill="#fbf8ff" stroke="#ebe2fc"/>
+  <text x="945" y="382" class="f item-title">MinIO</text>
+  <text x="945" y="402" class="f item-desc">文件与附件对象存储</text>
+  <rect x="931" y="428" width="203" height="58" rx="10" fill="#fbf8ff" stroke="#ebe2fc"/>
+  <text x="945" y="452" class="f item-title">Qdrant</text>
+  <text x="945" y="472" class="f item-desc">知识切片向量检索</text>
+
+  <!-- 底部说明 -->
+  <rect x="60" y="564" width="1080" height="106" rx="10" fill="#ffffff" stroke="#e4e7ec" filter="url(#shadow)"/>
+  <text x="84" y="596" class="f" font-size="13" font-weight="600" fill="#1d2939">链路特点</text>
+  <circle cx="92" cy="622" r="4" fill="#2f6fed"/>
+  <text x="106" y="626" class="f" font-size="12" fill="#4b5563">统一入口：前端只访问网关，鉴权、跨域与路由由网关集中处理</text>
+  <circle cx="92" cy="648" r="4" fill="#0f9b8c"/>
+  <text x="106" y="652" class="f" font-size="12" fill="#4b5563">按域拆分：用户与文件、知识库与创作、智能体与检索分别独立演进</text>
+  <circle cx="668" cy="622" r="4" fill="#d97706"/>
+  <text x="682" y="626" class="f" font-size="12" fill="#4b5563">数据隔离：MySQL 按环境分库，表名不带环境后缀</text>
+  <circle cx="668" cy="648" r="4" fill="#7c3aed"/>
+  <text x="682" y="652" class="f" font-size="12" fill="#4b5563">检索增强：知识切片存入 MySQL 与 Qdrant，删除内容通过异步消息取消索引</text>
+</svg>
