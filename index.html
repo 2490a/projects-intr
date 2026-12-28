@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>作品集 — 全栈开发与 AI 应用</title>
-  <meta name="description" content="全栈开发者个人作品集：个人介绍与技术栈，以及知屿、easy-agent 两个项目的独立开发介绍页面。">
+  <meta name="description" content="全栈开发者个人作品集：个人介绍、技术栈、工作经历，以及知屿、easy-agent 两个项目。">
   <meta name="theme-color" content="#f5f2eb">
   <meta property="og:title" content="作品集 — 全栈开发与 AI 应用">
-  <meta property="og:description" content="全栈开发者个人介绍与项目介绍：知屿、easy-agent。">
+  <meta property="og:description" content="全栈开发者个人介绍、技术栈、工作经历与项目。">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="home-page">
@@ -38,7 +38,6 @@
     <div class="container header-inner">
       <a class="brand" href="index.html">
         <span class="brand-name">作品集</span>
-        <span class="brand-role">全栈开发 · AI 应用</span>
       </a>
 
       <nav class="primary-nav" id="primary-nav" aria-label="主导航">
@@ -50,10 +49,6 @@
       </nav>
 
       <div class="header-actions">
-        <a class="header-cta" href="#contact">
-          联系我
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
-        </a>
         <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="primary-nav">
           <span></span><span></span>
         </button>
@@ -68,7 +63,7 @@
         <div class="hero-meta" data-reveal>
           <span>Portfolio — 2026</span>
           <span>全栈开发 · AI 应用</span>
-          <span>Shanghai / Remote</span>
+          <span>Linfen, Shanxi / Remote</span>
         </div>
 
         <div class="intro-grid">
@@ -81,12 +76,12 @@
             <p class="hero-cn" data-reveal style="--reveal-delay: 120ms">从服务端到智能体，把复杂系统做稳、做深、做完整。</p>
 
             <p class="hero-desc intro-desc" data-reveal style="--reveal-delay: 180ms">
-              你好，我是一名<strong>全栈开发者</strong>，专注于后端服务、Web 应用与 AI Agent 的工程化落地。从架构设计到部署运维，我习惯把一个系统完整地想清楚、做出来。
+              你好，我是一名<strong>全栈开发者</strong>，拥有 4 年 Java 后端与全栈开发经验，专注于后端服务、Web 应用与 AI Agent 的工程化落地。从架构设计到部署运维，我习惯把一个系统完整地想清楚、做出来。
             </p>
 
             <div class="intro-actions" data-reveal style="--reveal-delay: 220ms">
-              <a class="btn" href="#projects">
-                查看项目
+              <a class="btn" href="#stack">
+                了解更多
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
               </a>
               <a class="arrow-link" href="#contact">
@@ -96,140 +91,251 @@
             </div>
           </div>
 
-          <!-- 项目快捷入口 -->
-          <aside class="hero-index" aria-label="项目快捷入口" data-reveal style="--reveal-delay: 160ms">
-            <p class="hero-index-title">Projects / 项目</p>
+          <!-- 开发者概览卡片 -->
+          <aside class="hero-index" aria-label="开发者概览" data-reveal style="--reveal-delay: 160ms">
+            <p class="hero-index-title">Developer Profile</p>
 
-            <a class="hero-project" href="projects/zhiyu.html">
-              <span class="hero-project-num" aria-hidden="true">01</span>
-              <span class="hero-project-main">
-                <strong>知屿 <small>Zhiyu</small></strong>
-                <span class="hero-project-role">知识管理 · RAG · 智能体平台</span>
-                <span class="hero-project-tech">Java 21 · Spring Boot 3.5 · Spring Cloud Gateway · Vue 3 · Qdrant</span>
-              </span>
-              <span class="hero-project-arrow" aria-hidden="true">↗</span>
-            </a>
+            <div class="terminal-line"><span class="terminal-prompt">$</span> whoami</div>
+            <p class="terminal-output">全栈开发者 · 山西临汾 / Remote</p>
 
-            <a class="hero-project" href="projects/easy-agent.html">
-              <span class="hero-project-num" aria-hidden="true">02</span>
-              <span class="hero-project-main">
-                <strong>easy-agent</strong>
-                <span class="hero-project-role">终端 AI 编程 Agent · Agent Runtime</span>
-                <span class="hero-project-tech">TypeScript · Node.js · React 19 / Ink 6 · MCP · Docker</span>
-              </span>
-              <span class="hero-project-arrow" aria-hidden="true">↗</span>
-            </a>
+            <div class="terminal-line"><span class="terminal-prompt">$</span> focus</div>
+            <p class="terminal-output">后端服务 · Web 应用 · AI Agent</p>
 
-            <p class="hero-index-note">每个项目都有独立页面：架构、实现细节与工程取舍。</p>
+            <div class="terminal-line"><span class="terminal-prompt">$</span> stack --primary</div>
+            <p class="terminal-output terminal-output--mono">Java 21 · Spring Boot 3.5<br>TypeScript · Node.js · React · Vue<br>MySQL · Redis · Docker</p>
+
+            <p class="hero-index-note">目前开放全职机会与项目合作。</p>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- ====================== 个人介绍 · 关于与技术栈 ====================== -->
-    <section class="section profile-section" id="about">
+    <!-- ====================== 01 技术栈 ====================== -->
+    <section class="section profile-section" id="stack">
       <div class="container">
         <header class="section-heading" data-reveal>
-          <p class="eyebrow"><span class="num">01</span> About &amp; Stack</p>
+          <p class="eyebrow"><span class="num">01</span> Tech Stack</p>
           <div class="section-heading-row">
             <h2 class="section-title">
-              个人介绍
-              <span class="en">Who I am &amp; what I build with</span>
+              技术栈
+              <span class="en">What I build with</span>
             </h2>
-            <p class="section-note">我的工作围绕一件事展开：把复杂系统拆成清晰、可测试、可部署的部分。</p>
+            <p class="section-note">主要围绕 Java / Spring 与 TypeScript / Node.js 两套技术栈，覆盖后端服务、Web 应用与 AI Agent 工程。</p>
           </div>
         </header>
 
-        <div class="profile-grid">
-          <div class="profile-copy" data-reveal>
-            <p>我主要使用 <strong>Java / Spring</strong> 与 <strong>TypeScript / Node.js</strong> 构建后端服务、Web 应用与 AI Agent。相比堆叠功能，我更关注系统边界、接口契约和长期可维护性。</p>
-            <p>下面两个项目都是我独立完成的作品：<strong>知屿</strong>是一套微服务架构的个人知识管理与 AI 创作平台；<strong>easy-agent</strong>是一个可以在终端运行、也可以作为服务池部署的 AI 编程 Agent。</p>
-            <p>在开发中，我坚持三点：保持清晰的模块边界与数据归属；用测试、日志和指标验证质量；让系统在真实环境中可部署、可观测、可演进。</p>
+        <div class="stack-matrix" data-reveal>
+          <article class="stack-row">
+            <span class="stack-index" aria-hidden="true">01</span>
+            <div class="stack-head">
+              <h3>后端与微服务</h3>
+              <p class="stack-en">Backend &amp; Services</p>
+            </div>
+            <div class="stack-body">
+              <p class="stack-desc">微服务拆分、统一鉴权、业务接口设计与服务端性能优化。</p>
+              <p class="stack-tech">Java 21 · Spring Boot 3.5 · Spring Cloud Gateway · MyBatis-Plus 3.5 · JWT · RabbitMQ · Node.js · TypeScript</p>
+            </div>
+          </article>
 
-            <dl class="about-facts profile-facts">
-              <div class="fact"><dt>所在地</dt><dd>上海 · 可远程</dd></div>
-              <div class="fact"><dt>专注方向</dt><dd>后端与微服务 / 全栈 Web / AI Agent 工程化</dd></div>
-              <div class="fact"><dt>工作语言</dt><dd>中文 / English</dd></div>
-              <div class="fact"><dt>目前状态</dt><dd>开放全职机会与项目合作</dd></div>
-            </dl>
-          </div>
+          <article class="stack-row">
+            <span class="stack-index" aria-hidden="true">02</span>
+            <div class="stack-head">
+              <h3>前端与终端界面</h3>
+              <p class="stack-en">Frontend &amp; TUI</p>
+            </div>
+            <div class="stack-body">
+              <p class="stack-desc">工作台、后台管理与终端交互界面的开发与体验优化。</p>
+              <p class="stack-tech">Vue 2 / Vue 3 · React 19 · Vite · TipTap 3 · Element Plus · Ant Design · Ink 6</p>
+            </div>
+          </article>
 
-          <div class="tech-grid" data-reveal>
-            <section class="tech-group">
-              <h3>后端与微服务 <span>Backend</span></h3>
-              <ul>
-                <li>Java 21</li><li>Spring Boot 3.5</li><li>Spring Cloud Gateway</li><li>MyBatis-Plus 3.5</li><li>JWT</li><li>REST / SSE</li><li>Node.js</li><li>TypeScript</li>
-              </ul>
-            </section>
-            <section class="tech-group">
-              <h3>前端与终端界面 <span>Frontend</span></h3>
-              <ul>
-                <li>Vue 3</li><li>React 19</li><li>Vite</li><li>TipTap 3</li><li>Element Plus</li><li>Ink 6</li><li>Ant Design</li>
-              </ul>
-            </section>
-            <section class="tech-group">
-              <h3>AI 与 Agent <span>AI Engineering</span></h3>
-              <ul>
-                <li>OpenAI 兼容接口</li><li>Function Calling</li><li>RAG / Embedding</li><li>MCP</li><li>SKILL</li><li>子代理调度</li><li>权限审批</li>
-              </ul>
-            </section>
-            <section class="tech-group">
-              <h3>数据与基础设施 <span>Infrastructure</span></h3>
-              <ul>
-                <li>MySQL 8</li><li>Redis 7</li><li>MinIO</li><li>Qdrant</li><li>Docker / Compose</li><li>Nginx</li><li>Prometheus</li>
-              </ul>
-            </section>
-          </div>
+          <article class="stack-row">
+            <span class="stack-index" aria-hidden="true">03</span>
+            <div class="stack-head">
+              <h3>AI 与 Agent</h3>
+              <p class="stack-en">AI Engineering</p>
+            </div>
+            <div class="stack-body">
+              <p class="stack-desc">模型接入、工具调用、检索增强与 Agent 运行时的工程化落地。</p>
+              <p class="stack-tech">OpenAI 兼容接口 · Function Calling · RAG · MCP · SKILL · 子代理调度 · 权限审批</p>
+            </div>
+          </article>
+
+          <article class="stack-row">
+            <span class="stack-index" aria-hidden="true">04</span>
+            <div class="stack-head">
+              <h3>数据与基础设施</h3>
+              <p class="stack-en">Data &amp; Infrastructure</p>
+            </div>
+            <div class="stack-body">
+              <p class="stack-desc">数据存储、向量检索、容器化部署与监控告警。</p>
+              <p class="stack-tech">MySQL 8 · Redis 7 · MinIO · Qdrant · Docker Compose · Nginx · Prometheus</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ====================== 项目介绍 · 列表入口 ====================== -->
-    <section class="section projects-section" id="projects">
+    <!-- ====================== 02 工作经历 ====================== -->
+    <section class="section experience-section" id="experience">
       <div class="container">
         <header class="section-heading" data-reveal>
-          <p class="eyebrow"><span class="num">02</span> Projects</p>
+          <p class="eyebrow"><span class="num">02</span> Experience</p>
           <div class="section-heading-row">
             <h2 class="section-title">
-              项目介绍
-              <span class="en">Two projects, two dedicated pages</span>
+              工作经历
+              <span class="en">Where I've worked &amp; what I've built</span>
             </h2>
-            <p class="section-note">每个项目都有独立页面：从需求与架构，到核心模块实现、工程难点与部署方式。</p>
+            <p class="section-note">4 年 Java 后端与全栈开发经验，覆盖需求分析、方案设计、开发测试与上线运维的完整交付流程。</p>
           </div>
         </header>
 
-        <div class="project-list">
-          <a class="project-entry" href="projects/zhiyu.html" data-reveal>
-            <span class="entry-num" aria-hidden="true">01</span>
-            <div class="entry-main">
-              <p class="entry-cat">知识管理 · RAG · 智能体平台 — 2026</p>
-              <h3>知屿 <span>Zhiyu</span></h3>
-              <p>面向个人知识管理与 AI 创作的全栈平台：以 Spring Boot 微服务拆分用户、内容与智能体三个业务域，支持统一知识库、RAG 知识问答、写作工作台与后台调用链路。</p>
-              <ul class="entry-tags" aria-label="技术栈">
-                <li>Java 21</li><li>Spring Boot 3.5</li><li>Spring Cloud Gateway</li><li>Vue 3</li><li>MySQL · Redis · MinIO · Qdrant</li><li>Docker Compose</li>
+        <ol class="experience-list">
+          <li class="experience-item" data-reveal>
+            <div class="experience-time">
+              <span>2024.09 — 2026.08</span>
+              <em>全职</em>
+            </div>
+            <div class="experience-main">
+              <h3>华为技术有限公司（OD） <span>软件开发工程师</span></h3>
+              <p>负责 PPM2.0 项目多个核心模块的设计与开发，并担任组内开发测试融合接口人与多个核心特性责任人。</p>
+              <ul class="experience-points">
+                <li>单年输出有效代码 <strong>4 万+ 行</strong>、清理无效代码 1 万+ 行；完成 20+ 历史接口性能优化，超时接口平均耗时从 2–5s 降至 300ms 以内。</li>
+                <li>代码缺陷率从 <strong>3/KCOL 降至 1/KCOL</strong>；重点特性线上问题从每版本 3 个降至连续半年为 0，无用户差评。</li>
+                <li>负责 3 个版本安全专项，挖掘安全问题 10+ 个并修复组内项目第三方组件漏洞；自 2025 年起将 AI 用于设计开发，并在团队内输出多篇 AI 使用文档。</li>
               </ul>
             </div>
-            <div class="entry-side">
-              <span>阅读项目介绍</span>
-              <span class="entry-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"></use></svg></span>
-            </div>
-          </a>
+            <div class="experience-stack">Java · Spring Boot · MyBatis-Plus · MySQL · RabbitMQ · AI 辅助开发</div>
+          </li>
 
-          <a class="project-entry" href="projects/easy-agent.html" data-reveal>
-            <span class="entry-num" aria-hidden="true">02</span>
-            <div class="entry-main">
-              <p class="entry-cat">AI 编程 Agent · Agent Runtime — 2026</p>
-              <h3>easy-agent</h3>
-              <p>面向真实软件工程任务的终端 AI 编程 Agent：通过内置工具读写代码、执行命令与测试，以权限审批控制敏感操作；同一内核可作为 HTTP / SSE Runtime 服务池部署，并配有 Web 管理台。</p>
-              <ul class="entry-tags" aria-label="技术栈">
-                <li>TypeScript</li><li>Node.js ≥ 20</li><li>React 19 / Ink 6</li><li>OpenAI-compatible</li><li>MCP</li><li>Docker Compose</li>
+          <li class="experience-item" data-reveal>
+            <div class="experience-time">
+              <span>2022.07 — 2024.06</span>
+              <em>全职</em>
+            </div>
+            <div class="experience-main">
+              <h3>青岛鼎信通讯股份有限公司 <span>软件开发工程师</span></h3>
+              <p>负责 ERP 外围系统（订单管理、计划信息化、应收稽核）的开发、测试与运维，承担前后端全栈交付。</p>
+              <ul class="experience-points">
+                <li>主导订单管理系统核心模块设计与底层架构优化，提升系统可维护性与业务扩展能力，支撑业务快速迭代。</li>
+                <li>解决数据一致性、大数据量前端列表渲染、单据流程异常等关键问题，前端使用 Vue 2 + Element UI。</li>
+                <li>针对上线漏配置问题，总结并输出上线配置规范文档，减少因配置遗漏导致的线上问题。</li>
               </ul>
             </div>
-            <div class="entry-side">
-              <span>阅读项目介绍</span>
-              <span class="entry-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"></use></svg></span>
-            </div>
-          </a>
+            <div class="experience-stack">Java · Spring Boot · MyBatis-Plus · MySQL · RabbitMQ · Vue 2 · Element UI</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================== 教育背景 ====================== -->
+    <section class="education-section" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="education-card" data-reveal>
+          <div class="education-label">
+            <p class="eyebrow">Education</p>
+            <p class="education-cn">教育背景</p>
+          </div>
+          <div class="education-main">
+            <h2 id="education-title">中北大学 <span>软件工程 · 本科</span></h2>
+            <p>主修课程：软件工程基础、数据结构与算法、计算机网络、数据库系统原理、Java 编程技术；大学英语四级。</p>
+          </div>
+          <p class="education-time">2018 — 2022</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== 03 项目 ====================== -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <header class="section-heading" data-reveal>
+          <p class="eyebrow"><span class="num">03</span> Projects</p>
+          <div class="section-heading-row">
+            <h2 class="section-title">
+              项目
+              <span class="en">Personal &amp; work projects</span>
+            </h2>
+            <p class="section-note">个人项目提供独立详情页，工作项目记录职责范围与关键成果。</p>
+          </div>
+        </header>
+
+        <div class="project-group">
+          <div class="project-group-head" data-reveal>
+            <h3>个人项目</h3>
+            <span>Personal Projects</span>
+          </div>
+
+          <div class="project-mini-list">
+            <a class="project-mini" href="projects/zhiyu.html" data-reveal>
+              <span class="project-mini-num" aria-hidden="true">01</span>
+              <div class="project-mini-main">
+                <div class="project-mini-head">
+                  <h4>知屿 <span>Zhiyu</span></h4>
+                  <span class="project-mini-cat">知识管理 · RAG · 智能体平台</span>
+                  <span class="project-mini-tag">Vibe Coding</span>
+                </div>
+                <p>基于 Spring Boot 微服务与 Vue 3 的个人知识管理与 AI 创作平台，支持统一知识库、RAG 问答与写作工作台。</p>
+              </div>
+              <span class="project-mini-tech">Java 21 · Spring Boot 3.5 · Vue 3 · Qdrant</span>
+              <span class="project-mini-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"></use></svg></span>
+            </a>
+
+            <a class="project-mini" href="projects/easy-agent.html" data-reveal>
+              <span class="project-mini-num" aria-hidden="true">02</span>
+              <div class="project-mini-main">
+                <div class="project-mini-head">
+                  <h4>easy-agent</h4>
+                  <span class="project-mini-cat">AI 编程 Agent · Agent Runtime</span>
+                  <span class="project-mini-tag">Vibe Coding</span>
+                </div>
+                <p>TypeScript 编写的终端 AI 编程 Agent，支持权限审批与长任务执行，同一内核可作为 Runtime 服务池部署。</p>
+              </div>
+              <span class="project-mini-tech">TypeScript · Node.js · React / Ink · Docker</span>
+              <span class="project-mini-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"></use></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-group">
+          <div class="project-group-head" data-reveal>
+            <h3>工作项目</h3>
+            <span>Work Projects</span>
+          </div>
+
+          <div class="work-project-grid">
+            <article class="work-project" data-reveal>
+              <div class="work-project-head">
+                <div>
+                  <h4>PPM2.0</h4>
+                  <p class="work-project-meta">华为技术有限公司（OD）· 核心模块开发</p>
+                </div>
+                <span class="work-project-time">2024.09 — 2026.08</span>
+              </div>
+              <p class="work-project-desc">负责多个核心模块的设计与开发，并担任组内开发测试融合接口人、核心特性责任人与安全专项负责人。</p>
+              <ul class="work-project-points">
+                <li>单年输出有效代码 <strong>4 万+ 行</strong>、清理无效代码 1 万+ 行；完成 20+ 历史接口性能优化，超时接口平均耗时从 2–5s 降至 300ms 以内。</li>
+                <li>代码缺陷率从 <strong>3/KCOL 降至 1/KCOL</strong>；重点特性线上问题从每版本 3 个降至连续半年为 0。</li>
+                <li>负责 3 个版本安全专项，挖掘安全问题 10+ 个；自 2025 年起将 AI 用于设计开发，并在团队内输出多篇使用文档。</li>
+              </ul>
+              <p class="work-project-stack">Java · Spring Boot · MyBatis-Plus · MySQL · RabbitMQ · AI 辅助开发</p>
+            </article>
+
+            <article class="work-project" data-reveal>
+              <div class="work-project-head">
+                <div>
+                  <h4>订单管理系统</h4>
+                  <p class="work-project-meta">青岛鼎信通讯股份有限公司 · 前后端全栈开发</p>
+                </div>
+                <span class="work-project-time">2022.07 — 2024.06</span>
+              </div>
+              <p class="work-project-desc">负责 ERP 外围系统（订单管理、计划信息化、应收稽核）的开发、测试与运维，主导订单管理系统核心模块设计与底层架构优化。</p>
+              <ul class="work-project-points">
+                <li>解决数据一致性、大数据量前端列表渲染、单据流程异常等关键问题，前端使用 Vue 2 + Element UI。</li>
+                <li>针对上线漏配置问题，总结并输出上线配置规范文档，减少因配置遗漏导致的线上问题。</li>
+              </ul>
+              <p class="work-project-stack">Java · Spring Boot · MyBatis-Plus · MySQL · RabbitMQ · Vue 2 · Element UI</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -239,7 +345,7 @@
       <div class="container">
         <div class="contact-top">
           <div data-reveal>
-            <p class="eyebrow"><span class="num">03</span> Contact</p>
+            <p class="eyebrow"><span class="num">04</span> Contact</p>
             <h2 class="contact-title">Let&rsquo;s build<br><em>something solid.</em></h2>
             <p class="contact-cn">有项目或工作机会，欢迎来信。</p>
           </div>
@@ -247,8 +353,8 @@
           <div class="contact-card" data-reveal style="--reveal-delay: 100ms">
             <span class="contact-label">Email</span>
             <div class="contact-email-row">
-              <span class="contact-email">hello@example.com</span>
-              <button class="copy-btn" type="button" data-copy-email="hello@example.com">
+              <span class="contact-email">2490104505@qq.com</span>
+              <button class="copy-btn" type="button" data-copy-email="2490104505@qq.com">
                 <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
                 <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
                 <span class="copy-label">复制邮箱</span>
@@ -256,9 +362,8 @@
             </div>
 
             <dl class="contact-meta">
-              <div class="row"><dt>目前状态</dt><dd>开放全职机会与项目合作</dd></div>
-              <div class="row"><dt>所在地</dt><dd>上海 · UTC+8</dd></div>
-              <div class="row"><dt>回复时间</dt><dd>通常 1—2 个工作日内</dd></div>
+              <div class="row"><dt>目前状态</dt><dd>离职 · 求职中</dd></div>
+              <div class="row"><dt>所在地</dt><dd>山西 · 临汾</dd></div>
             </dl>
           </div>
         </div>
@@ -275,6 +380,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=10" defer></script>
 </body>
 </html>
