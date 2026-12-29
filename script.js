@@ -1,6 +1,6 @@
 /* =========================================================
    个人作品集 · 公共交互
-   吸顶导航 / 移动端菜单 / 滚动显隐 / 复制邮箱 / 页脚年份
+   吸顶导航 / 移动端菜单 / 滚动显隐 / 项目页目录高亮 / 图片预览 / 复制邮箱 / 页脚年份
    ========================================================= */
 (function () {
   'use strict';
@@ -133,6 +133,125 @@
   }
 
   updateTocActive();
+
+  /* ---------- 2.2 项目页图片点击预览 ---------- */
+  var zoomTriggers = Array.prototype.slice.call(document.querySelectorAll('.plate-zoom'));
+  var supportsDialog =
+    typeof HTMLDialogElement === 'function' &&
+    typeof HTMLDialogElement.prototype.showModal === 'function';
+
+  if (zoomTriggers.length && supportsDialog) {
+    var gallery = zoomTriggers
+      .map(function (trigger) {
+        var img = trigger.querySelector('img');
+        var figure = trigger.closest('figure');
+        var captionEl = figure ? figure.querySelector('figcaption') : null;
+        var captionText = captionEl ? captionEl.textContent.replace(/\s+/g, ' ').trim() : '';
+        if (!captionText && img) captionText = img.getAttribute('alt') || '';
+        return {
+          trigger: trigger,
+          src: img ? img.getAttribute('src') : '',
+          alt: img ? img.getAttribute('alt') || '' : '',
+          caption: captionText
+        };
+      })
+      .filter(function (item) {
+        return Boolean(item.src);
+      });
+
+    if (gallery.length) {
+      var lightbox = document.createElement('dialog');
+      lightbox.className = 'lightbox';
+      lightbox.setAttribute('aria-label', '图片预览');
+      lightbox.innerHTML =
+        '<div class="lightbox-shell">' +
+          '<div class="lightbox-bar">' +
+            '<p class="lightbox-count" aria-live="polite"></p>' +
+            '<button class="lightbox-close" type="button" aria-label="关闭预览">×</button>' +
+          '</div>' +
+          '<div class="lightbox-stage">' +
+            '<img class="lightbox-image" alt="">' +
+          '</div>' +
+          '<div class="lightbox-foot">' +
+            '<p class="lightbox-caption"></p>' +
+            '<div class="lightbox-nav">' +
+              '<button class="lightbox-prev" type="button" aria-label="上一张">← 上一张</button>' +
+              '<button class="lightbox-next" type="button" aria-label="下一张">下一张 →</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(lightbox);
+
+      var lbImage = lightbox.querySelector('.lightbox-image');
+      var lbCaption = lightbox.querySelector('.lightbox-caption');
+      var lbCount = lightbox.querySelector('.lightbox-count');
+      var lbClose = lightbox.querySelector('.lightbox-close');
+      var lbPrev = lightbox.querySelector('.lightbox-prev');
+      var lbNext = lightbox.querySelector('.lightbox-next');
+      var lbIndex = 0;
+      var lastTrigger = null;
+
+      if (gallery.length < 2) lightbox.classList.add('is-single');
+
+      function renderLightbox() {
+        var item = gallery[lbIndex];
+        lbImage.src = item.src;
+        lbImage.alt = item.alt;
+        lbCaption.textContent = item.caption;
+        lbCount.textContent = lbIndex + 1 + ' / ' + gallery.length;
+      }
+
+      function closeLightbox() {
+        if (lightbox.open) lightbox.close();
+      }
+
+      function stepLightbox(delta) {
+        if (gallery.length < 2) return;
+        lbIndex = (lbIndex + delta + gallery.length) % gallery.length;
+        renderLightbox();
+      }
+
+      gallery.forEach(function (item, index) {
+        item.trigger.addEventListener('click', function () {
+          lbIndex = index;
+          lastTrigger = item.trigger;
+          renderLightbox();
+          lightbox.showModal();
+          document.documentElement.classList.add('lightbox-open');
+          lbClose.focus();
+        });
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', function () {
+        stepLightbox(-1);
+      });
+      lbNext.addEventListener('click', function () {
+        stepLightbox(1);
+      });
+
+      lightbox.addEventListener('click', function (event) {
+        if (event.target === lightbox) closeLightbox();
+      });
+
+      lightbox.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          stepLightbox(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          stepLightbox(1);
+        }
+      });
+
+      lightbox.addEventListener('close', function () {
+        document.documentElement.classList.remove('lightbox-open');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      });
+    }
+  }
 
   /* ---------- 3. 复制邮箱 ---------- */
   var copyBtn = document.querySelector('[data-copy-email]');

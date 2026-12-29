@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>知屿 Zhiyu — 项目介绍 | 作品集</title>
-  <meta name="description" content="知屿（wl-cloud）项目开发介绍：Java 21 / Spring Boot 3.5 微服务与 Vue 3 构建的个人知识管理与 AI 创作平台，包含架构、核心模块、RAG 问答、工程难点与部署方案。">
+  <meta name="description" content="知屿（wl-cloud）项目介绍：Java 21 / Spring Boot 3.5 微服务与 Vue 3 构建的个人知识管理与 AI 创作平台，涵盖核心功能、技术栈与部署。">
   <meta name="theme-color" content="#f5f2eb">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../styles.css?v=10">
+  <link rel="stylesheet" href="../styles.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="project-page">
@@ -50,40 +50,43 @@
     <header class="project-hero">
       <div class="container">
         <div class="project-top">
-          <span>项目 01 / 02 · 开发介绍</span>
+          <span class="project-top-label">项目 01 / 02</span>
           <a class="chapter-back" href="../index.html#projects">← 返回个人介绍</a>
         </div>
 
-        <p class="eyebrow"><span class="num">01</span> Knowledge Management · RAG · Agent Platform</p>
-        <h1 class="project-heading">知屿<span>Zhiyu</span></h1>
-        <p class="project-sub">基于 Java 21 / Spring Boot 3.5 微服务与 Vue 3 的个人知识管理与 AI 创作平台</p>
+        <div class="project-hero-main">
+          <div class="project-hero-head">
+            <p class="eyebrow"><span class="num">01</span> 个人知识管理 · RAG · Agent</p>
+            <span class="project-badge">Vibe Coding</span>
+          </div>
+          <h1 class="project-heading">知屿<span>Zhiyu</span></h1>
+          <p class="project-sub">把知识沉淀、内容创作与 AI 问答放进同一套体系。</p>
+          <p class="project-summary">
+            知屿是一个个人知识管理与 AI 创作平台：文章、书籍、思维导图、文件与 AI 问答共享同一套知识体系。
+          </p>
 
-        <p class="project-summary">
-          知屿（内部代号 wl-cloud）是一套知识管理与 AI 创作平台，后端采用 Spring Boot 微服务，前端使用 Vue 3。系统按用户与公共能力、知识库内容、智能体三个业务域拆分服务；数据层使用 MySQL 按服务分库、Redis 缓存、MinIO 存储文件、Qdrant 存储知识切片向量，并通过 Docker Compose 部署。
-        </p>
-
-        <dl class="case-facts">
-          <div class="case-fact"><dt>角色</dt><dd>后端 / 全栈开发</dd></div>
-          <div class="case-fact"><dt>时间</dt><dd>2026 · 持续迭代</dd></div>
-          <div class="case-fact"><dt>领域</dt><dd>个人知识管理 · AI 应用</dd></div>
-          <div class="case-fact"><dt>核心栈</dt><dd>Java 21 · Spring Boot 3.5 · Vue 3 · Qdrant</dd></div>
-        </dl>
-
-        <div class="project-links">
-          <a class="btn" href="https://gitee.com/xinshan/zhiyu.git" target="_blank" rel="noopener noreferrer">
-            项目仓库
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </a>
-          <a class="arrow-link" href="../index.html#contact">联系我</a>
+          <div class="project-links">
+            <a class="btn" href="https://gitee.com/xinshan/zhiyu.git" target="_blank" rel="noopener noreferrer">
+              项目仓库
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="arrow-link" href="../index.html#contact">联系我</a>
+          </div>
         </div>
+
+        <dl class="hero-facts">
+          <div><dt>角色</dt><dd>独立开发 · 全栈</dd></div>
+          <div><dt>形态</dt><dd>4 个后端服务 · 2 套 Vue 3 应用</dd></div>
+          <div><dt>领域</dt><dd>个人知识管理 · AI 创作</dd></div>
+          <div><dt>核心栈</dt><dd>Java 21 · Spring Boot 3.5 · Vue 3 · Qdrant</dd></div>
+        </dl>
 
         <nav class="project-toc" aria-label="本页目录">
           <span class="project-toc-label">本页目录</span>
-          <a href="#overview">项目概览</a>
+          <a href="#overview">项目速览</a>
+          <a href="#capabilities">核心功能</a>
           <a href="#stack">技术栈</a>
           <a href="#architecture">系统架构</a>
-          <a href="#modules">核心模块</a>
-          <a href="#challenges">工程难点</a>
           <a href="#deployment">部署与运维</a>
         </nav>
       </div>
@@ -91,243 +94,210 @@
 
     <div class="container">
       <div class="chapter-body">
-        <!-- ====================== 01 项目概览 ====================== -->
+        <!-- ====================== 01 项目速览 ====================== -->
         <section class="chapter-section" id="overview">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">01</span>
-            <h2>项目概览</h2>
-            <p>Overview</p>
+            <h2>项目速览</h2>
           </aside>
           <div class="chapter-content">
-            <p class="statement">把知识沉淀、内容创作与 AI 问答，<strong>放进同一套系统。</strong></p>
-            <div class="prose">
-              <p>知屿是一套面向个人知识管理与内容创作的全栈平台，核心问题是：如何让文章、书籍、思维导图、文件等不同形态的内容共享同一套知识体系，并让 AI 在「当前用户自己的知识」上完成可追溯的问答与辅助创作。</p>
-              <p>后端采用 Spring Boot 3.5 微服务架构：网关统一处理路由、JWT 校验与 SSE 透传，业务服务按用户与公共能力（wl-common-service）、知识库内容（wl-website-service）、智能体与 RAG（wl-ai-service）拆分；前端分为 web-public 前台与 web-admin 后台两套 Vue 3 应用，同源部署、共享登录态。</p>
+            <p class="statement">让知识从「存下来」，真正走到<strong>「用得上」。</strong></p>
+
+            <div class="overview-grid">
+              <div class="prose">
+                <p>知屿把文章、书籍、思维导图、文件、卡片与摘抄放进同一套目录和内容视图，再通过 RAG 与智能体完成检索、问答与辅助创作。</p>
+              </div>
+
+              <ul class="overview-points" aria-label="项目重点">
+                <li>
+                  <strong>统一知识库</strong>
+                  <span>六类内容共用目录、搜索与回收站。</span>
+                </li>
+                <li>
+                  <strong>可信 RAG</strong>
+                  <span>只检索当前用户可读内容，回答带来源引用。</span>
+                </li>
+                <li>
+                  <strong>智能体工作台</strong>
+                  <span>问答、改写、总结与标签建议，写入先确认。</span>
+                </li>
+              </ul>
             </div>
-            <div class="spec-grid">
-              <div class="spec"><strong>4 个</strong><span>可部署后端服务</span></div>
-              <div class="spec"><strong>2 套</strong><span>Vue 3 前端应用</span></div>
-              <div class="spec"><strong>3 个</strong><span>MySQL 业务库（按服务拆分）</span></div>
-              <div class="spec"><strong>5 类</strong><span>专用智能体与助手</span></div>
+
+            <div class="metric-strip" aria-label="项目数据">
+              <div class="metric"><strong>4</strong><span>可部署后端服务</span></div>
+              <div class="metric"><strong>2</strong><span>Vue 3 前端应用</span></div>
+              <div class="metric"><strong>3</strong><span>MySQL 业务库</span></div>
+              <div class="metric"><strong>5</strong><span>专用智能体</span></div>
             </div>
           </div>
         </section>
 
-        <!-- ====================== 02 技术栈 ====================== -->
-        <section class="chapter-section" id="stack">
+        <!-- ====================== 02 核心功能 ====================== -->
+        <section class="chapter-section" id="capabilities">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">02</span>
-            <h2>技术栈</h2>
-            <p>Tech Stack</p>
+            <h2>核心功能</h2>
           </aside>
           <div class="chapter-content">
-            <p class="statement">选择成熟、可维护的技术组合，把复杂度留在合适的边界内。</p>
-            <dl class="stack-grid">
-              <div><dt>后端框架</dt><dd>Java 21 · Spring Boot 3.5 · Spring Cloud Gateway · MyBatis-Plus 3.5 · Maven 多模块</dd></div>
-              <div><dt>前端</dt><dd>Vue 3.5 · TypeScript 5.7 · Vite 6 · Element Plus 2 · TipTap 3</dd></div>
-              <div><dt>数据与存储</dt><dd>MySQL 8（按服务分库）· Redis 7 · MinIO（公开 / 私有桶）· Qdrant 向量数据库</dd></div>
-              <div><dt>AI 接入</dt><dd>OpenAI 兼容接口 · Function Calling · Embedding · SSE 流式输出</dd></div>
-              <div><dt>RAG 与权限</dt><dd>知识切片索引投影 · 混合检索（向量 + 关键词）· 用户隔离 · 引用来源追溯 · AI 读取权限过滤</dd></div>
-              <div><dt>部署与运维</dt><dd>Docker Compose · Nginx 同源反向代理 · Prometheus 监控 · 增量 SQL 迁移</dd></div>
+            <p class="statement">四项核心功能，覆盖<strong>沉淀、整理、问答与创作。</strong></p>
+
+            <div class="capability-list">
+              <article class="capability capability--text">
+                <div class="capability-copy">
+                  <p class="capability-kicker">01 / 知识库与写作</p>
+                  <h3>六类内容，一套目录与写作工作台</h3>
+                  <p>统一内容模型覆盖知识收集、整理与成稿。</p>
+                  <ul class="capability-points">
+                    <li>目录树懒加载、搜索、拖拽排序、批量移动与回收站。</li>
+                    <li>文章与书籍支持卷章、多级大纲、历史版本与专注写作。</li>
+                    <li>TipTap 3 段落化编辑与自动排版，版本手动 50 / 自动 100。</li>
+                    <li>文件预览解析、思维导图多页签与知识库备份。</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="capability">
+                <div class="capability-copy">
+                  <p class="capability-kicker">02 / RAG 知识问答</p>
+                  <h3>只基于你的知识回答，并给出引用来源</h3>
+                  <p>切片同时服务向量与关键词检索，回答可追溯到原文。</p>
+                  <ul class="capability-points">
+                    <li>按 Markdown 标题与章节结构切片，记录来源与章节路径。</li>
+                    <li>向量库、切片表与返回结果三层按 userId 过滤，权限外内容不参与问答。</li>
+                    <li>回答按 <code>[1] [2]</code> 标注引用并支持反馈，可查看知识范围与索引状态。</li>
+                  </ul>
+                </div>
+                <figure class="plate plate--sand capability-visual">
+                  <button class="plate-zoom" type="button" aria-label="放大预览：知屿知识问答界面">
+                    <img src="../assets/projects/zhiyu/qa-redesign.png" alt="知屿知识问答界面：左侧会话列表，中间问答内容与单列引用来源" loading="lazy">
+                  </button>
+                </figure>
+              </article>
+
+              <article class="capability capability--flip">
+                <div class="capability-copy">
+                  <p class="capability-kicker">03 / 智能体工作台</p>
+                  <h3>会做事，也会先确认</h3>
+                  <p>五类智能体共享一个工作台，执行内核复用 easy-agent 的 ea-runtime。</p>
+                  <ul class="capability-points">
+                    <li>通用问答、文章改写、内容总结、标签建议等五类智能体按会话切换。</li>
+                    <li>写入类操作先生成待确认结果，支持预览、应用或丢弃。</li>
+                    <li>支持深度思考、会话级知识库开关、分层记忆与 SSE 流式输出。</li>
+                  </ul>
+                </div>
+                <figure class="plate plate--plain capability-visual">
+                  <button class="plate-zoom" type="button" aria-label="放大预览：知屿智能体执行流程">
+                    <img src="../assets/projects/zhiyu/agent-workflow.svg" alt="知屿智能体执行流程：理解目标、规划思考、工具与检索、产物与回答、确认与沉淀" loading="lazy">
+                  </button>
+                </figure>
+              </article>
+
+              <article class="capability">
+                <div class="capability-copy">
+                  <p class="capability-kicker">04 / 后台与可观测</p>
+                  <h3>模型、调用链路与系统状态一处看清</h3>
+                  <p>每次运行都会留下完整轨迹，排查问题不靠猜。</p>
+                  <ul class="capability-points">
+                    <li>模型管理兼容 OpenAI 接口，支持密钥脱敏与连通性测试。</li>
+                    <li>调用链路按轮次回放检索、工具调用、模型思考与 Token 用量。</li>
+                    <li>用户、权限、菜单、配置、日志与业务参数统一管理。</li>
+                  </ul>
+                </div>
+                <figure class="plate plate--plain capability-visual">
+                  <button class="plate-zoom" type="button" aria-label="放大预览：知屿后台调用链路界面">
+                    <img src="../assets/projects/zhiyu/admin-call-chain.svg" alt="知屿后台调用链路界面：按对话轮次查看系统提示词、检索、工具调用、模型思考与 Token 用量" loading="lazy">
+                  </button>
+                </figure>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================== 03 技术栈 ====================== -->
+        <section class="chapter-section" id="stack">
+          <aside class="chapter-aside">
+            <span class="chapter-sec-num">03</span>
+            <h2>技术栈</h2>
+          </aside>
+          <div class="chapter-content">
+            <p class="statement">选择成熟、可维护的技术组合。</p>
+            <dl class="stack-ledger">
+              <div><dt>后端与微服务</dt><dd>Java 21 · Spring Boot 3.5 · Spring Cloud Gateway · MyBatis-Plus 3.5 · Maven 多模块</dd></div>
+              <div><dt>前端与编辑器</dt><dd>Vue 3.5 · TypeScript 5.7 · Vite 6 · Element Plus 2 · TipTap 3</dd></div>
+              <div><dt>数据与存储</dt><dd>MySQL 8（按服务分库）· Redis 7 · MinIO（公开 / 私有桶）· Qdrant</dd></div>
+              <div><dt>AI 与 RAG</dt><dd>OpenAI 兼容接口 · Function Calling · Embedding · SSE · 切片索引 · 混合检索</dd></div>
+              <div><dt>部署与运维</dt><dd>Docker Compose · Nginx 同源反向代理 · Prometheus · 增量 SQL 迁移</dd></div>
             </dl>
           </div>
         </section>
 
-        <!-- ====================== 03 系统架构 ====================== -->
+        <!-- ====================== 04 系统架构 ====================== -->
         <section class="chapter-section" id="architecture">
           <aside class="chapter-aside">
-            <span class="chapter-sec-num">03</span>
+            <span class="chapter-sec-num">04</span>
             <h2>系统架构</h2>
-            <p>Architecture</p>
           </aside>
           <div class="chapter-content">
-            <p class="statement">按业务域拆分服务，网关统一入口，数据与文件各自归位。</p>
-            <div class="prose">
-              <p>系统采用前后端分离与微服务架构。浏览器统一访问 Nginx：前台构建产物位于站点根目录，后台位于 <code>/admin/</code> 子路径，接口统一走 <code>/api/</code>；请求经 Spring Cloud Gateway 完成鉴权与路由后进入各业务服务。</p>
-            </div>
+            <p class="statement">按业务域拆分服务，<strong>网关做唯一入口。</strong></p>
 
             <figure class="plate plate--plain arch-figure">
-              <img src="../assets/projects/zhiyu/architecture.svg" alt="知屿系统架构图：前端应用、入口与鉴权、业务服务、数据与中间件四层结构" loading="lazy">
-              <figcaption>系统请求链路 — 前端应用 → Nginx → Spring Cloud Gateway → 业务服务 → MySQL / Redis / MinIO / Qdrant。</figcaption>
+              <button class="plate-zoom" type="button" aria-label="放大预览：知屿系统架构图">
+                <img src="../assets/projects/zhiyu/architecture.svg" alt="知屿系统架构图：前端应用、入口与鉴权、业务服务、数据与中间件四层结构" loading="lazy">
+              </button>
+              <figcaption>前端应用 → Nginx → Spring Cloud Gateway → 业务服务 → MySQL / Redis / MinIO / Qdrant</figcaption>
             </figure>
 
             <ol class="flow-list">
               <li class="flow-item">
                 <span class="flow-num">01</span>
                 <div>
-                  <strong>浏览器与前端应用</strong>
-                  <p><code>web-public</code> 前台（工作台、知识库、文章 / 书籍工作台、知识问答）与 <code>web-admin</code> 后台同源部署；开发环境通过 Vite 代理访问网关，浏览器只看到同一个源并共享登录态。</p>
+                  <strong>前端与入口</strong>
+                  <p><code>web-public</code> 前台与 <code>web-admin</code> 后台同源部署，共享 <code>/login</code> 登录态。</p>
                 </div>
               </li>
               <li class="flow-item">
                 <span class="flow-num">02</span>
                 <div>
-                  <strong>入口与鉴权：Spring Cloud Gateway</strong>
-                  <p>统一路由、JWT 校验、CORS 与 SSE 透传。网关先删除客户端伪造的同名请求头，再注入 <code>X-User-Id</code>、<code>X-User-Role</code>、<code>X-User-Name</code>、<code>X-Trace-Id</code>；后台路径 <code>/api/admin/**</code> 额外要求 ADMIN 角色并重写到内部接口。</p>
+                  <strong>网关与身份</strong>
+                  <p>Gateway 统一路由与 JWT 校验，剥离伪造头后注入 <code>X-User-*</code>；<code>/api/admin/**</code> 要求 ADMIN。</p>
                 </div>
               </li>
               <li class="flow-item">
                 <span class="flow-num">03</span>
                 <div>
-                  <strong>业务服务与公共基础库</strong>
-                  <p><code>wl-common-service</code>（8081）负责用户、登录、配置、日志、审计与附件；<code>wl-website-service</code>（8083）负责文章、书籍、目录、文件、卡片与大纲；<code>wl-ai-service</code>（8084）负责模型、智能体、RAG、会话与记忆。<code>wl-core-service</code> 作为编译期基础库提供统一响应、JWT、用户上下文与 Web / MyBatis 通用配置，不独立部署。</p>
+                  <strong>业务服务</strong>
+                  <p>common（用户 / 配置 / 附件）、website（内容 / 写作 / 文件）、ai（模型 / 智能体 / RAG）。</p>
                 </div>
               </li>
               <li class="flow-item">
                 <span class="flow-num">04</span>
                 <div>
                   <strong>数据与中间件</strong>
-                  <p>MySQL 8 按服务拆分为 <code>wl_sys_*</code>、<code>wl_write_*</code>、<code>wl_ai_*</code> 三个业务库；Redis 7 提供缓存；MinIO 区分公开桶（文章图片、头像）与私有桶（AI 对话附件）；Qdrant 存储知识切片的向量索引。</p>
+                  <p>MySQL 按服务分 3 库，Redis 缓存，MinIO 存文件，Qdrant 存知识切片向量。</p>
                 </div>
               </li>
             </ol>
-
-            <div class="note-box">
-              <strong>身份传递约定：</strong>业务服务不解析 JWT，只信任网关注入的内部请求头；因此各服务端口只在内网暴露，由网关作为唯一外部入口。
-            </div>
           </div>
         </section>
 
-        <!-- ====================== 04 核心模块与实现 ====================== -->
-        <section class="chapter-section" id="modules">
-          <aside class="chapter-aside">
-            <span class="chapter-sec-num">04</span>
-            <h2>核心模块与实现</h2>
-            <p>Implementation</p>
-          </aside>
-          <div class="chapter-content">
-            <p class="statement">六个核心模块，支撑从知识沉淀到 AI 问答的完整链路。</p>
-
-            <div class="agent-list">
-              <div class="agent-card">
-                <span class="agent-role">01 / Knowledge Base</span>
-                <h3>统一知识库与内容模型</h3>
-                <p>文章与章节共用 <code>wl_write_article</code>（<code>content_type</code> 区分），合集与书籍共用 <code>wl_write_collection</code>，目录与分卷使用 <code>wl_write_article_dir</code>，多对多位置关系存放在 <code>wl_write_article_placement</code>。统一内容视图 API 支撑目录树懒加载、目录搜索、拖拽排序、批量移动与回收站；文件侧通过 <code>FileStorage</code> 接口抽象 Local / MinIO 存储，并记录解析与索引状态。</p>
-              </div>
-              <div class="agent-card">
-                <span class="agent-role">02 / Writing Workspace</span>
-                <h3>写作工作台与版本管理</h3>
-                <p>基于 Vue 3 与 TipTap 3 实现文章、书籍工作台，支持卷章与多级大纲、拖拽排序、历史版本、手动备份、段落化编辑与自动排版。版本策略为手动最多保留 50 个、自动最多保留 100 个；<code>Ctrl/Cmd + S</code> 只保存内容而不创建新版本，内容无变化时跳过保存。</p>
-              </div>
-              <div class="agent-card">
-                <span class="agent-role">03 / RAG Pipeline</span>
-                <h3>RAG 知识问答链路</h3>
-                <p>通过 <code>wl_ai_rag_chunk</code> 建立切片索引投影：按 Markdown 标题与章节结构切片，向量与关键词检索共用同一套切片。检索按 <code>userId</code> 严格隔离，关闭 AI 读取权限的内容不参与问答；发起问答前先检索并把带编号资料交给模型，回答按 <code>[1] [2]</code> 标注引用，资料不足时明确说明。</p>
-              </div>
-              <div class="agent-card">
-                <span class="agent-role">04 / Agent Runtime</span>
-                <h3>智能体运行时与工具审批</h3>
-                <p><code>wl-ai-service</code> 对接 <code>ea-runtime</code> 作为执行内核，新增运行执行内核字段、运行事件、工具审批与会话压缩快照表。前端支持多智能体选择、会话级知识库开关与深度思考；写入类操作先生成「待确认产物」，支持预览、应用或丢弃；每次运行记录调用链路、工具参数与结果、Token 用量。</p>
-              </div>
-              <div class="agent-card">
-                <span class="agent-role">05 / Admin &amp; Observability</span>
-                <h3>后台管理与调用链路</h3>
-                <p>后台覆盖模型配置、调用链路与系统管理：模型管理兼容 OpenAI 接口，支持对话 / 向量模型、默认模型、密钥脱敏与连通性测试；调用链路按对话轮次回放系统提示词、检索、工具调用、模型思考与 Token 用量；系统管理覆盖用户、权限、菜单、配置、日志、操作记录与业务参数。</p>
-              </div>
-              <div class="agent-card">
-                <span class="agent-role">06 / Editing &amp; Files</span>
-                <h3>文件、摘抄与专项能力</h3>
-                <p>支持文件上传、在线预览与内容解析索引；摘抄编辑与预览合并为一个页面，共用现摘抄编辑器并保留目录归档；思维导图支持多页签、布局、主题、版本与导出；知识库支持拖拽导入、内容备份与 AI 读写权限控制。</p>
-              </div>
-            </div>
-
-            <div class="subhead">
-              <h3>界面与产物预览</h3>
-              <span>Preview</span>
-            </div>
-            <div class="media-grid">
-              <figure class="plate plate--sand">
-                <img src="../assets/projects/zhiyu/qa-redesign.png" alt="知屿知识问答界面：左侧会话列表，中间问答与引用来源卡片" loading="lazy">
-                <figcaption>知识问答 — 会话列表、带引用标注的回答、单列引用来源与回答反馈。</figcaption>
-              </figure>
-              <figure class="plate plate--sage">
-                <img src="../assets/projects/zhiyu/admin-call-chain.svg" alt="知屿后台调用链路界面：按对话轮次查看系统提示词、检索、工具调用、思考与 Token 用量" loading="lazy">
-                <figcaption>调用链路 — 按对话轮次回放检索、工具调用、模型思考与 Token 用量。</figcaption>
-              </figure>
-              <figure class="plate plate--sand">
-                <img src="../assets/projects/zhiyu/admin-models.svg" alt="知屿后台模型管理界面：对话模型与向量模型列表" loading="lazy">
-                <figcaption>模型管理 — 对话 / 向量模型配置、默认模型、密钥脱敏与连通性测试。</figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
-
-        <!-- ====================== 05 工程难点与解决方案 ====================== -->
-        <section class="chapter-section" id="challenges">
-          <aside class="chapter-aside">
-            <span class="chapter-sec-num">05</span>
-            <h2>工程难点与解决方案</h2>
-            <p>Engineering Notes</p>
-          </aside>
-          <div class="chapter-content">
-            <p class="statement">真正的复杂度，主要来自多服务协作、多类型内容统一与 AI 结果的可信度。</p>
-
-            <ol class="flow-list">
-              <li class="flow-item">
-                <span class="flow-num">01</span>
-                <div>
-                  <strong>多服务鉴权与身份透传</strong>
-                  <p>网关集中完成 JWT 校验并剥离客户端伪造头，向下游注入内部身份头；业务服务不重复实现认证逻辑，也不直接暴露端口。这样既统一了认证入口，也避免各服务在权限判断上出现分叉。</p>
-                </div>
-              </li>
-              <li class="flow-item">
-                <span class="flow-num">02</span>
-                <div>
-                  <strong>多类型知识的统一建模与检索</strong>
-                  <p>用统一内容表与多对多位置关系表承载文章、书籍、导图、文件、卡片与摘抄；RAG 切片投影同时服务向量检索与关键词检索，减少多套索引的同步成本，也让「所有内容都可被问答检索」成为可能。</p>
-                </div>
-              </li>
-              <li class="flow-item">
-                <span class="flow-num">03</span>
-                <div>
-                  <strong>用户隔离与 AI 读取权限过滤</strong>
-                  <p>向量库过滤、切片表查询与返回结果三处都带当前用户条件；关闭 AI 读取权限的内容在检索阶段被过滤，避免越权引用。回答中的引用元数据随历史消息保存，刷新会话后仍可回显来源。</p>
-                </div>
-              </li>
-              <li class="flow-item">
-                <span class="flow-num">04</span>
-                <div>
-                  <strong>长耗时 AI 请求与流式体验</strong>
-                  <p>对话接口以 SSE 输出 <code>meta / citation / delta / done / error</code> 事件，网关与 Nginx 对 SSE 路径做透传并关闭代理缓冲；后端统一延长异步与流式超时，支持失败续写、运行取消以及空回答 / 工具步数耗尽的降级处理。</p>
-                </div>
-              </li>
-              <li class="flow-item">
-                <span class="flow-num">05</span>
-                <div>
-                  <strong>智能体执行与写操作安全</strong>
-                  <p>把回合循环、工具调用与审批交给 <code>ea-runtime</code> 内核，<code>wl-ai-service</code> 负责模型配置、知识检索、RAG 与业务产物。写入型助手默认输出待确认产物，由用户决定应用或丢弃，避免 AI 直接改动知识库。</p>
-                </div>
-              </li>
-            </ol>
-
-            <figure class="plate plate--plain arch-figure">
-              <img src="../assets/projects/zhiyu/agent-workflow.svg" alt="知屿智能体执行流程图：理解目标、规划思考、工具与检索、产物与回答、确认与沉淀" loading="lazy">
-              <figcaption>智能体执行流程 — 理解目标 → 规划思考 → 工具与检索 → 产物与回答 → 确认与沉淀；支持多种运行模式、人工确认、结构化产物与完整调用链路记录。</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <!-- ====================== 06 部署与运维 ====================== -->
+        <!-- ====================== 05 部署与运维 ====================== -->
         <section class="chapter-section" id="deployment">
           <aside class="chapter-aside">
-            <span class="chapter-sec-num">06</span>
+            <span class="chapter-sec-num">05</span>
             <h2>部署与运维</h2>
-            <p>Deployment</p>
           </aside>
           <div class="chapter-content">
-            <p class="statement">单机 Docker Compose 部署，同源网关，按服务分库与增量迁移。</p>
-            <div class="prose">
-              <p>生产环境使用 Docker Compose 单机容器部署，Nginx 负责前台 / 后台静态资源与反向代理；服务差异通过环境变量与配置项管理，数据库结构通过 <code>sql/migration</code> 增量脚本升级，并在文档中维护部署、生产更新、备份与回滚流程。</p>
-            </div>
+            <p class="statement">单机 Docker Compose 部署，<strong>同源网关与增量迁移。</strong></p>
 
             <pre class="code-block" aria-label="服务与端口清单"><code># 服务与端口（Docker Compose 单机部署）
 wl-gateway-service   8080   路由 / JWT 校验 / CORS / SSE 透传
 wl-common-service    8081   用户 / 登录 / 配置 / 日志 / 审计 / 附件
-wl-website-service   8083   文章 / 书籍 / 目录 / 文件 / 卡片 / 大纲
+wl-website-service   8083   内容 / 目录 / 写作 / 文件 / 卡片 / 大纲
 wl-ai-service        8084   模型 / 智能体 / RAG / 会话 / 记忆
 
-web-public           5173 → Nginx  /         前台应用（Vue 3）
-web-admin            5174 → Nginx  /admin/   后台应用（Vue 3）
+web-public           → Nginx  /         前台应用（Vue 3）
+web-admin            → Nginx  /admin/   后台应用（Vue 3）
 
 # 数据与中间件
 MySQL 8  ·  Redis 7  ·  MinIO  ·  Qdrant  ·  Nginx</code></pre>
@@ -336,19 +306,17 @@ MySQL 8  ·  Redis 7  ·  MinIO  ·  Qdrant  ·  Nginx</code></pre>
               <div class="boundary-col">
                 <h3>部署与配置</h3>
                 <ul>
-                  <li>Docker Compose 编排业务服务、MySQL、Redis、MinIO、Qdrant 与 Nginx</li>
-                  <li>环境变量管理 JWT 密钥、数据库连接、文件存储（local / minio / ftp）与各服务地址</li>
-                  <li>前台与后台同源部署，<code>/login</code> 统一登录页，后台位于 <code>/admin/</code> 子路径</li>
-                  <li>Nginx 对 SSE 路径关闭代理缓冲与压缩，并设置长连接超时</li>
+                  <li>Compose 编排 4 个服务、MySQL、Redis、MinIO、Qdrant 与 Nginx</li>
+                  <li>前后台同源部署，统一 <code>/login</code> 与 <code>/admin/</code> 子路径</li>
+                  <li>Nginx 对 SSE 关闭代理缓冲并延长超时</li>
                 </ul>
               </div>
               <div class="boundary-col">
                 <h3>运维与可观测</h3>
                 <ul>
-                  <li>增量迁移脚本按编号管理，合并脚本在本地验证可重复执行</li>
-                  <li>提供部署指南、生产更新流程、备份 / 回滚步骤与上线归档</li>
-                  <li>日志、操作记录、调用链路与 Token 用量可在后台直接查询</li>
-                  <li>项目文档包含 Prometheus 监控部署与服务器内存排查说明</li>
+                  <li><code>sql/migration</code> 增量迁移，合并脚本验证可重复执行</li>
+                  <li>维护部署、生产更新、备份与回滚文档</li>
+                  <li>后台可查日志、调用链路与 Token 用量，支持 Prometheus 监控</li>
                 </ul>
               </div>
             </div>
@@ -374,6 +342,6 @@ MySQL 8  ·  Redis 7  ·  MinIO  ·  Qdrant  ·  Nginx</code></pre>
     </div>
   </footer>
 
-  <script src="../script.js?v=10" defer></script>
+  <script src="../script.js" defer></script>
 </body>
 </html>

@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>easy-agent — 项目介绍 | 作品集</title>
-  <meta name="description" content="easy-agent 项目开发介绍：TypeScript 编写的终端 AI 编程 Agent 与可部署的 Agent Runtime，包含架构、内置工具、权限审批、上下文工程、运行时服务化与部署方案。">
+  <meta name="description" content="easy-agent 项目介绍：TypeScript 编写的终端 AI 编程 Agent 与可部署的 Agent Runtime 服务池，涵盖核心功能、技术栈、部署与边界。">
   <meta name="theme-color" content="#f5f2eb">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../styles.css?v=10">
+  <link rel="stylesheet" href="../styles.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="project-page">
@@ -50,40 +50,43 @@
     <header class="project-hero">
       <div class="container">
         <div class="project-top">
-          <span>项目 02 / 02 · 开发介绍</span>
+          <span class="project-top-label">项目 02 / 02</span>
           <a class="chapter-back" href="../index.html#projects">← 返回个人介绍</a>
         </div>
 
-        <p class="eyebrow"><span class="num">02</span> AI Coding Agent · Agent Runtime</p>
-        <h1 class="project-heading">easy-agent</h1>
-        <p class="project-sub">终端里的 AI 编程 Agent，以及可部署的 Agent Runtime 服务池</p>
+        <div class="project-hero-main">
+          <div class="project-hero-head">
+            <p class="eyebrow"><span class="num">02</span> AI 编程 Agent · Agent Runtime</p>
+            <span class="project-badge">Vibe Coding</span>
+          </div>
+          <h1 class="project-heading">easy-agent</h1>
+          <p class="project-sub">终端里的 AI 编程 Agent，也是可以部署给业务系统调用的 Agent Runtime。</p>
+          <p class="project-summary">
+            easy-agent 是 TypeScript 编写的终端 AI 编程 Agent，在项目内读写文件、执行命令与运行测试，敏感操作先确认；同一内核也可部署为无状态 Runtime 服务池。
+          </p>
 
-        <p class="project-summary">
-          easy-agent 是一个用 TypeScript 编写的终端 AI 编程 Agent：本地以全屏 TUI 运行，通过 8 类内置工具在项目工作区中读取上下文、修改文件、执行命令与测试，并用权限策略和审批机制控制每一步操作。同一套执行内核也可以通过 HTTP / SSE 以无状态 Runtime 服务池的方式部署，并配有 React + Ant Design 的内部管理台。仓库中另有 <code>ea -p</code> 非交互模式，支持脚本与 CI 调用。
-        </p>
-
-        <dl class="case-facts">
-          <div class="case-fact"><dt>角色</dt><dd>后端 / 全栈开发</dd></div>
-          <div class="case-fact"><dt>时间</dt><dd>2026 · 持续迭代</dd></div>
-          <div class="case-fact"><dt>领域</dt><dd>AI 编程工具 · Agent Runtime</dd></div>
-          <div class="case-fact"><dt>核心栈</dt><dd>TypeScript · Node.js · React / Ink · Docker</dd></div>
-        </dl>
-
-        <div class="project-links">
-          <a class="btn" href="https://gitee.com/xinshan/easy-agent.git" target="_blank" rel="noopener noreferrer">
-            项目仓库
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </a>
-          <a class="arrow-link" href="../index.html#contact">联系我</a>
+          <div class="project-links">
+            <a class="btn" href="https://gitee.com/xinshan/easy-agent.git" target="_blank" rel="noopener noreferrer">
+              项目仓库
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="arrow-link" href="../index.html#contact">联系我</a>
+          </div>
         </div>
+
+        <dl class="hero-facts">
+          <div><dt>角色</dt><dd>独立开发 · 全栈</dd></div>
+          <div><dt>形态</dt><dd>TUI · ea -p · Runtime</dd></div>
+          <div><dt>领域</dt><dd>AI 编程工具 · Agent Runtime</dd></div>
+          <div><dt>核心栈</dt><dd>TypeScript · Node.js · React / Ink · Docker</dd></div>
+        </dl>
 
         <nav class="project-toc" aria-label="本页目录">
           <span class="project-toc-label">本页目录</span>
-          <a href="#overview">项目概览</a>
+          <a href="#overview">项目速览</a>
+          <a href="#capabilities">核心功能</a>
           <a href="#stack">技术栈</a>
           <a href="#architecture">系统架构</a>
-          <a href="#modules">核心模块</a>
-          <a href="#challenges">工程难点</a>
           <a href="#deployment">部署与运行</a>
           <a href="#boundaries">边界与后续</a>
         </nav>
@@ -92,225 +95,198 @@
 
     <div class="container">
       <div class="chapter-body">
-        <!-- ====================== 01 项目概览 ====================== -->
+        <!-- ====================== 01 项目速览 ====================== -->
         <section class="chapter-section" id="overview">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">01</span>
-            <h2>项目概览</h2>
-            <p>Overview</p>
+            <h2>项目速览</h2>
           </aside>
           <div class="chapter-content">
-            <p class="statement">同一套执行内核，三种运行形态：<strong>TUI、脚本与 Runtime 服务池。</strong></p>
-            <div class="prose">
-              <p>通用对话模型能给出代码片段，却很难可靠地完成真实的软件工程任务：它需要理解项目上下文、按步骤调用工具、在改动文件前获得许可，并让长任务的过程可追踪、可恢复。easy-agent 因此把「执行过程」本身当作工程对象来设计。</p>
-              <p>项目采用分层架构：入口层包含 <code>ea</code> 全屏 TUI、<code>ea -p</code> 非交互模式与 Docker 部署的 <code>ea-runtime</code>；<code>app/container.ts</code> 负责依赖装配，Runtime 按任务请求构造隔离执行环境；核心层由自研 <code>AgentController</code> 串联上下文构建、模型调用、工具执行、权限评估与事件输出。本地 TUI 与远端 Runtime 共享同一套回合循环。</p>
+            <p class="statement">不只生成代码，而是把一次工程任务<strong>从头到尾执行完。</strong></p>
+
+            <div class="overview-grid">
+              <div class="prose">
+                <p>easy-agent 把执行过程当作工程对象：理解项目上下文、按步骤调用工具、改动前获得许可，并让长任务可追踪、可恢复。</p>
+              </div>
+
+              <ul class="overview-points" aria-label="项目重点">
+                <li>
+                  <strong>可控执行</strong>
+                  <span>读取放行，写入、执行与联网先确认，硬约束不可绕过。</span>
+                </li>
+                <li>
+                  <strong>长任务能力</strong>
+                  <span>上下文自动压缩，单层子代理并行并共享步数预算。</span>
+                </li>
+                <li>
+                  <strong>服务化 Runtime</strong>
+                  <span>无状态执行池，支持外部审批、取消与多副本租约。</span>
+                </li>
+              </ul>
             </div>
-            <div class="spec-grid">
-              <div class="spec"><strong>8 类</strong><span>内置工具</span></div>
-              <div class="spec"><strong>3 种</strong><span>执行模式：build / plan / yolo</span></div>
-              <div class="spec"><strong>4 个</strong><span>Runtime 默认并发 worker 槽</span></div>
-              <div class="spec"><strong>1 套</strong><span>执行内核，TUI 与 Runtime 共享</span></div>
+
+            <div class="metric-strip" aria-label="项目数据">
+              <div class="metric"><strong>8</strong><span>类内置工具</span></div>
+              <div class="metric"><strong>3</strong><span>种权限模式</span></div>
+              <div class="metric"><strong>4</strong><span>个默认并发 worker</span></div>
+              <div class="metric"><strong>1</strong><span>套共享内核</span></div>
             </div>
           </div>
         </section>
 
-        <!-- ====================== 02 技术栈 ====================== -->
-        <section class="chapter-section" id="stack">
+        <!-- ====================== 02 核心功能 ====================== -->
+        <section class="chapter-section" id="capabilities">
           <aside class="chapter-aside">
             <span class="chapter-sec-num">02</span>
-            <h2>技术栈</h2>
-            <p>Tech Stack</p>
+            <h2>核心功能</h2>
           </aside>
           <div class="chapter-content">
-            <p class="statement">TypeScript 全栈：终端 UI、Agent 运行时、模型协议与管理台统一语言。</p>
-            <dl class="stack-grid">
+            <p class="statement">从工具调用到服务池，<strong>四项核心功能覆盖完整链路。</strong></p>
+
+            <div class="capability-list">
+              <article class="capability">
+                <div class="capability-copy">
+                  <p class="capability-kicker">01 / 终端 TUI</p>
+                  <h3>全屏 TUI 与 8 类内置工具</h3>
+                  <p>在终端里读代码、改文件、执行命令并运行测试。</p>
+                  <ul class="capability-points">
+                    <li>内置 <code>read</code> / <code>write</code> / <code>edit</code> / <code>glob</code> / <code>grep</code> / <code>shell</code> / <code>subagent</code> / <code>ask_user</code>。</li>
+                    <li>审批卡支持允许一次 / 本会话允许 / 拒绝；提问面板支持单选、多选与跳过。</li>
+                    <li>流式 Markdown、工具卡片、推理折叠与上下文侧栏；<code>ea -p</code> 支持 JSON / stream-json 输出。</li>
+                  </ul>
+                </div>
+                <figure class="plate plate--sage capability-visual">
+                  <button class="plate-zoom" type="button" aria-label="放大预览：easy-agent 全屏 TUI 界面">
+                    <img src="../assets/projects/easy-agent/tui-preview.svg" alt="easy-agent 全屏 TUI 界面示意：对话、工具卡片、审批面板、提问面板与侧栏上下文信息" loading="lazy">
+                  </button>
+                </figure>
+              </article>
+
+              <article class="capability capability--text">
+                <div class="capability-copy">
+                  <p class="capability-kicker">02 / 权限审批</p>
+                  <h3>可控执行：读取放行，写入与执行先确认</h3>
+                  <p>权限是执行前的硬性检查，不靠提示词约束。</p>
+                  <ul class="capability-points">
+                    <li><code>build</code> / <code>plan</code> / <code>yolo</code> 三种模式，支持工作区内外策略、<code>rules</code> 与 <code>/permission</code> 面板。</li>
+                    <li>默认拦截危险命令；<code>.env*</code>、私钥、<code>.git/config</code> 等敏感目标强制询问。</li>
+                    <li>硬约束与显式 deny 在 yolo 模式下仍然生效。</li>
+                    <li>Runtime 支持外部审批，超时默认 120s 自动拒绝。</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="capability capability--text">
+                <div class="capability-copy">
+                  <p class="capability-kicker">03 / 长任务与扩展</p>
+                  <h3>压缩上下文，按需扩展工具</h3>
+                  <p>长会话的上下文与成本由系统统一管理。</p>
+                  <ul class="capability-points">
+                    <li>旧工具输出先裁剪，达到阈值自动压缩较早对话并保留最近消息。</li>
+                    <li>有效窗口为 <code>contextWindow</code> 的 50%，默认 20% 触发压缩。</li>
+                    <li>单层子代理最多 3 路并行并共享 <code>maxSteps</code>；会话以 JSONL 落盘。</li>
+                    <li>支持 SKILL（Markdown）、MCP（stdio / Streamable HTTP）与本地插件 hooks。</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="capability capability--flip">
+                <div class="capability-copy">
+                  <p class="capability-kicker">04 / Runtime 与管理台</p>
+                  <h3>同一内核，作为服务池交付业务系统</h3>
+                  <p>业务系统提交任务、订阅事件并处理审批，管理台查看任务与实例状态。</p>
+                  <ul class="capability-points">
+                    <li>HTTP / SSE 任务接口，默认 4 个并发 worker，同一 <code>sessionId</code> 串行执行。</li>
+                    <li>共享租约目录（TTL 30s）适配多副本，支持取消、补充信息与事件续传。</li>
+                    <li>管理台覆盖任务、审批与实例状态；提供 Prometheus 指标与健康探针。</li>
+                  </ul>
+                </div>
+                <figure class="plate plate--sand capability-visual">
+                  <button class="plate-zoom" type="button" aria-label="放大预览：easy-agent 内部管理台">
+                    <img src="../assets/projects/easy-agent/admin-console.svg" alt="easy-agent 内部管理台示意：运行概览、任务列表、审批中心、服务池与可观测性面板" loading="lazy">
+                  </button>
+                </figure>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================== 03 技术栈 ====================== -->
+        <section class="chapter-section" id="stack">
+          <aside class="chapter-aside">
+            <span class="chapter-sec-num">03</span>
+            <h2>技术栈</h2>
+          </aside>
+          <div class="chapter-content">
+            <p class="statement">TypeScript 全栈，覆盖终端界面、Agent 运行时与管理台。</p>
+            <dl class="stack-ledger">
               <div><dt>语言与运行时</dt><dd>TypeScript 5.9 · Node.js ≥ 20 · ESM · Zod 4</dd></div>
               <div><dt>终端界面</dt><dd>React 19 · Ink 6 · marked · Shiki · string-width / wrap-ansi</dd></div>
-              <div><dt>Agent 核心</dt><dd>自研 AgentController 回合循环 · Tool Calling · 权限评估 · 上下文压缩 · 子代理并行调度</dd></div>
+              <div><dt>Agent 核心</dt><dd>AgentController 回合循环 · Tool Calling · 权限评估 · 上下文压缩 · 子代理调度</dd></div>
               <div><dt>模型与协议</dt><dd>OpenAI-compatible Provider（fetch + SSE）· MCP（stdio / Streamable HTTP）· Runtime HTTP / SSE</dd></div>
-              <div><dt>存储与观测</dt><dd>本地 JSON / JSONL（会话、Trace、审计）· pino 结构化日志 · Prometheus 指标</dd></div>
-              <div><dt>工程与部署</dt><dd>tsup · Vitest · tsx · Bun 单文件开发构建 · Docker 多阶段镜像 · Docker Compose · Nginx SSE 反向代理</dd></div>
+              <div><dt>扩展机制</dt><dd>本地 SKILL（Markdown）· MCP 工具桥接 · 本地插件（ESM / CJS + hooks）</dd></div>
+              <div><dt>工程与部署</dt><dd>tsup · Vitest · tsx · Bun · Docker 多阶段镜像 · Docker Compose · Nginx SSE 代理</dd></div>
             </dl>
           </div>
         </section>
 
-        <!-- ====================== 03 系统架构 ====================== -->
+        <!-- ====================== 04 系统架构 ====================== -->
         <section class="chapter-section" id="architecture">
           <aside class="chapter-aside">
-            <span class="chapter-sec-num">03</span>
+            <span class="chapter-sec-num">04</span>
             <h2>系统架构</h2>
-            <p>Architecture</p>
           </aside>
           <div class="chapter-content">
-            <p class="statement">五层结构，把终端交互、Agent 回合、领域能力与运行时服务解耦。</p>
-            <div class="prose">
-              <p>入口层、应用装配层、核心执行层、领域能力层与端口 / 适配层之间保持清晰边界：会话、Trace、审计、日志与配置都通过端口与本地适配器实现，使同一套核心逻辑可以运行在本地进程或容器内的 Runtime 中。</p>
-            </div>
+            <p class="statement">五层结构，一套内核，<strong>三种入口。</strong></p>
 
             <figure class="plate plate--plain arch-figure">
-              <img src="../assets/projects/easy-agent/architecture.svg" alt="easy-agent 系统架构图：入口层、交互与装配层、核心执行层、领域能力层与端口适配层" loading="lazy">
-              <figcaption>系统架构 — 入口层（TUI / <code>ea -p</code> / Runtime）、交互与装配层、核心执行层、领域能力层与端口 / 适配层。</figcaption>
+              <button class="plate-zoom" type="button" aria-label="放大预览：easy-agent 系统架构图">
+                <img src="../assets/projects/easy-agent/architecture.svg" alt="easy-agent 系统架构图：入口层、交互与装配层、核心执行层、领域能力层与端口适配层" loading="lazy">
+              </button>
+              <figcaption>入口层 → 装配与服务化 → 核心执行层 → 领域能力与适配层</figcaption>
             </figure>
 
             <ol class="flow-list">
               <li class="flow-item">
                 <span class="flow-num">01</span>
                 <div>
-                  <strong>入口层：TUI、脚本与 Runtime</strong>
-                  <p><code>ea</code> 全屏交互、<code>ea -p</code> 非交互（text / json / stream-json）、Docker 部署的 <code>ea-runtime</code>（HTTP / SSE 任务队列与外部审批），以及 Agent Runtime 协议（task / event / permission / question）。</p>
+                  <strong>入口层</strong>
+                  <p><code>ea</code> TUI、<code>ea -p</code> 与 <code>ea-runtime</code>，统一 task / event / permission / question 协议。</p>
                 </div>
               </li>
               <li class="flow-item">
                 <span class="flow-num">02</span>
                 <div>
-                  <strong>交互与装配层</strong>
-                  <p><code>tui/</code> 负责 App 状态机、命令行面板、输入 / 鼠标 / 选区、审批与提问面板及侧栏；<code>app/container.ts</code> 负责依赖装配；<code>runtime/service.ts</code> 负责任务快照、队列、租约、事件映射与外部审批挂起。</p>
+                  <strong>装配与服务化</strong>
+                  <p><code>container.ts</code> 装配依赖；<code>runtime/service.ts</code> 管理任务队列、租约与审批挂起。</p>
                 </div>
               </li>
               <li class="flow-item">
                 <span class="flow-num">03</span>
                 <div>
                   <strong>核心执行层</strong>
-                  <p><code>AgentController</code> 串联回合循环、模型步与工具调用；<code>Context / Compaction</code> 管理上下文窗口、自动压缩与旧工具输出裁剪；<code>Permission / Approval</code> 处理 build / plan / yolo、规则与硬约束；<code>Session / Trace</code> 负责 JSONL 会话、审计与可观测性。</p>
+                  <p><code>AgentController</code> 串联回合循环、模型调用、工具执行与权限评估。</p>
                 </div>
               </li>
               <li class="flow-item">
                 <span class="flow-num">04</span>
                 <div>
-                  <strong>领域能力层与端口适配层</strong>
-                  <p>领域能力包括 <code>tools/</code>（read / edit / shell 等 8 类）、<code>providers/</code>（OpenAI-compatible / Mock）、<code>subagent</code>（单层委派、并行预算）、<code>skills / mcp / plugins</code>；端口与适配器负责 session / trace / audit / config 的本地实现。</p>
-                </div>
-              </li>
-            </ol>
-
-            <div class="note-box">
-              <strong>共享内核与隔离边界：</strong>本地 TUI 与 Docker 部署的 Runtime 共享同一执行内核；Runtime 进程不读取宿主机 <code>~/.easy-agent</code> 配置、会话与本地插件目录，模型配置、权限策略、SKILL、MCP 与工作区引用全部由任务请求下发。
-            </div>
-          </div>
-        </section>
-
-        <!-- ====================== 04 核心模块与实现 ====================== -->
-        <section class="chapter-section" id="modules">
-          <aside class="chapter-aside">
-            <span class="chapter-sec-num">04</span>
-            <h2>核心模块与实现</h2>
-            <p>Implementation</p>
-          </aside>
-          <div class="chapter-content">
-            <p class="statement">从一次工具调用，到可部署的服务池，六个核心模块支撑完整执行链路。</p>
-
-            <div class="agent-list">
-              <div class="agent-card">
-                <span class="agent-role">01 / Agent Controller</span>
-                <h3>回合循环与内置工具系统</h3>
-                <p>自研 <code>AgentController</code> 负责「模型调用 → 工具执行 → 结果回填」的单回合循环。内置 8 类工具：<code>read</code> / <code>write</code> / <code>edit</code> / <code>glob</code> / <code>grep</code> / <code>shell</code> / <code>subagent</code> / <code>ask_user</code>。终端侧支持流式 Markdown、工具卡片、推理折叠与回合时间线；<code>-p</code> 模式支持 stdin、JSON / stream-json 输出，并用退出码 0 / 1 / 2 / 130 区分结果。</p>
-              </div>
-              <div class="agent-card">
-                <span class="agent-role">02 / Permission</span>
-                <h3>权限评估、审批与硬约束</h3>
-                <p>默认策略为「读取允许，写入 / 执行 / 联网需确认」。支持 <code>permissions.insideWorkspace / outsideWorkspace / rules</code> 配置与 TUI 内的 <code>/permission</code> 面板；审批支持允许一次、本会话允许与拒绝。默认拦截危险命令，<code>.env*</code>、私钥、<code>.git/config</code> 等敏感目标强制询问；即使在 yolo 模式下，硬约束与显式 deny 仍然生效。</p>
-              </div>
-              <div class="agent-card">
-                <span class="agent-role">03 / Context Engineering</span>
-                <h3>长任务与上下文工程</h3>
-                <p>每次模型调用前检查上下文预算：旧工具输出超过预算时先裁剪，达到阈值时自动压缩较早对话并保留最近消息。有效窗口为 <code>contextWindow</code> 的 50%，默认在 20% 时触发压缩。单层 <code>subagent</code> 默认最多 3 路并行，所有子代理共享 <code>maxSteps</code> 预算；会话写入本地 JSONL，支持 <code>--continue</code>、<code>/sessions</code>、<code>/compact</code> 与 <code>/memory clear</code>。</p>
-              </div>
-              <div class="agent-card">
-                <span class="agent-role">04 / Extension</span>
-                <h3>SKILL、MCP 与本地插件</h3>
-                <p>SKILL 从全局与项目 <code>.easy-agent/skills</code> 目录扫描 Markdown 定义；MCP 支持 stdio 与 Streamable HTTP，工具自动以 <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> 暴露；本地插件由 <code>plugin.json</code> 与 ESM / CJS 入口组成，支持注册工具与 <code>beforeToolExecute</code> 等生命周期 hooks，工具自动命名空间化并复用统一的权限、审批、审计与 Trace。</p>
-              </div>
-              <div class="agent-card">
-                <span class="agent-role">05 / Runtime</span>
-                <h3>无状态 Agent Runtime 服务池</h3>
-                <p>Runtime 以无状态执行池提供 HTTP / SSE 接口，按任务请求构造隔离执行环境，默认 4 个并发 worker 槽，同一 <code>sessionId</code> 串行执行。支持内存租约或共享租约目录（TTL 默认 30s）以适配多副本；会话级队列与 <code>contextMode=continue</code> 缓存位于单进程，多副本需要按会话粘滞路由或改用 <code>provided</code> 上下文。提供任务提交、事件流、外部审批、取消、统计、健康检查与 Prometheus 指标。</p>
-              </div>
-              <div class="agent-card">
-                <span class="agent-role">06 / Admin &amp; Observability</span>
-                <h3>内部管理台与可观测性</h3>
-                <p>管理台（React 19 + Vite + Ant Design + Node BFF）侧边栏按 Agent Runtime、CLI、系统三组划分，包含运行概览、任务管理、CLI 会话、审批与提问中心、运行时实例、基础设置六类功能；CLI 会话直接读取本机 <code>~/.easy-agent/sessions</code>。可观测性由本地 JSONL 会话 / Trace / 审计、pino 结构化日志与 Prometheus 指标组成。</p>
-              </div>
-            </div>
-
-            <div class="subhead">
-              <h3>界面预览</h3>
-              <span>Preview</span>
-            </div>
-            <div class="media-grid">
-              <figure class="plate plate--sage">
-                <img src="../assets/projects/easy-agent/tui-preview.svg" alt="easy-agent 全屏 TUI 界面示意：对话、工具卡片、审批面板、提问面板与侧栏上下文信息" loading="lazy">
-                <figcaption>全屏 TUI — 流式 Markdown、工具调用卡片、权限审批与提问面板，以及右侧上下文 / 步数侧栏。</figcaption>
-              </figure>
-              <figure class="plate plate--sand">
-                <img src="../assets/projects/easy-agent/admin-console.svg" alt="easy-agent 内部管理台示意：运行概览、任务列表、审批中心、服务池与可观测性面板" loading="lazy">
-                <figcaption>内部管理台 — 任务列表、审批与事件流、Runtime 服务池与可观测性面板。</figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
-
-        <!-- ====================== 05 工程难点与解决方案 ====================== -->
-        <section class="chapter-section" id="challenges">
-          <aside class="chapter-aside">
-            <span class="chapter-sec-num">05</span>
-            <h2>工程难点与解决方案</h2>
-            <p>Engineering Notes</p>
-          </aside>
-          <div class="chapter-content">
-            <p class="statement">核心难点不在「调用一次模型」，而在流式状态、可控执行、长上下文与服务化边界的处理。</p>
-
-            <ol class="flow-list">
-              <li class="flow-item">
-                <span class="flow-num">01</span>
-                <div>
-                  <strong>流式输出与工具调用的一致性</strong>
-                  <p>把模型流式文本、工具参数与结果、审批请求与提问统一抽象为事件流，由同一套回合循环驱动 TUI、<code>-p</code> 与 Runtime。这样三种入口共享状态机与错误处理逻辑，不会出现多套执行实现逐渐分叉的问题。</p>
-                </div>
-              </li>
-              <li class="flow-item">
-                <span class="flow-num">02</span>
-                <div>
-                  <strong>可控执行与多层权限模型</strong>
-                  <p>规则、项目内外策略与会话授权叠加评估，审批卡提供「允许一次 / 本会话允许 / 拒绝」。硬约束不可被 yolo 模式绕过；在 Runtime 场景中，权限请求被外化为事件，由业务系统或管理台完成审批并回传结果。</p>
-                </div>
-              </li>
-              <li class="flow-item">
-                <span class="flow-num">03</span>
-                <div>
-                  <strong>长上下文与成本控制</strong>
-                  <p>Token 估算、自动压缩与旧工具输出裁剪共同控制上下文占用；子代理限制为单层委派并共享步数预算，避免递归委派和成本失控。管理台与 Trace 记录 Token 用量与费用，帮助定位高消耗任务。</p>
-                </div>
-              </li>
-              <li class="flow-item">
-                <span class="flow-num">04</span>
-                <div>
-                  <strong>服务化与多副本边界</strong>
-                  <p>Runtime 被设计为无状态执行池：配置、技能与工作区引用由任务请求下发，业务服务保存任务、审批流与审计记录。单进程内的会话队列与 continue 缓存通过租约与粘滞路由约束；内存中的已完成任务与事件缓冲不承担持久化职责，重启后不依赖 Runtime 续传。</p>
-                </div>
-              </li>
-              <li class="flow-item">
-                <span class="flow-num">05</span>
-                <div>
-                  <strong>部署隔离与安全边界</strong>
-                  <p>镜像基于 Node 20 多阶段构建，以非 root 用户（UID 10001）运行，工作区、租约与管理台状态分别挂载独立卷；Nginx 对 SSE 路径关闭代理缓冲并设置长超时。文档明确说明 Shell 不是 OS 级沙箱、管理台暂不支持多账号与 RBAC、默认账号需首次登录后修改密码。</p>
+                  <strong>领域与适配</strong>
+                  <p>8 类工具、子代理、SKILL / MCP / 插件；会话与审计走本地适配器。</p>
                 </div>
               </li>
             </ol>
           </div>
         </section>
 
-        <!-- ====================== 06 部署与运行 ====================== -->
+        <!-- ====================== 05 部署与运行 ====================== -->
         <section class="chapter-section" id="deployment">
           <aside class="chapter-aside">
-            <span class="chapter-sec-num">06</span>
+            <span class="chapter-sec-num">05</span>
             <h2>部署与运行</h2>
-            <p>Deployment</p>
           </aside>
           <div class="chapter-content">
-            <p class="statement">Docker Compose 一键启动 Runtime 与管理台，本地 CLI 与容器内 Runtime 共享内核。</p>
-            <div class="prose">
-              <p>仓库内置 Runtime 与管理台的 Dockerfile、<code>docker-compose.yml</code> 与一键部署脚本。脚本会在首次运行时生成 <code>.env.runtime</code>（含随机 <code>EA_RUNTIME_TOKEN</code>），构建镜像并后台启动容器，等待健康检查就绪后输出访问地址。</p>
-            </div>
+            <p class="statement">Docker Compose 一键启动，<strong>本地 CLI 与 Runtime 共享内核。</strong></p>
 
             <pre class="code-block" aria-label="easy-agent 部署与运行命令"><code># 一键构建并启动（Docker Compose）
 ./scripts/docker-deploy.sh          # Windows: .\scripts\docker-deploy.ps1
@@ -328,53 +304,47 @@ EA_RUNTIME_CONCURRENCY=4             默认并发 worker 槽数量</code></pre>
               <div class="boundary-col">
                 <h3>容器与存储</h3>
                 <ul>
-                  <li>多阶段构建镜像，容器内以非 root 用户（UID 10001）运行</li>
-                  <li>命名卷：<code>ea-runtime-workspaces</code>、<code>ea-runtime-leases</code>、<code>ea-admin-data</code></li>
-                  <li><code>.env.runtime</code> 管理 Token、端口、并发、日志级别、实例 ID 与保留任务数</li>
-                  <li>容器通过健康检查确认 Runtime 与管理台就绪</li>
+                  <li>多阶段镜像，非 root 用户（UID 10001）运行</li>
+                  <li>命名卷：<code>workspaces</code>、<code>leases</code>、<code>admin-data</code></li>
+                  <li><code>.env.runtime</code> 管理 Token、端口、并发与实例 ID</li>
                 </ul>
               </div>
               <div class="boundary-col">
                 <h3>本地 CLI 与测试</h3>
                 <ul>
-                  <li><code>npm run typecheck</code> · <code>npm test</code>（Vitest）· <code>npm run build</code> · <code>npm run contracts</code></li>
-                  <li>本地数据默认位于 <code>~/.easy-agent/</code>，可用 <code>EA_HOME</code> 覆盖</li>
-                  <li>会话、Trace、审计与日志按 JSONL / 结构化日志落盘</li>
-                  <li>发布前通过类型检查、单元测试与构建流程验证</li>
+                  <li><code>npm run typecheck</code> / <code>test</code>（Vitest）/ <code>build</code> / <code>contracts</code></li>
+                  <li>本地数据位于 <code>~/.easy-agent/</code>，可用 <code>EA_HOME</code> 覆盖</li>
+                  <li>会话、Trace 与审计以 JSONL / 结构化日志落盘</li>
                 </ul>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ====================== 07 边界与后续 ====================== -->
+        <!-- ====================== 06 边界与后续 ====================== -->
         <section class="chapter-section" id="boundaries">
           <aside class="chapter-aside">
-            <span class="chapter-sec-num">07</span>
+            <span class="chapter-sec-num">06</span>
             <h2>边界与后续</h2>
-            <p>Boundaries &amp; Next</p>
           </aside>
           <div class="chapter-content">
-            <p class="statement">把边界写清楚，比隐藏限制更重要——它决定了一个工具能被放心地用到哪里。</p>
+            <p class="statement">把边界写清楚，比隐藏限制更重要。</p>
             <div class="boundary-grid">
               <div class="boundary-col">
                 <h3>当前边界</h3>
                 <ul>
-                  <li>子代理仅支持单层委派，同一模型步内可并行调用，不允许再次派生子代理</li>
-                  <li>OS 级沙箱尚未实现；Shell 实际运行在宿主机或容器内，不可信任务需依赖容器与低权限账号</li>
-                  <li>内部管理台暂不提供多账号与 RBAC 角色权限，仅适合内网或反向代理保护下使用</li>
-                  <li>管理台只跟踪由管理台提交的任务，暂不支持接收业务系统既有任务事件；Runtime 事件缓冲只在内存</li>
-                  <li>会话级队列与 <code>contextMode=continue</code> 缓存位于单进程，多副本需要粘滞路由或 <code>provided</code> 上下文</li>
+                  <li>子代理仅支持单层委派，不可再次派生子代理</li>
+                  <li>无 OS 级沙箱，Shell 依赖容器与低权限账号隔离</li>
+                  <li>管理台单账号、无 RBAC，仅适合内网使用</li>
+                  <li>事件缓冲与 continue 缓存仅在内存 / 单进程，多副本需粘滞路由或 <code>provided</code> 上下文</li>
                 </ul>
               </div>
               <div class="boundary-col">
-                <h3>可以继续演进的方向</h3>
+                <h3>演进方向</h3>
                 <ul>
-                  <li>引入 OS / 容器级沙箱与更细粒度的资源配额</li>
-                  <li>将任务队列、事件缓冲与租约迁移到可共享的持久化存储</li>
+                  <li>引入 OS / 容器级沙箱与资源配额</li>
+                  <li>任务队列、事件缓冲与租约迁移到共享存储</li>
                   <li>管理台支持多用户、RBAC 与业务任务接入</li>
-                  <li>扩展更多模型 Provider、工具适配器与 Trace Exporter</li>
-                  <li>丰富本地插件与 MCP 生态，补齐更完整的发布与升级流程</li>
                 </ul>
               </div>
             </div>
@@ -400,6 +370,6 @@ EA_RUNTIME_CONCURRENCY=4             默认并发 worker 槽数量</code></pre>
     </div>
   </footer>
 
-  <script src="../script.js?v=10" defer></script>
+  <script src="../script.js" defer></script>
 </body>
 </html>
